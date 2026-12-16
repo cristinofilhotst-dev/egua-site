@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato | ÉGUA! São Luís</title>
+<meta name="description" content="Anuncie, seja parceiro, peça o mídia kit, mande uma pauta ou fale com a redação da ÉGUA!.">
+<meta name="claude:search" content="Página de contato da ÉGUA! com abas por assunto (comercial, parceria, mídia kit, pauta, redação). O formulário comercial pede nome, empresa, segmento, cidade, WhatsApp, e-mail, serviço e descrição, e monta a mensagem para o WhatsApp do comercial. O formulário da redação monta a mensagem para o WhatsApp da redação.">
+<link rel="canonical" href="https://eguama.com.br/contato.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ÉGUA! São Luís">
+<meta property="og:title" content="Contato | ÉGUA! São Luís">
+<meta property="og:description" content="Anuncie, seja parceiro, peça o mídia kit, mande uma pauta ou fale com a redação da ÉGUA!.">
+<meta property="og:url" content="https://eguama.com.br/contato.html">
+<meta property="og:image" content="https://eguama.com.br/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#183CA6">
+<link rel="icon" href="img/selo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="cab"></header>
+<main id="conteudo" class="pg"><div class="wrap" id="pg"><p class="trilha"><a href="index.html">Início</a> / Contato</p>
+<h1 id="ct-t">Fala com a ÉGUA!</h1>
+<p class="dek" id="ct-d"></p>
+<div class="chips" role="tablist" aria-label="Assunto">
+  <a class="chip" href="#comercial" data-a="comercial">Anunciar ou contratar</a>
+  <a class="chip" href="#parceiro" data-a="parceiro">Ser parceiro</a>
+  <a class="chip" href="#midia-kit" data-a="midia-kit">Mídia kit</a>
+  <a class="chip" href="#pauta" data-a="pauta">Mandar uma pauta</a>
+  <a class="chip" href="#redacao" data-a="redacao">Falar com a redação</a>
+</div>
+<div class="cols2">
+<form class="form-envio" id="f-com" novalidate>
+  <h3>Comercial</h3>
+  <div class="duas"><label class="campo">Nome<input name="Nome" required autocomplete="name"></label><label class="campo">Empresa<input name="Empresa" required autocomplete="organization"></label></div>
+  <div class="duas"><label class="campo">Segmento<input name="Segmento" required placeholder="Ex.: restaurante, construção"></label><label class="campo">Cidade<input name="Cidade" required value="São Luís" autocomplete="address-level2"></label></div>
+  <div class="duas"><label class="campo">WhatsApp<input name="WhatsApp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(98) 9 0000-0000"></label><label class="campo">E-mail<input name="E-mail" type="email" required autocomplete="email"></label></div>
+  <label class="campo">Serviço
+    <select name="Serviço" required><option value="">Escolhe um</option><option value="studio">ÉGUA! Studio</option><option value="patrocinio">Patrocínio de série</option><option value="inteligencia">ÉGUA! Inteligência</option><option value="conecta">ÉGUA! Conecta</option><option value="parceria">Parceria</option><option value="midia-kit">Só quero o mídia kit</option><option value="outro">Outro</option></select></label>
+  <label class="campo">Descrição<textarea name="Descrição" required placeholder="O que tu precisa, pra quando, e o que já tem pronto."></textarea></label>
+  <label class="check"><input type="checkbox" name="Mídia kit"> Quero receber o mídia kit</label>
+  <button class="btn z big" type="button" id="b-com">Enviar pelo WhatsApp</button>
+  <p class="mini" style="opacity:1;color:#5f5f5a;margin:0">Teus dados vão só pra conversa comercial. Não entram em lista nem vão pra redação. <a href="institucional.html#privacidade">Privacidade</a></p>
+</form>
+<form class="form-envio" id="f-red" novalidate hidden>
+  <h3 id="red-t">Redação</h3>
+  <label class="campo">Assunto<select name="Assunto" required><option value="">Escolhe um</option><option>Pauta</option><option>Correção</option><option>Promessa pública com data</option><option>Indicação pro “O Maranhão que dá certo”</option><option>Outro</option></select></label>
+  <div class="duas"><label class="campo">Bairro ou cidade<input name="Onde" required></label><label class="campo"><span>Teu nome <span class="opc">(opcional)</span></span><input name="Nome" autocomplete="name"></label></div>
+  <label class="campo">O que tu quer contar<textarea name="Mensagem" required></textarea></label>
+  <label class="campo"><span>Link ou fonte, se tiver <span class="opc">(opcional)</span></span><input name="Fonte" type="url" placeholder="https://"></label>
+  <label class="check"><input type="checkbox" name="Anônimo"> Prefiro não ser identificado</label>
+  <button class="btn z big" type="button" id="b-red">Enviar pelo WhatsApp</button>
+  <p class="mini" style="opacity:1;color:#5f5f5a;margin:0">Nada é publicado sem apuração. Vídeo? Usa o <a href="index.html#mandar">Mandar meu vídeo</a>.</p>
+</form>
+<aside class="lado" id="ct-lado"></aside>
+</div></div></main>
+<footer id="rod"></footer>
+<script src="site.js"></script>
+<script>
+const {esc,$,$$,itens,data,corpo,compartilhar,enviar} = EGUA;
+const titulo = t => { document.title = t + ' | ÉGUA! São Luís'; };
+const naoAchou = (o, volta, txt) => { $('#pg').innerHTML = `<div class="nf"><p class="trilha"><a href="index.html">Início</a></p><h1>Égua, essa página não existe.</h1><p class="dek">${txt}</p><a class="btn" href="${volta}">Ver a lista</a></div>`; };
+
+const TXT = {
+  comercial: ['Bora trabalhar junto?', 'Conta o que tu precisa. A gente responde com escopo e orçamento por escrito. Sem preço de tabela.'],
+  parceiro: ['Seja um parceiro', 'Universidade, associação, empresa ou coletivo que quer construir pauta, série ou encontro com a gente.'],
+  'midia-kit': ['Mídia kit', 'O mídia kit sai com números reais, quando a gente tiver números reais pra mostrar. Deixa teu contato que ele chega.'],
+  pauta: ['Manda uma pauta', 'Viu uma promessa com data, um problema que se repete ou alguém que faz bem-feito? Conta aqui.'],
+  redacao: ['Fala com a redação', 'Pauta, correção ou dúvida sobre algo que a gente publicou.'],
+};
+function mostra(){
+  const [a, srv] = (EGUA.slug() || 'comercial').split('/');
+  const aba = TXT[a] ? a : 'comercial';
+  const red = aba === 'pauta' || aba === 'redacao';
+  titulo(TXT[aba][0]);
+  $('#ct-t').textContent = TXT[aba][0]; $('#ct-d').textContent = TXT[aba][1];
+  $$('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.a === aba));
+  $('#f-com').hidden = red; $('#f-red').hidden = !red;
+  const s = $('#f-com [name="Serviço"]');
+  if(aba === 'parceiro') s.value = 'parceria'; else if(aba === 'midia-kit'){ s.value = 'midia-kit'; $('#f-com [name="Mídia kit"]').checked = true; } else if(srv) s.value = srv;
+  if(red) $('#f-red [name=Assunto]').value = aba === 'pauta' ? 'Pauta' : '';
+  $('#ct-lado').innerHTML = red
+    ? `<div class="box" style="margin:0"><h2>Como a gente trata o que chega</h2><ul><li>Confere data, local e fatos antes de publicar.</li><li>Pergunta como tu quer o crédito, ou se prefere ficar anônimo.</li><li>Relato da redação nunca vira contato comercial.</li></ul></div>`
+    : `<div class="box" style="margin:0"><h2>O que a gente faz</h2><ul><li><a href="servico.html#studio">ÉGUA! Studio</a></li><li><a href="servico.html#patrocinio">Patrocínio de séries</a></li><li><a href="servico.html#inteligencia">ÉGUA! Inteligência</a></li><li><a href="servico.html#conecta">ÉGUA! Conecta</a></li></ul></div><p class="mini" style="color:var(--mute)">Conteúdo pago sempre vem identificado. A marca não compra a opinião editorial.</p>`;
+}
+const msg = (f, cab) => cab + '\n\n' + [...new FormData(f)].filter(([k,v]) => v).map(([k,v]) => `${k}: ${v === 'on' ? 'sim' : (f.querySelector(`[name="${k}"]`)?.selectedOptions?.[0]?.text || v)}`).join('\n');
+$('#b-com').onclick = () => { const f = $('#f-com'); if(f.reportValidity()) enviar('comercial', msg(f, 'Égua! Contato comercial pelo site.')); };
+$('#b-red').onclick = () => { const f = $('#f-red'); if(f.reportValidity()) enviar('redacao', msg(f, 'Égua! Mensagem pra redação pelo site.')); };
+addEventListener('hashchange', mostra); mostra();
+</script>
+</body>
+</html>

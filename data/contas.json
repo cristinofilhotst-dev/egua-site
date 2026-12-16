@@ -1,0 +1,54 @@
+{
+ "_leia": "Faz a conta. Todo número precisa de origem, metodologia, conta e fonte. Classifique cada afirmação como Fato, Estimativa, Hipótese ou Opinião. Gráfico só com dado confiável.",
+ "itens": [
+  {
+   "slug": "dias-341",
+   "titulo": "E nos outros 341 dias?",
+   "numero": "341",
+   "unidade": "dias",
+   "origem": "Duração do Carnaval 2027 (24 dias) informada na publicação da Fecomércio-MA sobre o lançamento da festa.",
+   "metodologia": "Subtração simples: dias do ano menos dias de programação de Carnaval.",
+   "conta": "365 − 24 = 341",
+   "fonte": {
+    "nome": "Publicação da Fecomércio-MA sobre o lançamento do Carnaval 2027",
+    "url": "",
+    "situacao": "Link da publicação e órgão responsável pelo anúncio a confirmar antes do lançamento."
+   },
+   "impacto": "É nesses dias que o comércio paga aluguel, folha e fornecedor sem o movimento da festa.",
+   "interpretacao": "A festa ajuda, mas não paga o aluguel de março.",
+   "solucoes": [
+    "Medir vendas em semanas comuns e de festa, por setor.",
+    "Discutir transporte e segurança à noite como pauta econômica, não só de serviço público."
+   ],
+   "classificacao": [
+    {
+     "tipo": "Fato",
+     "texto": "24 dias de programação e mais de 720 apresentações, segundo a publicação citada."
+    },
+    {
+     "tipo": "Fato",
+     "texto": "341 = 365 − 24."
+    },
+    {
+     "tipo": "Hipótese",
+     "texto": "O comércio perde vendas quando o cliente evita sair à noite. Precisa de pesquisa."
+    },
+    {
+     "tipo": "Opinião",
+     "texto": "A festa ajuda, mas não paga o aluguel de março."
+    }
+   ],
+   "grafico": [
+    {
+     "rotulo": "Dias de Carnaval",
+     "valor": 24
+    },
+    {
+     "rotulo": "Resto do ano",
+     "valor": 341
+    }
+   ],
+   "materia": "e-nos-outros-341-dias"
+  }
+ ]
+}

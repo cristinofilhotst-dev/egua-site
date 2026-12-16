@@ -1,0 +1,227 @@
+# Painel da ÉGUA! (Decap CMS). Funciona quando o site estiver no GitHub
+# e hospedado (Netlify ou Cloudflare Pages). Não coloque senha nem token aqui:
+# o login é feito pelo GitHub/Netlify Identity, configurado na hospedagem.
+backend:
+  name: git-gateway        # Netlify Identity. Em Cloudflare Pages, troque por: name: github + repo: <usuario>/<repositorio>
+  branch: main
+publish_mode: editorial_workflow   # rascunho → revisão → publicado. Nada vai pro ar sem aprovação.
+locale: pt
+media_folder: img/uploads
+public_folder: img/uploads
+site_url: https://eguama.com.br
+display_url: https://eguama.com.br
+
+collections:
+  - name: conteudo
+    label: Conteúdo do site
+    editor: {preview: false}
+    files:
+      - name: atualidades
+        label: "O que tá dando o que falar?"
+        file: data/atualidades.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Assuntos
+            widget: list
+            max: 5
+            fields:
+              - {name: categoria, label: Categoria, widget: select, options: ["Política e gestão pública", "Economia e negócios", "Cotidiano da Ilha", "Cultura e comportamento", "Oportunidades"]}
+              - {name: titulo, label: Título}
+              - {name: link, label: "Link (ex.: materia.html#slug)"}
+
+      - name: materias
+        label: Matérias
+        file: data/materias.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Matérias
+            widget: list
+            summary: "{{fields.titulo}} ({{fields.status}})"
+            fields:
+              - {name: slug, label: "Endereço (sem acento, com hífen)", pattern: ['^[a-z0-9-]+$', "Só letras minúsculas, números e hífen"]}
+              - {name: titulo, label: Título}
+              - {name: linha_fina, label: Linha fina}
+              - {name: editoria, label: Editoria, widget: select, options: ["Comentário", "Leituras da Ilha", "Faz a conta", "Prometeu, tá anotado", "Foi você quem mostrou", "O Maranhão que dá certo", "Rapaz, aqui dá negócio!"]}
+              - {name: categoria, label: Categoria, widget: select, options: ["Política e gestão pública", "Economia e negócios", "Cotidiano da Ilha", "Cultura e comportamento", "Oportunidades"]}
+              - {name: status, label: Situação, widget: select, options: [{label: Publicada, value: publicada}, {label: Em apuração, value: em-apuracao}]}
+              - {name: publicada_em, label: Publicada em, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+              - {name: atualizada_em, label: Atualizada em, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+              - {name: autor, label: Autor, default: Redação ÉGUA!}
+              - {name: chamada, label: Frase de abertura, required: false}
+              - {name: corpo, label: "Parágrafos (## = intertítulo, > = citação)", widget: list, field: {name: p, label: Parágrafo, widget: text}}
+              - {name: fatos, label: O que a gente confirmou, widget: list, required: false}
+              - {name: perguntas, label: O que ainda está em aberto, widget: list, required: false}
+              - {name: conta, label: "Faz a conta ligada (slug)", required: false}
+              - {name: foto, label: Foto, widget: image, required: false}
+              - {name: foto_credito, label: "Crédito da foto (se ilustrativa, diga isso)", required: false}
+
+      - name: contas
+        label: Faz a conta
+        file: data/contas.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Contas
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - {name: slug, label: Endereço}
+              - {name: titulo, label: Título}
+              - {name: numero, label: O número}
+              - {name: unidade, label: Unidade}
+              - {name: origem, label: Origem do dado, widget: text}
+              - {name: metodologia, label: Metodologia, widget: text}
+              - {name: conta, label: A conta}
+              - name: fonte
+                label: Fonte
+                widget: object
+                fields:
+                  - {name: nome, label: Nome}
+                  - {name: url, label: "Link (obrigatório para publicar)", required: false}
+                  - {name: situacao, label: Observação, required: false}
+              - {name: impacto, label: Impacto, widget: text}
+              - {name: interpretacao, label: Interpretação (opinião), widget: text}
+              - {name: solucoes, label: Soluções, widget: list}
+              - name: classificacao
+                label: Fato, estimativa, hipótese ou opinião
+                widget: list
+                fields:
+                  - {name: tipo, label: Tipo, widget: select, options: [Fato, Estimativa, Hipótese, Opinião]}
+                  - {name: texto, label: Afirmação}
+              - name: grafico
+                label: Gráfico (só com dado confiável)
+                widget: list
+                required: false
+                fields:
+                  - {name: rotulo, label: Rótulo}
+                  - {name: valor, label: Valor, widget: number, value_type: float}
+              - {name: materia, label: "Matéria ligada (slug)", required: false}
+
+      - name: compromissos
+        label: "Prometeu, tá anotado"
+        file: data/compromissos.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Compromissos
+            widget: list
+            summary: "{{fields.compromisso}} — {{fields.situacao}}"
+            fields:
+              - {name: compromisso, label: Compromisso}
+              - {name: orgao, label: Órgão responsável}
+              - {name: categoria, label: Categoria}
+              - {name: bairro, label: Bairro, required: false}
+              - {name: data_anuncio, label: Data do anúncio, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+              - {name: valor, label: "Valor previsto (ex.: R$ 2,4 milhões)", required: false}
+              - {name: prazo, label: Prazo original, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+              - {name: situacao, label: Situação, widget: select, options: ["Anunciado", "Em andamento", "Atrasado", "Entregue", "Suspenso", "Sem informação atualizada"]}
+              - name: fonte
+                label: Fonte oficial
+                widget: object
+                fields:
+                  - {name: nome, label: Nome}
+                  - {name: url, label: Link}
+              - {name: atualizado_em, label: Última atualização, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+              - name: historico
+                label: Histórico
+                widget: list
+                required: false
+                fields:
+                  - {name: data, label: Data, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+                  - {name: texto, label: O que aconteceu}
+
+      - name: contribuicoes
+        label: Foi você quem mostrou
+        file: data/contribuicoes.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Colaborações
+            widget: list
+            summary: "{{fields.bairro}} — {{fields.situacao}}"
+            fields:
+              - {name: publicar, label: "Verificado e autorizado: pode publicar", widget: boolean, default: false}
+              - {name: video, label: Vídeo vertical, widget: file, required: false}
+              - {name: bairro, label: Bairro}
+              - {name: data, label: Data, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
+              - {name: categoria, label: Categoria}
+              - {name: descricao, label: Descrição, widget: text}
+              - {name: credito, label: "Crédito autorizado (vazio = anônimo)", required: false}
+              - {name: situacao, label: Situação da apuração, widget: select, options: [{label: Recebido, value: recebido}, {label: Em apuração, value: em-apuracao}, {label: Confirmado, value: confirmado}, {label: Não confirmado, value: nao-confirmado}]}
+              - {name: atualizacao, label: Atualização, required: false}
+
+      - name: dacerto
+        label: O Maranhão que dá certo
+        file: data/dacerto.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Histórias
+            widget: list
+            fields:
+              - {name: titulo, label: Título}
+              - {name: bairro, label: Bairro ou cidade}
+              - {name: resumo, label: Resumo}
+              - {name: link, label: "Link (ex.: materia.html#slug)"}
+
+      - name: oportunidades
+        label: "Rapaz, aqui dá negócio!"
+        file: data/oportunidades.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Oportunidades
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - {name: slug, label: Endereço}
+              - {name: titulo, label: Título}
+              - {name: chamada, label: Chamada}
+              - {name: problema, label: Problema, widget: text}
+              - {name: contexto, label: Contexto local, widget: text}
+              - {name: demanda, label: Demanda potencial, widget: text}
+              - {name: quem, label: Quem poderia resolver, widget: text}
+              - {name: modelos, label: Modelos de negócio, widget: list}
+              - {name: barreiras, label: Barreiras, widget: list}
+              - {name: competencias, label: Empresas e competências locais, widget: text}
+              - name: fontes
+                label: Fontes
+                widget: list
+                fields:
+                  - {name: nome, label: Nome}
+                  - {name: url, label: Link}
+              - {name: limites, label: Limitações, widget: text}
+
+      - name: servicos
+        label: Bora trabalhar junto?
+        file: data/servicos.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: itens
+            label: Serviços
+            widget: list
+            fields:
+              - {name: slug, label: Endereço}
+              - {name: titulo, label: Nome}
+              - {name: chamada, label: Chamada}
+              - {name: descricao, label: Descrição, widget: text}
+              - {name: entregaveis, label: Entregáveis, widget: list}
+              - {name: beneficios, label: Benefícios, widget: list}
+              - {name: contratacao, label: "Contratação (diga 'sob orçamento' ou 'sob consulta')", widget: text}
+
+      - name: config
+        label: Configurações (WhatsApp, canal, e-mail, medição)
+        file: data/config.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - {name: whatsapp_redacao, label: "WhatsApp da redação (só dígitos, com DDD)", required: false}
+          - {name: whatsapp_comercial, label: "WhatsApp comercial (só dígitos, com DDD)", required: false}
+          - {name: canal_whatsapp_url, label: Link do canal no WhatsApp, required: false}
+          - {name: email_redacao, label: E-mail da redação, required: false}
+          - {name: email_comercial, label: E-mail comercial, required: false}
+          - {name: instagram_url, label: Link do Instagram}
+          - {name: instagram_usuario, label: Usuário do Instagram}
+          - {name: dominio, label: "Domínio (https://...)"}
+          - {name: ga4_id, label: "ID do Google Analytics 4 (G-XXXX). É público, não é senha.", required: false}

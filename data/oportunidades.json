@@ -1,0 +1,140 @@
+{
+ "_leia": "Rapaz, aqui dá negócio! Não invente tamanho de mercado: use 'a estimar' até ter fonte.",
+ "itens": [
+  {
+   "slug": "imoveis-historicos",
+   "titulo": "Imóveis históricos",
+   "chamada": "Casarão fechado no Centro é problema de patrimônio. E é ponto comercial esperando projeto, crédito e coragem.",
+   "problema": "Imóveis do Centro Histórico fechados ou subutilizados, com custo alto de conservação.",
+   "contexto": "O Centro Histórico de São Luís é Patrimônio Mundial da UNESCO desde 1997. Reformar exige seguir regras de preservação, o que aumenta prazo e custo.",
+   "demanda": "A estimar. Ainda não há levantamento verificado de imóveis disponíveis e de interessados.",
+   "quem": "Arquitetos e engenheiros de restauro, construtoras especializadas, empreendedores de comércio, hospedagem e moradia.",
+   "modelos": [
+    "Uso misto: comércio embaixo, moradia em cima.",
+    "Hospedagem e serviços para quem visita.",
+    "Espaços compartilhados de trabalho e cultura."
+   ],
+   "barreiras": [
+    "Custo e prazo das aprovações de patrimônio.",
+    "Crédito para reforma.",
+    "Segurança e movimento à noite."
+   ],
+   "competencias": "A mapear. Conhece quem faz isso bem? Indica pra gente.",
+   "fontes": [
+    {
+     "nome": "UNESCO: Centro Histórico de São Luís",
+     "url": "https://whc.unesco.org/en/list/821"
+    }
+   ],
+   "limites": "Análise preliminar. Não substitui estudo de viabilidade."
+  },
+  {
+   "slug": "turismo-de-experiencia",
+   "titulo": "Turismo de experiência",
+   "chamada": "O turista vem, tira foto no Reviver e vai embora. Quem vende a noite, a comida e a história que fazem ele ficar mais um dia?",
+   "problema": "Visita curta e gasto concentrado em poucos pontos.",
+   "contexto": "São Luís tem cultura popular forte o ano inteiro, mas boa parte da oferta é pensada só para os períodos de festa.",
+   "demanda": "A estimar com dados oficiais de turismo antes de publicar números.",
+   "quem": "Guias, produtores culturais, restaurantes, grupos de bumba meu boi e reggae, agências locais.",
+   "modelos": [
+    "Roteiros guiados com mestres da cultura popular.",
+    "Experiências gastronômicas.",
+    "Pacotes fora de temporada."
+   ],
+   "barreiras": [
+    "Divulgação.",
+    "Transporte entre pontos.",
+    "Formalização de quem já faz."
+   ],
+   "competencias": "A mapear.",
+   "fontes": [],
+   "limites": "Análise preliminar, sem dados de fluxo turístico verificados ainda."
+  },
+  {
+   "slug": "manutencao-urbana",
+   "titulo": "Manutenção urbana",
+   "chamada": "Se a rua é aberta duas vezes, alguém ganha duas vezes. E se alguém ganhasse pra planejar uma vez só?",
+   "problema": "Retrabalho em obras por falta de compatibilização entre redes de água, esgoto, energia e telecomunicações.",
+   "contexto": "Ruas recém-asfaltadas reabertas para outras obras são queixa frequente. Os custos precisam ser levantados caso a caso.",
+   "demanda": "Prefeituras, concessionárias e condomínios que precisam planejar obras.",
+   "quem": "Engenharia de interferências, cadastro de redes, gestão de obras.",
+   "modelos": [
+    "Mapeamento de redes subterrâneas.",
+    "Gestão integrada de cronogramas de obra.",
+    "Manutenção preventiva contratada."
+   ],
+   "barreiras": [
+    "Contratação pública.",
+    "Dados de redes dispersos entre empresas."
+   ],
+   "competencias": "A mapear.",
+   "fontes": [],
+   "limites": "A ÉGUA! não intermedeia contratação pública."
+  },
+  {
+   "slug": "economia-criativa",
+   "titulo": "Economia criativa",
+   "chamada": "Boi, reggae, bordado, culinária. A cultura já gira renda. Falta virar negócio o ano inteiro, não só na festa.",
+   "problema": "Renda concentrada nos períodos de festa.",
+   "contexto": "Bordadeiras, músicos, operadores de som e cozinheiras trabalham meses para poucos dias de pico.",
+   "demanda": "A confirmar com compradores locais: lojas, hotéis, eventos corporativos.",
+   "quem": "Artesãos, coletivos culturais, designers, lojas de souvenir, empresas de eventos.",
+   "modelos": [
+    "Encomendas fora de época.",
+    "Produtos derivados com marca local.",
+    "Oficinas e experiências pagas."
+   ],
+   "barreiras": [
+    "Capital de giro.",
+    "Acesso a compradores.",
+    "Precificação."
+   ],
+   "competencias": "A mapear.",
+   "fontes": [],
+   "limites": "Só falamos em oportunidade confirmada quando há interesse dos dois lados."
+  },
+  {
+   "slug": "servicos-especializados",
+   "titulo": "Serviços especializados",
+   "chamada": "Drenagem, conservação, gestão de obra. A cidade compra de fora um conhecimento que podia formar aqui.",
+   "problema": "Falta de oferta local em serviços técnicos específicos.",
+   "contexto": "Hipótese a verificar: parte dos serviços técnicos é contratada fora do estado.",
+   "demanda": "A estimar.",
+   "quem": "Profissionais técnicos, universidades, escolas técnicas, empresas de engenharia.",
+   "modelos": [
+    "Consultorias locais.",
+    "Formação técnica em parceria.",
+    "Consórcios de pequenas empresas."
+   ],
+   "barreiras": [
+    "Certificações.",
+    "Escala.",
+    "Acesso a contratos."
+   ],
+   "competencias": "A mapear.",
+   "fontes": [],
+   "limites": "Hipótese ainda não verificada."
+  },
+  {
+   "slug": "negocios-de-bairro",
+   "titulo": "Negócios de bairro",
+   "chamada": "A oficina, o salão, a padaria. Quem resolve o problema do bairro antes da prefeitura merece ser conhecido.",
+   "problema": "Pequenos negócios invisíveis fora do próprio bairro.",
+   "contexto": "Muito serviço essencial da Ilha é feito por negócios de bairro, com pouca presença digital.",
+   "demanda": "Moradores e empresas que procuram fornecedores próximos.",
+   "quem": "Comerciantes e prestadores de serviço de bairro.",
+   "modelos": [
+    "Vitrine digital por bairro.",
+    "Compras coletivas locais.",
+    "Parcerias entre negócios vizinhos."
+   ],
+   "barreiras": [
+    "Tempo e conhecimento digital.",
+    "Formalização."
+   ],
+   "competencias": "A mapear.",
+   "fontes": [],
+   "limites": "Análise preliminar."
+  }
+ ]
+}

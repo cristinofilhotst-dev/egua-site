@@ -1,0 +1,12 @@
+{
+ "_leia": "Configurações do site. Preencha antes do lançamento. Números com DDD, só dígitos (ex.: 98999999999). Não coloque senhas nem tokens aqui: tokens ficam nas variáveis de ambiente da hospedagem.",
+ "whatsapp_redacao": "",
+ "whatsapp_comercial": "",
+ "canal_whatsapp_url": "",
+ "email_redacao": "contato@eguama.com.br",
+ "email_comercial": "contato@eguama.com.br",
+ "instagram_url": "https://www.instagram.com/egua.ma/",
+ "instagram_usuario": "@egua.ma",
+ "dominio": "https://eguama.com.br",
+ "ga4_id": ""
+}

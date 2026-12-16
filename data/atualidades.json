@@ -1,0 +1,30 @@
+{
+ "_leia": "Faixa 'O que tá dando o que falar?'. Cada item aponta para uma matéria (slug) ou oportunidade.",
+ "itens": [
+  {
+   "categoria": "Política e gestão pública",
+   "titulo": "A placa tem data. E a entrega?",
+   "link": "materia.html#placa-tem-data"
+  },
+  {
+   "categoria": "Economia e negócios",
+   "titulo": "O Carnaval tem 24 dias. E os outros 341?",
+   "link": "materia.html#e-nos-outros-341-dias"
+  },
+  {
+   "categoria": "Cotidiano da Ilha",
+   "titulo": "A rua ganhou asfalto ou assinatura?",
+   "link": "materia.html#mesma-obra-duas-vezes"
+  },
+  {
+   "categoria": "Cultura e comportamento",
+   "titulo": "Quanto gira o reggae numa noite?",
+   "link": "materia.html#reggae-na-ilha"
+  },
+  {
+   "categoria": "Oportunidades",
+   "titulo": "Casarão fechado é problema ou ponto comercial?",
+   "link": "oportunidade.html#imoveis-historicos"
+  }
+ ]
+}

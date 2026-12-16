@@ -1,0 +1,66 @@
+{
+ "_leia": "Bora trabalhar junto? Sem preço fixo: sob orçamento ou sob consulta. Não invente clientes nem resultados.",
+ "itens": [
+  {
+   "slug": "studio",
+   "titulo": "ÉGUA! Studio",
+   "chamada": "A história do teu negócio contada do jeito que a Ilha entende.",
+   "descricao": "Produção comercial de vídeos e narrativas de negócios para os canais do cliente. Sempre identificada como produção comercial.",
+   "entregaveis": [
+    "Vídeo vertical de até 60 segundos.",
+    "Uma locação e uma entrevista.",
+    "Legendas e uma rodada de revisão.",
+    "Entrega em até sete dias úteis após a gravação."
+   ],
+   "beneficios": [
+    "Linguagem local, sem cara de propaganda genérica.",
+    "Roteiro focado em como o negócio resolve o problema do cliente."
+   ],
+   "contratacao": "Escopo e custos aprovados por escrito. Sob orçamento."
+  },
+  {
+   "slug": "patrocinio",
+   "titulo": "Patrocínio de séries",
+   "chamada": "Tua marca apoia uma série sobre um tema que importa pra Ilha.",
+   "descricao": "Formato comercial identificado. O apoio aparece. A opinião editorial continua nossa.",
+   "entregaveis": [
+    "Série editorial com identificação do patrocinador.",
+    "Relatório de entrega ao final."
+   ],
+   "beneficios": [
+    "Associação com temas relevantes da cidade."
+   ],
+   "contratacao": "A marca não compra a opinião editorial. Sob consulta."
+  },
+  {
+   "slug": "inteligencia",
+   "titulo": "ÉGUA! Inteligência",
+   "chamada": "Leitura de setor, bairro ou demanda local, com fontes e limites.",
+   "descricao": "Estudos de oportunidades, demandas locais, setores e tendências.",
+   "entregaveis": [
+    "Brief com fontes, hipóteses e limitações.",
+    "Próximos passos possíveis."
+   ],
+   "beneficios": [
+    "Decisão com base local, não só em percepção."
+   ],
+   "contratacao": "Começamos com briefs pequenos sob encomenda."
+  },
+  {
+   "slug": "conecta",
+   "titulo": "ÉGUA! Conecta",
+   "chamada": "Uma mesa, um problema, 45 minutos.",
+   "descricao": "Encontros pequenos que juntam quem precisa conversar para sair com um próximo passo.",
+   "entregaveis": [
+    "Encontro de 45 minutos com até oito pessoas.",
+    "Síntese enviada em 48 horas.",
+    "Checagem do combinado em 15 dias.",
+    "Resultado publicado em 30 dias, com autorização."
+   ],
+   "beneficios": [
+    "Conexões com consentimento, sem intermediar contratação pública."
+   ],
+   "contratacao": "O apoiador pode custear o encontro. Não escolhe convidados, fornecedores ou conclusões."
+  }
+ ]
+}
