@@ -58,3 +58,8 @@ dialog#post::backdrop{background:rgba(17,17,17,.7)}
 .tx2{position:absolute;top:0;right:0;bottom:0;width:58%;background:var(--az) 0 0/22cqi 22cqi;filter:grayscale(1);opacity:.07;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
 .t-k .tx2,.t-b .tx2{filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.09}
 .tile>.tt,.tile>.tx{position:relative;z-index:1}
+
+/* posts reais: a arte original do Insta, 4:5 */
+.tile.t-real{padding:0;background:#111;aspect-ratio:4/5}
+.tile.t-real img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.t-real .tn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.72);color:#fff;font:700 12px/1 Inter,sans-serif;padding:6px 8px;border-radius:99px}

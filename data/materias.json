@@ -2,6 +2,110 @@
  "_leia": "Matérias. status: 'publicada' ou 'em-apuracao'. Datas no formato AAAA-MM-DD. No corpo, '## ' abre intertítulo e '> ' abre citação. Foto ilustrativa precisa dizer isso no crédito.",
  "itens": [
   {
+   "slug": "camara-955-cargos",
+   "titulo": "Égua, rapaz! R$ 38,85 milhões a mais por ano?",
+   "linha_fina": "Entenda o impacto financeiro potencial das duas medidas aprovadas pela Câmara de São Luís.",
+   "editoria": "Faz a conta",
+   "categoria": "Política e gestão pública",
+   "status": "publicada",
+   "publicada_em": "2026-12-16",
+   "atualizada_em": "2026-12-16",
+   "autor": "Redação ÉGUA!",
+   "chamada": "",
+   "corpo": [
+    "A Câmara Municipal de São Luís aprovou, na terça-feira (15), na última sessão ordinária do ano, duas medidas em regime de urgência. A informação é do Imirante, que teve acesso aos projetos e à nota técnica.",
+    "A primeira, o Projeto de Resolução nº 008/2026, da Mesa Diretora, cria 955 cargos comissionados. Nas estruturas contempladas, o total passa de 1.181 para 2.136. Cada um dos 31 gabinetes de vereador vai de 16 para 36 cargos, alta de 125%. Segundo a nota técnica citada pelo Imirante, o impacto é de R$ 33.272.616 em 12 meses, sem encargos patronais.",
+    "A segunda, o Projeto de Resolução nº 007/2026, do vereador Beto Castro (Avante), presidente eleito para 2027-2028, eleva o limite mensal da verba indenizatória de cada vereador de R$ 20 mil para R$ 35 mil, alta de 75%. É reembolso de despesas do mandato, não salário. Com 31 vereadores, a diferença pode chegar a R$ 5.580.000 por ano (31 × R$ 15.000 × 12).",
+    "Bora fazer essa conta? R$ 33.272.616 + R$ 5.580.000 = R$ 38.852.616 por ano. É projeção: o valor só se realiza se todos os cargos forem preenchidos e todo o limite de reembolso for usado. Não inclui encargos patronais.",
+    "Os defensores dizem que a reorganização regulariza trabalhadores que já atuam na Câmara. O autor do reembolso afirma que o limite não era reajustado desde dezembro de 2012. Na discussão, houve questionamentos sobre a quantidade de cargos, a estrutura física e a transparência das funções.",
+    "Um ponto de atenção: o Jornal Pequeno, em 16/12, tratou o projeto de cargos como proposta ainda em tramitação. Imirante e Portal R92 relatam a aprovação em plenário no dia 15.",
+    "## Comentário da ÉGUA! (opinião)",
+    "Criar cargo é uma coisa, preencher é outra, e servir à população é uma terceira. A gente vai acompanhar quantos cargos serão de fato ocupados e o que muda no serviço."
+   ],
+   "fatos": [
+    "Criação de 955 cargos comissionados: o total passa de 1.181 para 2.136 (Imirante e Jornal Pequeno).",
+    "Cada um dos 31 gabinetes vai de 16 para 36 cargos (Imirante e Jornal Pequeno).",
+    "Limite mensal de reembolso por vereador de R$ 20 mil para R$ 35 mil (Imirante; o Portal R92 repete os mesmos números)."
+   ],
+   "perguntas": [
+    "O Jornal Pequeno, em 16/12, tratou o projeto de cargos como proposta ainda em tramitação. Imirante e Portal R92 relatam a aprovação em plenário no dia 15.",
+    "Os projetos de resolução e a nota técnica não foram consultados diretamente: os valores são os publicados pelo Imirante.",
+    "Quantos cargos serão de fato ocupados."
+   ],
+   "fontes": [
+    {
+     "nome": "Imirante",
+     "data": "2026-12-15",
+     "url": "https://imirante.com/noticias/sao-luis/2026/12/15/ipolitica-camara-aprova-955-cargos-aumento-ressarcimento"
+    },
+    {
+     "nome": "Portal R92",
+     "data": "2026-12-16",
+     "url": "https://r92.com.br/camara-de-sao-luis-aprova-criacao-de-955-cargos-comissionados-e-aumento-de-reembolso-de-vereadores/"
+    },
+    {
+     "nome": "Jornal Pequeno",
+     "data": "2026-12-16",
+     "url": "https://jornalpequeno.com.br/2026/12/16/camara-de-sao-luis-propoe-criar-955-cargos-comissionados/"
+    }
+   ],
+   "conta": "camara-955-cargos",
+   "post": "fac-001-camara",
+   "foto": "img/materias/camara-955-cargos.webp",
+   "foto_credito": "Ilustração editorial — ÉGUA!"
+  },
+  {
+   "slug": "orcamento-2027",
+   "titulo": "R$ 6,9 bilhões pra 2027. Quanto dá pra cada um?",
+   "linha_fina": "A Câmara aprovou sem emendas o orçamento de São Luís para 2027: R$ 6,925 bilhões previstos, 14,8% a mais que em 2026.",
+   "editoria": "Faz a conta",
+   "categoria": "Política e gestão pública",
+   "status": "publicada",
+   "publicada_em": "2026-12-16",
+   "atualizada_em": "2026-12-16",
+   "autor": "Redação ÉGUA!",
+   "chamada": "",
+   "corpo": [
+    "A Câmara Municipal de São Luís aprovou na terça-feira (15), em dois turnos e sem nenhuma emenda, a Lei Orçamentária Anual de 2027. Segundo o Imirante, o texto é o mesmo que a Prefeitura enviou em 19 de outubro e prevê R$ 6,925 bilhões em receitas e despesas. A lei segue para sanção da prefeita Esmênia Miranda (PSD).",
+    "O presidente da Comissão de Orçamento, vereador Raimundo Penha (PDT), disse que a votação sem emendas atendeu a um pedido da equipe da prefeita. O limite de 25% para créditos suplementares e remanejamentos foi mantido, cerca de R$ 1,731 bilhão que a Prefeitura pode realocar sem nova autorização.",
+    "Bora fazer essa conta? Em 2026, o orçamento aprovado foi de R$ 6.031.163.583,55, segundo O Imparcial. A previsão para 2027 é R$ 894 milhões maior, alta nominal de 14,8%, sem descontar a inflação.",
+    "Dividindo os R$ 6,925 bilhões pela população estimada pelo IBGE para São Luís em 2025, de 1.089.215 habitantes (dado publicado pelo O Imparcial), dá R$ 6.358 por pessoa no ano, ou cerca de R$ 530 por mês. É uma régua para entender o tamanho do orçamento, não dinheiro que chega a alguém.",
+    "Pela distribuição publicada, a saúde tem R$ 1,734 bilhão (25,05%) e a educação, R$ 1,640 bilhão (23,69%). Juntas, somam R$ 3,375 bilhões. Na saúde, isso dá R$ 1.592 por habitante no ano.",
+    "Tudo isso é orçamento previsto. O que vai ser empenhado, liquidado e pago só aparece na execução, ao longo de 2027.",
+    "## Comentário da ÉGUA! (opinião)",
+    "Orçamento aprovado sem nenhuma emenda é raro e diz muito sobre a relação entre Câmara e Prefeitura. A conta que importa vem depois: quanto do previsto vira serviço na rua."
+   ],
+   "fatos": [
+    "A Lei Orçamentária de 2027 prevê R$ 6,925 bilhões e foi aprovada em 15/12/2026, em dois turnos, sem emendas (Imirante).",
+    "O orçamento aprovado para 2026 foi de R$ 6.031.163.583,55 (O Imparcial).",
+    "População estimada pelo IBGE para São Luís em 2025: 1.089.215 habitantes (publicada pelo O Imparcial)."
+   ],
+   "perguntas": [
+    "O que vai ser empenhado, liquidado e pago só aparece na execução, ao longo de 2027."
+   ],
+   "fontes": [
+    {
+     "nome": "Imirante",
+     "data": "2026-12-15",
+     "url": "https://m.imirante.com/noticias/sao-luis/2026/12/15/ipolitica-camara-aprova-orcamento-r-69-bilhoes-luis"
+    },
+    {
+     "nome": "O Imparcial",
+     "data": "2026-02-26",
+     "url": "https://oimparcial.com.br/noticias/2026/02/camara-de-sao-luis-aprova-orcamento-de-r-6-bilhoes-para-2026-e-impoe-limites-a-braide/"
+    },
+    {
+     "nome": "O Imparcial",
+     "data": "2025-08",
+     "url": "https://oimparcial.com.br/noticias/2025/08/maranhao-ultrapassa-7-milhoes-de-habitantes/"
+    }
+   ],
+   "conta": "orcamento-2027",
+   "post": "fac-002-orcamento-2027",
+   "foto": "img/materias/orcamento-2027.webp",
+   "foto_credito": "Arte: Faz a conta — ÉGUA!"
+  },
+  {
    "slug": "e-nos-outros-341-dias",
    "titulo": "E nos outros 341 dias?",
    "linha_fina": "O Carnaval movimenta a cidade. A pergunta é o que sustenta quem vende o ano inteiro.",

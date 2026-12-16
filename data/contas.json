@@ -2,6 +2,131 @@
  "_leia": "Faz a conta. Todo número precisa de origem, metodologia, conta e fonte. Classifique cada afirmação como Fato, Estimativa, Hipótese ou Opinião. Gráfico só com dado confiável.",
  "itens": [
   {
+   "slug": "camara-955-cargos",
+   "titulo": "Égua, rapaz! R$ 38,85 milhões a mais por ano?",
+   "numero": "R$ 38,85 mi",
+   "unidade": "por ano",
+   "origem": "Projetos de Resolução nº 007/2026 e nº 008/2026, aprovados pela Câmara de São Luís em 15/12/2026, e nota técnica citada pelo Imirante (impacto de R$ 33.272.616 em 12 meses, sem encargos patronais).",
+   "metodologia": "Soma do impacto anual dos cargos informado na nota técnica com a diferença máxima do reembolso: 31 vereadores × R$ 15.000 × 12 meses.",
+   "conta": "R$ 33.272.616 + R$ 5.580.000 = R$ 38.852.616 por ano",
+   "fontes": [
+    {
+     "nome": "Imirante",
+     "data": "2026-12-15",
+     "url": "https://imirante.com/noticias/sao-luis/2026/12/15/ipolitica-camara-aprova-955-cargos-aumento-ressarcimento"
+    },
+    {
+     "nome": "Portal R92",
+     "data": "2026-12-16",
+     "url": "https://r92.com.br/camara-de-sao-luis-aprova-criacao-de-955-cargos-comissionados-e-aumento-de-reembolso-de-vereadores/"
+    },
+    {
+     "nome": "Jornal Pequeno",
+     "data": "2026-12-16",
+     "url": "https://jornalpequeno.com.br/2026/12/16/camara-de-sao-luis-propoe-criar-955-cargos-comissionados/"
+    }
+   ],
+   "impacto": "É projeção: o valor só se realiza se todos os cargos forem preenchidos e todo o limite de reembolso for usado. Não inclui encargos patronais.",
+   "interpretacao": "Criar cargo é uma coisa, preencher é outra, e servir à população é uma terceira. A gente vai acompanhar quantos cargos serão de fato ocupados e o que muda no serviço.",
+   "solucoes": [
+    "Acompanhar quantos cargos serão de fato ocupados.",
+    "Acompanhar o que muda no serviço."
+   ],
+   "classificacao": [
+    {
+     "tipo": "Fato",
+     "texto": "955 cargos criados: de 1.181 para 2.136."
+    },
+    {
+     "tipo": "Fato",
+     "texto": "Reembolso de R$ 20 mil para R$ 35 mil por mês, por vereador. Reembolso não é salário."
+    },
+    {
+     "tipo": "Estimativa",
+     "texto": "R$ 38.852.616 por ano, se tudo for preenchido e usado."
+    },
+    {
+     "tipo": "Opinião",
+     "texto": "Criar cargo é uma coisa, preencher é outra, e servir à população é uma terceira. A gente vai acompanhar quantos cargos serão de fato ocupados e o que muda no serviço."
+    }
+   ],
+   "grafico": [
+    {
+     "rotulo": "Cargos",
+     "valor": 33272616,
+     "texto": "R$ 33,27 mi"
+    },
+    {
+     "rotulo": "Reembolso",
+     "valor": 5580000,
+     "texto": "R$ 5,58 mi"
+    }
+   ],
+   "materia": "camara-955-cargos"
+  },
+  {
+   "slug": "orcamento-2027",
+   "titulo": "R$ 6,9 bilhões pra 2027. Quanto dá pra cada um?",
+   "numero": "R$ 6.358",
+   "unidade": "por pessoa no ano",
+   "origem": "Lei Orçamentária Anual de 2027 de São Luís, aprovada pela Câmara em 15/12/2026 (Imirante), e estimativa do IBGE para a população de 2025 (publicada pelo O Imparcial).",
+   "metodologia": "Divisão do orçamento previsto pela população estimada. É uma régua para entender o tamanho do orçamento, não dinheiro que chega a alguém.",
+   "conta": "R$ 6.925.000.000 ÷ 1.089.215 habitantes = R$ 6.358 por pessoa no ano (cerca de R$ 530 por mês)",
+   "fontes": [
+    {
+     "nome": "Imirante",
+     "data": "2026-12-15",
+     "url": "https://m.imirante.com/noticias/sao-luis/2026/12/15/ipolitica-camara-aprova-orcamento-r-69-bilhoes-luis"
+    },
+    {
+     "nome": "O Imparcial",
+     "data": "2026-02-26",
+     "url": "https://oimparcial.com.br/noticias/2026/02/camara-de-sao-luis-aprova-orcamento-de-r-6-bilhoes-para-2026-e-impoe-limites-a-braide/"
+    },
+    {
+     "nome": "O Imparcial",
+     "data": "2025-08",
+     "url": "https://oimparcial.com.br/noticias/2025/08/maranhao-ultrapassa-7-milhoes-de-habitantes/"
+    }
+   ],
+   "impacto": "A previsão para 2027 é R$ 894 milhões maior que a de 2026, alta nominal de 14,8%, sem descontar a inflação. Na saúde, R$ 1.592 por habitante no ano.",
+   "interpretacao": "Orçamento aprovado sem nenhuma emenda é raro e diz muito sobre a relação entre Câmara e Prefeitura. A conta que importa vem depois: quanto do previsto vira serviço na rua.",
+   "solucoes": [
+    "Comparar o previsto com o executado ao longo de 2027."
+   ],
+   "classificacao": [
+    {
+     "tipo": "Fato",
+     "texto": "R$ 6,925 bilhões previstos, aprovados sem emendas."
+    },
+    {
+     "tipo": "Fato",
+     "texto": "Em 2026, o orçamento aprovado foi de R$ 6.031.163.583,55."
+    },
+    {
+     "tipo": "Estimativa",
+     "texto": "R$ 6.358 por pessoa no ano, com a população estimada pelo IBGE."
+    },
+    {
+     "tipo": "Opinião",
+     "texto": "Orçamento aprovado sem nenhuma emenda é raro e diz muito sobre a relação entre Câmara e Prefeitura. A conta que importa vem depois: quanto do previsto vira serviço na rua."
+    }
+   ],
+   "grafico": [
+    {
+     "rotulo": "Orçamento 2026",
+     "valor": 6031163583.55,
+     "texto": "R$ 6,03 bi"
+    },
+    {
+     "rotulo": "Orçamento 2027",
+     "valor": 6925000000,
+     "texto": "R$ 6,925 bi"
+    }
+   ],
+   "materia": "orcamento-2027"
+  },
+  {
    "slug": "dias-341",
    "titulo": "E nos outros 341 dias?",
    "numero": "341",

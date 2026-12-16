@@ -41,7 +41,7 @@ async function mostra(){
   if(!x) return naoAchou(null, 'index.html#faz-a-conta', 'Essa conta não está publicada.');
   titulo('Faz a conta: ' + x.titulo);
   const max = Math.max(...(x.grafico||[]).map(g => g.valor));
-  const fonte = x.fonte?.url ? `<a href="${esc(x.fonte.url)}" target="_blank" rel="noopener">${esc(x.fonte.nome)}</a>` : `${esc(x.fonte?.nome)}<br><span class="etq r">Link a confirmar</span> <small>${esc(x.fonte?.situacao||'')}</small>`;
+  const fonte = x.fontes?.length ? `<ul>${x.fontes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.data ? ` <small>(${esc(f.data.split('-').reverse().join('/'))})</small>` : ''}</li>`).join('')}</ul>` : x.fonte?.url ? `<a href="${esc(x.fonte.url)}" target="_blank" rel="noopener">${esc(x.fonte.nome)}</a>` : `${esc(x.fonte?.nome)}<br><span class="etq r">Link a confirmar</span> <small>${esc(x.fonte?.situacao||'')}</small>`;
   $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / <a href="index.html#faz-a-conta">Faz a conta</a></p>
     <span class="kick">Faz a conta</span><h1>${esc(x.titulo)}</h1>
     <div id="sh1" style="margin-bottom:28px"></div>
@@ -50,15 +50,15 @@ async function mostra(){
       <div><dt>Origem do dado</dt><dd>${esc(x.origem)}</dd></div>
       <div><dt>Metodologia</dt><dd>${esc(x.metodologia)}</dd></div>
       <div><dt>A conta</dt><dd><b style="font-size:22px">${esc(x.conta)}</b></dd></div>
-      <div><dt>Fonte</dt><dd>${fonte}</dd></div>
+      <div><dt>${x.fontes?.length > 1 ? 'Fontes' : 'Fonte'}</dt><dd>${fonte}</dd></div>
       <div><dt>Impacto</dt><dd>${esc(x.impacto)}</dd></div>
       <div><dt>Interpretação <small>(opinião)</small></dt><dd>${esc(x.interpretacao)}</dd></div>
       <div><dt>Soluções</dt><dd><ul>${(x.solucoes||[]).map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
     </dl>
     <aside class="lado">
-      ${x.grafico?.length ? `<div class="box" style="margin:0"><h2>Em barras</h2><div class="barras" role="img" aria-label="${x.grafico.map(g => g.rotulo + ': ' + g.valor).join('; ')}">${x.grafico.map((g,i) => `<div class="barra" style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.rotulo)} <b>${g.valor}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}</div></div>` : ''}
+      ${x.grafico?.length ? `<div class="box" style="margin:0"><h2>Em barras</h2><div class="barras" role="img" aria-label="${x.grafico.map(g => g.rotulo + ': ' + (g.texto||g.valor)).join('; ')}">${x.grafico.map((g,i) => `<div class="barra" style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.rotulo)} <b>${esc(g.texto||g.valor)}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}</div></div>` : ''}
       <div class="box" style="margin:0"><h2>O que é o quê</h2><ul class="tipos" style="margin:0">${(x.classificacao||[]).map(t => `<li><span class="etq ${COR[t.tipo]||''}">${esc(t.tipo)}</span><span>${esc(t.texto)}</span></li>`).join('')}</ul></div>
-      ${x.materia ? `<a class="btn" href="materia.html#${esc(x.materia)}">Ler o comentário</a>` : ''}
+      ${x.materia ? `<a class="btn" href="materia.html#${esc(x.materia)}">Ler o texto completo</a>` : ''}
     </aside></div>`;
   compartilhar($('#sh1'), 'conta.html#' + x.slug, 'Faz a conta: ' + x.titulo);
 }

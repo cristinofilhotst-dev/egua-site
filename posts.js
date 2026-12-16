@@ -1,46 +1,47 @@
-/* Um post só, dois lugares: o que entra aqui aparece no perfil @egua.ma e no site. */
+/* Posts que saíram no @egua.ma. Só entra aqui o que foi publicado de verdade, com as artes originais.
+   O mais novo primeiro. Pra incluir um post novo: copiar as artes pra img/insta/<id>/ e acrescentar um item. */
 window.EGUA_POSTS = [
-  {id:"rapaz", az:"textura", logo:"sangra", tipo:"texto", fundo:"y", fixado:true, quadro:"Fixado",
-   titulo:"Rapaz, alguém precisava falar disso!",
-   legenda:"Égua, a festa tem cronograma. E o desenvolvimento, tem? Aqui a gente vai olhar pro Maranhão de outro jeito: com humor, opinião, conta na ponta do lápis e vontade de ver essa terra crescer."},
-  {id:"comeco", az:"textura", logo:"marca", tipo:"texto", fundo:"k", fixado:true, quadro:"Fixado",
-   titulo:"A notícia é só o começo",
-   legenda:"A gente não quer te contar só o que aconteceu. Quer discutir por que aconteceu, quanto custou, o que poderia ser diferente e o que dá pra aprender. Se der bom, a gente conta também."},
-  {id:"problema", az:"faixa", logo:"carimbo", tipo:"foto", img:"img/reviver.webp", fixado:true, quadro:"Fixado",
-   titulo:"São Luís tem problema. E oportunidade.",
-   legenda:"Em cada dificuldade tem uma pergunta. Em muita pergunta, uma ideia de solução ou de negócio. Quem já tá fazendo diferente? Tu viu alguma coisa interessante? Manda pra gente."},
-  {id:"obra", az:"faixa", logo:"selo", tipo:"carrossel", fundo:"p", quadro:"Faz a conta",
-   titulo:"Quanto custa fazer a mesma obra duas vezes?",
-   legenda:"Asfaltaram. Dois meses depois, abriram de novo pra passar cano. Quem nunca viu isso no bairro? Passa pro lado que a gente explica o que tá por baixo da rua e quem deveria conversar antes.",
-   slides:["Quanto custa fazer a mesma obra duas vezes?","Égua! A rua ganhou asfalto ou um serviço por assinatura?","Redes de água, esgoto, energia e telecomunicações passam sob a rua.","Sem compatibilização, pode haver retrabalho, desvios e custos extras.","Mapear redes, avaliar drenagem e sincronizar projetos e cronogramas.","Gestão de interferências e manutenção planejada: quem oferece essa competência?","Quanto custou recompor o pavimento? Pedir registros antes de atribuir responsabilidades.","Isso aconteceu no teu bairro? Manda a história, fotos e possíveis soluções."]},
-  {id:"boi", az:"faixa", logo:"carimbo", tipo:"reel", img:"img/boi.webp", quadro:"Égua, que negócio!",
-   titulo:"Quem costura o São João?",
-   legenda:"Quando o boi entra na avenida, quantos meses de trabalho já passaram por essa roupa? Fomos na oficina perguntar. Spoiler: a festa começa bem antes do primeiro toque da matraca."},
-  {id:"placa", az:"textura", logo:"marca", tipo:"texto", fundo:"p", quadro:"Prometeu, tá anotado",
-   titulo:"Égua, a placa tem data. E a entrega?",
-   legenda:"A gente anotou. Daqui a 30 dias a gente volta lá pra ver. Se ficar pronta, a gente mostra também."},
-  {id:"reggae", az:"nenhum", logo:"carimbo", tipo:"foto", img:"img/reggae.webp", pb:true, quadro:"Na Ilha",
-   titulo:"Quanto gira o reggae na Ilha?",
-   legenda:"Radiola não se monta sozinha. Tem quem carrega, quem opera o som, quem vende na porta. Quanto roda numa noite dessas? Se tu trabalha nisso, chama a gente no direct."},
-  {id:"mar", az:"textura", logo:"selo", tipo:"texto", fundo:"p", quadro:"Tem jeito",
-   titulo:"O mar não cobra cachê. Só precisa de saneamento.",
-   legenda:"Praia lotada é bom pra todo mundo. Praia imprópria pro banho, não é bom pra ninguém. Tem jeito? Tem. Custa quanto? Essa é a próxima conta."},
-  {id:"dias", az:"nenhum", logo:"assina", tipo:"comentario", quadro:"Comentário",
-   titulo:"E nos outros 341 dias?",
-   legenda:"Égua! 24 dias de festa e mais de 720 apresentações. O Carnaval movimenta a economia, e quem vende na rua sabe disso melhor que ninguém. Agora, bora fazer a conta dos outros 341 dias?"},
-  {id:"negocio", az:"nenhum", logo:"sangra", tipo:"texto", fundo:"k", quadro:"Égua, que negócio!",
-   titulo:"Isso aqui dá negócio ou só dá conversa?",
-   legenda:"Cinco ideias de negócio pro Centro Histórico. Algumas já existem, outras tão só esperando alguém. Qual tu abriria?"},
-  {id:"certo", az:"nenhum", logo:"sangra", tipo:"texto", fundo:"y", quadro:"O Maranhão que dá certo",
-   titulo:"Deu certo. O que dá pra aprender daqui?",
-   legenda:"Nem tudo é reclamação. Quando funciona, a gente mostra e pergunta como fizeram."},
-  {id:"tuviu", az:"textura", logo:"marca", tipo:"texto", fundo:"b", quadro:"Tu viu?",
-   titulo:"Tu viu? Manda pra gente!",
-   legenda:"Viu uma situação engraçada, um problema, uma boa ideia ou um negócio diferente? Se for seguro, grava de 15 a 30 segundos e manda bairro, data e contexto."}
+ {
+  "id": "fac-001-camara",
+  "tipo": "carrossel",
+  "quadro": "Faz a conta",
+  "titulo": "Égua, rapaz! R$ 38,85 milhões a mais por ano?",
+  "legenda": "Égua, rapaz! R$ 38,85 milhões a mais por ano? 🧮\n\nA Câmara de São Luís aprovou duas medidas em urgência: +955 cargos comissionados e o limite de reembolso dos vereadores de R$ 20 mil para R$ 35 mil por mês.\n\nBora fazer essa conta? R$ 33.272.616 dos cargos + R$ 5.580.000 do reembolso = R$ 38.852.616 por ano.\n\nÉ projeção: só acontece se todos os cargos forem preenchidos e o limite de reembolso for usado inteiro. Reembolso não é salário.\n\nFontes: Imirante (15/12/2026), Portal R92 e Jornal Pequeno (16/12/2026). Arrasta pro lado e vê a conta inteira.\n\nRapaz, alguém precisava falar disso!",
+  "imgs": [
+   "img/insta/fac-001-camara/slide-01-capa.webp",
+   "img/insta/fac-001-camara/slide-02-o-que-aconteceu.webp",
+   "img/insta/fac-001-camara/slide-03-os-cargos.webp",
+   "img/insta/fac-001-camara/slide-04-o-reembolso.webp",
+   "img/insta/fac-001-camara/slide-05-faz-a-conta.webp",
+   "img/insta/fac-001-camara/slide-06-o-outro-lado-da-conta.webp",
+   "img/insta/fac-001-camara/slide-07-o-que-precisamos-saber.webp",
+   "img/insta/fac-001-camara/slide-08-encerramento.webp"
+  ],
+  "materia": "camara-955-cargos",
+  "data": "2026-12-16"
+ },
+ {
+  "id": "fac-002-orcamento-2027",
+  "tipo": "carrossel",
+  "quadro": "Faz a conta",
+  "titulo": "R$ 6,9 bilhões pra 2027. Quanto dá pra cada um?",
+  "legenda": "R$ 6,9 bilhões pra 2027. Quanto dá pra cada um? 🧮\n\nA Câmara de São Luís aprovou o orçamento de 2027 sem nenhuma emenda: R$ 6,925 bilhões previstos, 14,8% a mais que em 2026.\n\nBora fazer essa conta? Dividindo pela população estimada pelo IBGE, dá R$ 6.358 por pessoa no ano. Na saúde, R$ 1.592 por pessoa.\n\nÉ dinheiro previsto, não gasto. A gente vai comparar o previsto com o executado ao longo de 2027.\n\nFontes: Imirante (15/12/2026) e O Imparcial (26/02/2026 e ago/2025, estimativa do IBGE).\n\nMas e na prática? Arrasta pro lado.",
+  "imgs": [
+   "img/insta/fac-002-orcamento-2027/slide-01-capa.webp",
+   "img/insta/fac-002-orcamento-2027/slide-02-o-que-aconteceu.webp",
+   "img/insta/fac-002-orcamento-2027/slide-03-contra-2026.webp",
+   "img/insta/fac-002-orcamento-2027/slide-04-por-habitante.webp",
+   "img/insta/fac-002-orcamento-2027/slide-05-pra-onde-vai.webp",
+   "img/insta/fac-002-orcamento-2027/slide-06-faz-a-conta.webp",
+   "img/insta/fac-002-orcamento-2027/slide-07-o-que-precisamos-saber.webp",
+   "img/insta/fac-002-orcamento-2027/slide-08-encerramento.webp"
+  ],
+  "materia": "orcamento-2027",
+  "data": "2026-12-16"
+ }
 ];
 
-/* Ordem do feed, do mais novo pro mais antigo: alterna foto, texto e carrossel */
-window.EGUA_ORDEM = ["boi","placa","obra","negocio","reggae","mar","dias","certo","tuviu"];
+window.EGUA_ORDEM = EGUA_POSTS.map(p=>p.id);
 window.EGUA_FEED = () => EGUA_ORDEM.map(id=>EGUA_POSTS.find(p=>p.id===id));
 
 /* Cinco composições do logo, pra o feed não repetir:
@@ -50,6 +51,10 @@ window.EGUA_FEED = () => EGUA_ORDEM.map(id=>EGUA_POSTS.find(p=>p.id===id));
    carimbo = selo inclinado colado entre a foto e o texto
    assina  = sem logo, só a assinatura em texto */
 window.EGUA_TILE = function(p){
+  if(p.imgs){
+    const n = p._n || 1, src = p.imgs[n-1];
+    return `<div class="tile t-real"><img src="${src}" alt="${String(p.titulo).replace(/"/g,'&quot;')}, arte ${n} de ${p.imgs.length}" loading="lazy" width="1080" height="1350">${p.imgs.length>1?`<span class="tn">${n} / ${p.imgs.length}</span>`:''}</div>`;
+  }
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const tag = p.fixado ? 'Fixado' : p.tipo==="reel" ? '▶ Reel' : p.tipo==="carrossel" ? (p._n||1)+' / '+(p.slides||[]).length : '';
   const foto = p.tipo==="foto"||p.tipo==="reel";
@@ -80,13 +85,13 @@ window.EGUA_ABRIR = function(id){
     d=document.createElement('dialog'); d.id='post'; document.body.appendChild(d);
     d.addEventListener('click',e=>{if(e.target===d)d.close()});
   }
-  const slides = p.slides || null; let k=0;
-  const arte = ()=> slides ? EGUA_TILE({...p, titulo:slides[k], _n:k+1, fundo:k?'p':'y'}) : EGUA_TILE({...p, fixado:false});
+  const slides = p.imgs || p.slides || null; let k=0;
+  const arte = ()=> p.imgs ? EGUA_TILE({...p, _n:k+1}) : slides ? EGUA_TILE({...p, titulo:slides[k], _n:k+1, fundo:k?'p':'y'}) : EGUA_TILE({...p, fixado:false});
   d.innerHTML = `<div class="dv"><div class="arte" id="arte"></div><div class="leg"><header><img src="img/selo.svg" alt=""><b>egua.ma</b><span>${p.quadro}</span></header><p id="legtxt"></p>${slides?'<div class="setas"><button id="sa" aria-label="Anterior">←</button><span id="sn"></span><button id="sp" aria-label="Próximo">→</button></div>':''}<button class="fechar" id="fx" aria-label="Fechar">×</button></div></div>`;
   d.querySelector('#legtxt').textContent = p.legenda;
   const pinta=()=>{d.querySelector('#arte').innerHTML=arte(); const n=d.querySelector('#sn'); if(n) n.textContent=(k+1)+' de '+slides.length};
   pinta();
-  if(slides){d.querySelector('#sa').onclick=()=>{k=(k+slides.length-1)%slides.length;pinta()};d.querySelector('#sp').onclick=()=>{k=(k+1)%slides.length;pinta()}}
+  if(slides && slides.length>1){d.querySelector('#sa').onclick=()=>{k=(k+slides.length-1)%slides.length;pinta()};d.querySelector('#sp').onclick=()=>{k=(k+1)%slides.length;pinta()}}
   if(window.EGUA_POST_EXTRA) window.EGUA_POST_EXTRA(d.querySelector('.leg'), p);
   d.querySelector('#fx').onclick=()=>d.close();
   d.showModal();

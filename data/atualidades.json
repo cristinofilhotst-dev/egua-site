@@ -2,6 +2,16 @@
  "_leia": "Faixa 'O que tá dando o que falar?'. Cada item aponta para uma matéria (slug) ou oportunidade.",
  "itens": [
   {
+   "categoria": "Faz a conta",
+   "titulo": "Câmara: R$ 38,85 milhões a mais por ano?",
+   "link": "materia.html#camara-955-cargos"
+  },
+  {
+   "categoria": "Faz a conta",
+   "titulo": "Orçamento 2027: quanto dá pra cada um?",
+   "link": "materia.html#orcamento-2027"
+  },
+  {
    "categoria": "Política e gestão pública",
    "titulo": "A placa tem data. E a entrega?",
    "link": "materia.html#placa-tem-data"
@@ -20,11 +30,6 @@
    "categoria": "Cultura e comportamento",
    "titulo": "Quanto gira o reggae numa noite?",
    "link": "materia.html#reggae-na-ilha"
-  },
-  {
-   "categoria": "Oportunidades",
-   "titulo": "Casarão fechado é problema ou ponto comercial?",
-   "link": "oportunidade.html#imoveis-historicos"
   }
  ]
 }

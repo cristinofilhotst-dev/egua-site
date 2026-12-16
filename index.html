@@ -40,7 +40,13 @@
     <p>Humor, opinião e inteligência sobre São Luís. Negócios, cultura e oportunidades.</p>
     <div class="bts"><a class="btn y" href="#canal" data-canal>Receber no WhatsApp</a><a class="lnk" href="#falar">ou ler agora ↓</a></div>
   </div>
-  <div class="parede"><img src="img/selo.svg" alt="ÉGUA! São Luís • MA" width="440" height="300"></div>
+  <div class="parede">
+    <img class="selo" src="img/selo.svg" alt="ÉGUA! São Luís • MA" width="440" height="300">
+    <a class="uca" href="conta.html#camara-955-cargos" aria-label="Seu Uçá pergunta: Éééégua… tu já viu quanto custou isso aqui? Abrir a conta">
+      <span class="balao">Éééégua… tu já viu quanto custou isso aqui?</span>
+      <img src="img/seu-uca.webp" alt="" width="491" height="737">
+    </a>
+  </div>
 </section>
 
 <!-- 02 o que tá dando o que falar -->
@@ -194,8 +200,7 @@
 <!-- 13 saiu no insta -->
 <section class="insta band" id="insta">
   <div class="wrap">
-    <div class="cab"><h2>Saiu no Insta</h2><p>O que a gente posta no <a href="https://www.instagram.com/egua.ma/" target="_blank" rel="noopener">@egua.ma</a> aparece aqui também. Clica pra ler a legenda inteira.</p></div>
-    <p class="pendente">Prévia: a conexão automática com o Instagram ainda não foi ligada</p>
+    <div class="cab"><h2>Saiu no Insta</h2><p>O que saiu no <a href="https://www.instagram.com/egua.ma/" target="_blank" rel="noopener">@egua.ma</a>, com as artes originais. Clica pra passar o carrossel e ler a legenda.</p></div>
     <div class="feed" id="feed"></div>
   </div>
 </section>
@@ -293,8 +298,8 @@ itens('contas').then(([x]) => {
       <div><dt>A origem</dt><dd>${esc(x.origem)}</dd></div>
       <div><dt>A opinião</dt><dd>${esc(x.interpretacao)}</dd></div>
     </dl>
-    <div class="barras" role="img" aria-label="${x.grafico.map(g => `${g.rotulo}: ${g.valor}`).join('; ')}">
-      ${x.grafico.map((g,i) => `<div class="barra"><span>${esc(g.rotulo)} <b>${g.valor}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}
+    <div class="barras" role="img" aria-label="${x.grafico.map(g => `${g.rotulo}: ${g.texto||g.valor}`).join('; ')}">
+      ${x.grafico.map((g,i) => `<div class="barra"><span>${esc(g.rotulo)} <b>${esc(g.texto||g.valor)}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}
     </div>
     <ul class="tipos">${x.classificacao.map(t => `<li><span class="etq ${COR[t.tipo]||''}">${esc(t.tipo)}</span><span>${esc(t.texto)}</span></li>`).join('')}</ul>
     <p style="margin:22px 0 0"><a class="mais" href="conta.html#${esc(x.slug)}">Ver a conta completa, a fonte e as soluções →</a></p>`;
@@ -346,7 +351,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.tilebox')
 window.EGUA_POST_EXTRA = (leg, p) => {
   const url = p.url || c.instagram_url;
   const d = document.createElement('div'); d.className = 'post-acoes';
-  d.innerHTML = `<a class="sh" href="${esc(url)}" target="_blank" rel="noopener">${p.url ? 'Ver no Instagram' : 'Ver perfil no Instagram'}</a><div></div>`;
+  d.innerHTML = `${p.materia ? `<a class="sh" href="materia.html#${esc(p.materia)}">Ler a matéria completa</a>` : ''}<a class="sh" href="${esc(url)}" target="_blank" rel="noopener">${p.url ? 'Ver no Instagram' : 'Ver perfil no Instagram'}</a><div></div>`;
   EGUA.compartilhar(d.lastChild, 'index.html#insta', p.titulo);
   leg.appendChild(d);
 };
