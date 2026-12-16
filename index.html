@@ -42,7 +42,7 @@
   </div>
   <div class="parede">
     <img class="selo" src="img/selo.svg" alt="ÉGUA! São Luís • MA" width="440" height="300">
-    <a class="uca" id="uca" href="conta.html#camara-955-cargos" aria-label="Seu Uçá pergunta: Éééégua… tu já viu quanto custou isso aqui? Abrir a conta da Câmara">
+    <a class="uca" id="uca" href="conta/camara-955-cargos/" aria-label="Seu Uçá pergunta: Éééégua… tu já viu quanto custou isso aqui? Abrir a conta da Câmara">
       <img src="img/seu-uca.webp" alt="" width="491" height="737">
     </a>
   </div>
@@ -64,9 +64,9 @@
       <h2>E nos outros 341 dias?</h2>
       <p class="lead">Curioso como São Luís consegue planejar com meses de antecedência a chegada de um trio elétrico, mas o trabalhador continua sem saber a que horas chega o ônibus.</p>
       <p class="lead" style="margin-top:14px">O Carnaval 2027 vem com 24 dias de programação. A festa movimenta a economia, e quem vende na rua sabe disso melhor que ninguém. A gente só quer fazer a conta que vem depois dela.</p>
-      <p class="por">Por Redação ÉGUA! · <a href="materia.html#e-nos-outros-341-dias">Ler o comentário inteiro</a> · <a href="conta.html#dias-341">Ver a conta</a></p>
+      <p class="por">Por Redação ÉGUA! · <a href="materia/e-nos-outros-341-dias/">Ler o comentário inteiro</a> · <a href="conta/dias-341/">Ver a conta</a></p>
     </div>
-    <a class="conta341" href="conta.html#dias-341" style="text-decoration:none" aria-label="Ver a conta: 365 dias menos 24 de festa dá 341">
+    <a class="conta341" href="conta/dias-341/" style="text-decoration:none" aria-label="Ver a conta: 365 dias menos 24 de festa dá 341">
       <span>365 dias − 24 de festa</span>
       <b>341</b>
       <span>E essa conta, quem faz?</span>
@@ -259,9 +259,9 @@ itens('atualidades').then(l => {
 
 /* 04 leituras */
 itens('materias').then(l => {
-  const fotos = l.filter(x => x.foto).slice(0, 3);
-  $('#leit').innerHTML = fotos.map(x => `<a href="materia.html#${esc(x.slug)}"><article>
-    <div class="f"><img src="${esc(x.foto)}" alt="" loading="lazy" width="720" height="480"></div>
+  const pub = l.filter(x => x.status === 'publicada').slice(0, 3);
+  $('#leit').innerHTML = pub.map(x => `<a href="materia/${esc(x.slug)}/"><article>
+    <div class="f">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="720" height="480">` : `<div class="f-tipo"><span>${esc(x.editoria)}</span><b>${esc(x.titulo)}</b></div>`}</div>
     <span class="kick">${esc(x.categoria)}</span><h3>${esc(x.titulo)}</h3><p>${esc(x.linha_fina)}</p>
     <span class="cred">${x.status === 'em-apuracao' ? '<span class="etq">Em apuração</span> ' : ''}${esc(x.foto_credito)}</span></article></a>`).join('');
 });
@@ -312,7 +312,7 @@ itens('contas').then(([x]) => {
       ${x.grafico.map((g,i) => `<div class="barra"><span>${esc(g.rotulo)} <b>${esc(g.texto||g.valor)}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}
     </div>
     <ul class="tipos">${x.classificacao.map(t => `<li><span class="etq ${COR[t.tipo]||''}">${esc(t.tipo)}</span><span>${esc(t.texto)}</span></li>`).join('')}</ul>
-    <p style="margin:22px 0 0"><a class="mais" href="conta.html#${esc(x.slug)}">Ver a conta completa, a fonte e as soluções →</a></p>`;
+    <p style="margin:22px 0 0"><a class="mais" href="conta/${esc(x.slug)}/">Ver a conta completa, a fonte e as soluções →</a></p>`;
 });
 
 /* 08 prometeu */
@@ -361,7 +361,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.tilebox')
 window.EGUA_POST_EXTRA = (leg, p) => {
   const url = p.url || c.instagram_url;
   const d = document.createElement('div'); d.className = 'post-acoes';
-  d.innerHTML = `${p.materia ? `<a class="sh" href="materia.html#${esc(p.materia)}">Ler a matéria completa</a>` : ''}<a class="sh" href="${esc(url)}" target="_blank" rel="noopener">${p.url ? 'Ver no Instagram' : 'Ver perfil no Instagram'}</a><div></div>`;
+  d.innerHTML = `${p.materia ? `<a class="sh" href="materia/${esc(p.materia)}/">Ler a matéria completa</a>` : ''}<a class="sh" href="${esc(url)}" target="_blank" rel="noopener">${p.url ? 'Ver no Instagram' : 'Ver perfil no Instagram'}</a><div></div>`;
   EGUA.compartilhar(d.lastChild, 'index.html#insta', p.titulo);
   leg.appendChild(d);
 };

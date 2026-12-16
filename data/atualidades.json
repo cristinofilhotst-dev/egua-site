@@ -4,32 +4,17 @@
   {
    "categoria": "Faz a conta",
    "titulo": "Câmara: R$ 38,85 milhões a mais por ano?",
-   "link": "materia.html#camara-955-cargos"
+   "link": "materia/camara-955-cargos/"
   },
   {
    "categoria": "Faz a conta",
    "titulo": "Orçamento 2027: quanto dá pra cada um?",
-   "link": "materia.html#orcamento-2027"
-  },
-  {
-   "categoria": "Política e gestão pública",
-   "titulo": "A placa tem data. E a entrega?",
-   "link": "materia.html#placa-tem-data"
+   "link": "materia/orcamento-2027/"
   },
   {
    "categoria": "Economia e negócios",
    "titulo": "O Carnaval tem 24 dias. E os outros 341?",
-   "link": "materia.html#e-nos-outros-341-dias"
-  },
-  {
-   "categoria": "Cotidiano da Ilha",
-   "titulo": "A rua ganhou asfalto ou assinatura?",
-   "link": "materia.html#mesma-obra-duas-vezes"
-  },
-  {
-   "categoria": "Cultura e comportamento",
-   "titulo": "Quanto gira o reggae numa noite?",
-   "link": "materia.html#reggae-na-ilha"
+   "link": "materia/e-nos-outros-341-dias/"
   }
  ]
 }

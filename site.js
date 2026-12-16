@@ -20,7 +20,7 @@ const MES = ['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out
 E.data = iso => { if(!iso) return ''; const [a,m,d] = iso.split('-').map(Number); return `${d} ${MES[m-1]} ${a}`; };
 
 /* ---------- slug da página ---------- */
-E.slug = () => decodeURIComponent(location.hash.slice(1));
+E.slug = () => window.EGUA_SLUG || decodeURIComponent(location.hash.slice(1));
 
 /* ---------- avisos ---------- */
 E.aviso = txt => {
@@ -142,10 +142,10 @@ const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
 E.indice = async () => {
   const [m, o, s, c] = await Promise.all(['materias','oportunidades','servicos','contas'].map(n => E.itens(n).catch(() => [])));
   return [
-    ...m.map(x => ({tipo: x.editoria || 'Matéria', titulo: x.titulo, resumo: x.linha_fina, url: `materia.html#${x.slug}`, txt: [x.titulo, x.linha_fina, x.categoria, ...(x.corpo||[])].join(' ')})),
+    ...m.map(x => ({tipo: x.editoria || 'Matéria', titulo: x.titulo, resumo: x.linha_fina, url: `materia/${x.slug}/`, txt: [x.titulo, x.linha_fina, x.categoria, ...(x.corpo||[])].join(' ')})),
     ...o.map(x => ({tipo: 'Rapaz, aqui dá negócio!', titulo: x.titulo, resumo: x.chamada, url: `oportunidade.html#${x.slug}`, txt: [x.titulo, x.chamada, x.problema, x.contexto, x.quem].join(' ')})),
     ...s.map(x => ({tipo: 'Pra tua empresa', titulo: x.titulo, resumo: x.chamada, url: `servico.html#${x.slug}`, txt: [x.titulo, x.chamada, x.descricao].join(' ')})),
-    ...c.map(x => ({tipo: 'Faz a conta', titulo: x.titulo, resumo: x.conta, url: `conta.html#${x.slug}`, txt: [x.titulo, x.origem, x.impacto, x.interpretacao].join(' ')})),
+    ...c.map(x => ({tipo: 'Faz a conta', titulo: x.titulo, resumo: x.conta, url: `conta/${x.slug}/`, txt: [x.titulo, x.origem, x.impacto, x.interpretacao].join(' ')})),
   ];
 };
 E.buscar = (idx, q) => {

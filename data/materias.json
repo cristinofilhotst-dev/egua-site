@@ -52,7 +52,8 @@
    "conta": "camara-955-cargos",
    "post": "fac-001-camara",
    "foto": "img/materias/camara-955-cargos.webp",
-   "foto_credito": "Ilustração editorial — ÉGUA!"
+   "foto_credito": "Ilustração editorial — ÉGUA!",
+   "og": "img/insta/fac-001-camara/slide-01-capa.webp"
   },
   {
    "slug": "orcamento-2027",
@@ -103,7 +104,8 @@
    "conta": "orcamento-2027",
    "post": "fac-002-orcamento-2027",
    "foto": "img/materias/orcamento-2027.webp",
-   "foto_credito": "Arte: Faz a conta — ÉGUA!"
+   "foto_credito": "Arte: Faz a conta — ÉGUA!",
+   "og": "img/insta/fac-002-orcamento-2027/slide-01-capa.webp"
   },
   {
    "slug": "e-nos-outros-341-dias",
@@ -137,109 +139,6 @@
    "conta": "dias-341",
    "foto": "",
    "foto_credito": ""
-  },
-  {
-   "slug": "placa-tem-data",
-   "titulo": "Égua, a placa tem data. E a entrega?",
-   "linha_fina": "Toda obra pública tem placa com prazo. A gente vai começar a anotar.",
-   "editoria": "Prometeu, tá anotado",
-   "categoria": "Política e gestão pública",
-   "status": "em-apuracao",
-   "publicada_em": "2026-12-16",
-   "atualizada_em": "2026-12-16",
-   "autor": "Redação ÉGUA!",
-   "corpo": [
-    "A placa diz quando começa, quanto custa e quando termina. A gente quer saber se a terceira parte também é verdade.",
-    "Estamos reunindo as primeiras obras com placa visível na Ilha pra entrar no painel Prometeu, tá anotado. Cada uma só entra com fonte oficial."
-   ],
-   "perguntas": [
-    "Quais obras com placa e prazo estão paradas ou atrasadas no teu bairro?"
-   ],
-   "foto": "",
-   "foto_credito": ""
-  },
-  {
-   "slug": "mesma-obra-duas-vezes",
-   "titulo": "Quanto custa fazer a mesma obra duas vezes?",
-   "linha_fina": "Asfaltaram. Dois meses depois, abriram de novo pra passar cano.",
-   "editoria": "Faz a conta",
-   "categoria": "Cotidiano da Ilha",
-   "status": "em-apuracao",
-   "publicada_em": "2026-12-16",
-   "atualizada_em": "2026-12-16",
-   "autor": "Redação ÉGUA!",
-   "corpo": [
-    "Égua! A rua ganhou asfalto ou um serviço por assinatura?",
-    "Redes de água, esgoto, energia e telecomunicações passam sob a rua. Sem compatibilização entre os projetos, pode haver retrabalho, desvios e custos extras.",
-    "O caminho técnico é conhecido: mapear redes, avaliar drenagem e sincronizar projetos e cronogramas. Gestão de interferências e manutenção planejada também são competências que alguém pode oferecer.",
-    "Antes de apontar responsáveis, a gente vai pedir registros: quanto custou recompor o pavimento, e quem pagou."
-   ],
-   "perguntas": [
-    "Isso aconteceu no teu bairro? Manda a rua, a data e, se puder, fotos do antes e depois."
-   ],
-   "foto": "",
-   "foto_credito": ""
-  },
-  {
-   "slug": "reviver",
-   "titulo": "Quem cuida do Reviver?",
-   "linha_fina": "Casarão bonito no cartão-postal, porta fechada na vida real.",
-   "editoria": "Leituras da Ilha",
-   "categoria": "Cotidiano da Ilha",
-   "status": "em-apuracao",
-   "publicada_em": "2026-12-16",
-   "atualizada_em": "2026-12-16",
-   "autor": "Redação ÉGUA!",
-   "corpo": [
-    "O Reviver abre a discussão sobre preservação e economia. Quem paga a conta de preservar, e quem ganha quando o Centro volta a ter gente morando, trabalhando e comprando?",
-    "Vamos ouvir quem abre as portas do Centro todo dia: comerciantes, moradores e quem trabalha com conservação."
-   ],
-   "perguntas": [
-    "Tu tem comércio ou mora no Centro? Qual dificuldade mais atrapalha?"
-   ],
-   "foto": "img/reviver.webp",
-   "foto_credito": "Imagem ilustrativa gerada por IA. Será substituída por foto documental."
-  },
-  {
-   "slug": "reggae-na-ilha",
-   "titulo": "Quanto gira o reggae na Ilha?",
-   "linha_fina": "Radiola não se monta sozinha.",
-   "editoria": "Leituras da Ilha",
-   "categoria": "Cultura e comportamento",
-   "status": "em-apuracao",
-   "publicada_em": "2026-12-16",
-   "atualizada_em": "2026-12-16",
-   "autor": "Redação ÉGUA!",
-   "corpo": [
-    "O reggae revela a cadeia de renda de quem monta a radiola: quem carrega, quem opera o som, quem vende na porta, quem divulga.",
-    "A gente quer entender quanto roda numa noite, sem chute: ouvindo quem vive disso."
-   ],
-   "perguntas": [
-    "Tu trabalha com radiola ou festa de reggae? Conta pra gente como funciona."
-   ],
-   "foto": "img/reggae.webp",
-   "foto_credito": "Imagem ilustrativa gerada por IA. Será substituída por foto documental."
-  },
-  {
-   "slug": "quem-costura-o-sao-joao",
-   "titulo": "Quem costura o São João?",
-   "linha_fina": "A festa começa meses antes, na oficina de quem borda o couro do boi.",
-   "editoria": "Leituras da Ilha",
-   "categoria": "Oportunidades",
-   "status": "em-apuracao",
-   "publicada_em": "2026-12-16",
-   "atualizada_em": "2026-12-16",
-   "autor": "Redação ÉGUA!",
-   "corpo": [
-    "Quando o boi entra na avenida, quantos meses de trabalho já passaram por essa roupa?",
-    "Vamos abrir a conta junto com quem borda: material, horas, ajudantes e transporte. E perguntar o que sustenta a oficina no resto do ano.",
-    "Se aparecesse uma encomenda em setembro, o que dava pra produzir? O que falta pra isso acontecer?"
-   ],
-   "perguntas": [
-    "Quem mais vive do São João antes do primeiro toque da matraca? Indica pra gente."
-   ],
-   "foto": "img/boi.webp",
-   "foto_credito": "Imagem ilustrativa gerada por IA. Será substituída por foto documental."
   }
  ]
 }

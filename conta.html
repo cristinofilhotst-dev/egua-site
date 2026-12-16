@@ -58,9 +58,9 @@ async function mostra(){
     <aside class="lado">
       ${x.grafico?.length ? `<div class="box" style="margin:0"><h2>Em barras</h2><div class="barras" role="img" aria-label="${x.grafico.map(g => g.rotulo + ': ' + (g.texto||g.valor)).join('; ')}">${x.grafico.map((g,i) => `<div class="barra" style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.rotulo)} <b>${esc(g.texto||g.valor)}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}</div></div>` : ''}
       <div class="box" style="margin:0"><h2>O que é o quê</h2><ul class="tipos" style="margin:0">${(x.classificacao||[]).map(t => `<li><span class="etq ${COR[t.tipo]||''}">${esc(t.tipo)}</span><span>${esc(t.texto)}</span></li>`).join('')}</ul></div>
-      ${x.materia ? `<a class="btn" href="materia.html#${esc(x.materia)}">Ler o texto completo</a>` : ''}
+      ${x.materia ? `<a class="btn" href="materia/${esc(x.materia)}/">Ler o texto completo</a>` : ''}
     </aside></div>`;
-  compartilhar($('#sh1'), 'conta.html#' + x.slug, 'Faz a conta: ' + x.titulo);
+  compartilhar($('#sh1'), 'conta/' + x.slug + '/', 'Faz a conta: ' + x.titulo);
 }
 addEventListener('hashchange', mostra); mostra();
 </script>

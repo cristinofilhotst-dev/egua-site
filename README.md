@@ -11,3 +11,9 @@ Site estático (HTML, CSS e JS). Todo o conteúdo editável fica em `data/*.json
 - Configurações (WhatsApp, canal, e-mail, GA4): `data/config.json`
 
 Não coloque senhas ou tokens neste repositório.
+
+## Depois de mexer em matérias ou contas
+
+Rodar `python3 tools/gerar.py` antes de enviar. Ele cria o endereço fixo de cada matéria (`/materia/<slug>/`) e conta (`/conta/<slug>/`), a imagem de prévia do WhatsApp e o `sitemap.xml`.
+
+Só entra no site o que tem `status: "publicada"`. Pautas em apuração ficam em `data/rascunhos.json`, que o site não lê.

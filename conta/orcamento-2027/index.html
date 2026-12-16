@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faz a conta: R$ 6,9 bilhões pra 2027. Quanto dá pra cada um? | ÉGUA! São Luís</title>
+<meta name="description" content="R$ 6.925.000.000 ÷ 1.089.215 habitantes = R$ 6.358 por pessoa no ano (cerca de R$ 530 por mês)">
+<meta name="claude:search" content="Página Faz a conta da ÉGUA!: um número grande, de onde veio, como foi calculado, a conta aberta, a fonte com link, o impacto, a interpretação marcada como opinião, soluções, gráfico simples de barras e a classificação de cada afirmação em fato, estimativa, hipótese ou opinião.">
+<link rel="canonical" href="https://eguama.com.br/conta/orcamento-2027/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ÉGUA! São Luís">
+<meta property="og:title" content="Faz a conta: R$ 6,9 bilhões pra 2027. Quanto dá pra cada um?">
+<meta property="og:description" content="R$ 6.925.000.000 ÷ 1.089.215 habitantes = R$ 6.358 por pessoa no ano (cerca de R$ 530 por mês)">
+<meta property="og:url" content="https://eguama.com.br/conta/orcamento-2027/">
+<meta property="og:image" content="https://eguama.com.br/img/og/orcamento-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#183CA6">
+<link rel="icon" href="img/selo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Faz a conta: R$ 6,9 bilhões pra 2027. Quanto dá pra cada um?", "description": "R$ 6.925.000.000 ÷ 1.089.215 habitantes = R$ 6.358 por pessoa no ano (cerca de R$ 530 por mês)", "image": ["https://eguama.com.br/img/og/orcamento-2027.jpg"], "url": "https://eguama.com.br/conta/orcamento-2027/", "inLanguage": "pt-BR", "publisher": {"@type": "NewsMediaOrganization", "name": "ÉGUA!", "logo": {"@type": "ImageObject", "url": "https://eguama.com.br/img/selo.svg"}}}</script>
+<script>window.EGUA_SLUG = "orcamento-2027";</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="cab"></header>
+<main id="conteudo" class="pg"><div class="wrap" id="pg"></div></main>
+<footer id="rod"></footer>
+<script src="site.js"></script>
+<script>
+const {esc,$,$$,itens,data,corpo,compartilhar,enviar} = EGUA;
+const titulo = t => { document.title = t + ' | ÉGUA! São Luís'; };
+const naoAchou = (o, volta, txt) => { $('#pg').innerHTML = `<div class="nf"><p class="trilha"><a href="index.html">Início</a></p><h1>Égua, essa página não existe.</h1><p class="dek">${txt}</p><a class="btn" href="${volta}">Ver a lista</a></div>`; };
+
+const COR = {Fato:'y', Estimativa:'', 'Hipótese':'', 'Opinião':'r'};
+async function mostra(){
+  const l = await itens('contas'); const s = EGUA.slug() || l[0]?.slug;
+  const x = l.find(m => m.slug === s);
+  if(!x) return naoAchou(null, 'index.html#faz-a-conta', 'Essa conta não está publicada.');
+  titulo('Faz a conta: ' + x.titulo);
+  const max = Math.max(...(x.grafico||[]).map(g => g.valor));
+  const fonte = x.fontes?.length ? `<ul>${x.fontes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.data ? ` <small>(${esc(f.data.split('-').reverse().join('/'))})</small>` : ''}</li>`).join('')}</ul>` : x.fonte?.url ? `<a href="${esc(x.fonte.url)}" target="_blank" rel="noopener">${esc(x.fonte.nome)}</a>` : `${esc(x.fonte?.nome)}<br><span class="etq r">Link a confirmar</span> <small>${esc(x.fonte?.situacao||'')}</small>`;
+  $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / <a href="index.html#faz-a-conta">Faz a conta</a></p>
+    <span class="kick">Faz a conta</span><h1>${esc(x.titulo)}</h1>
+    <div id="sh1" style="margin-bottom:28px"></div>
+    <div class="cols2"><dl class="ficha2">
+      <div><dt>O número</dt><dd><span style="font:400 clamp(56px,8vw,96px)/1 Anton,Impact,sans-serif">${esc(x.numero)}</span> ${esc(x.unidade)}</dd></div>
+      <div><dt>Origem do dado</dt><dd>${esc(x.origem)}</dd></div>
+      <div><dt>Metodologia</dt><dd>${esc(x.metodologia)}</dd></div>
+      <div><dt>A conta</dt><dd><b style="font-size:22px">${esc(x.conta)}</b></dd></div>
+      <div><dt>${x.fontes?.length > 1 ? 'Fontes' : 'Fonte'}</dt><dd>${fonte}</dd></div>
+      <div><dt>Impacto</dt><dd>${esc(x.impacto)}</dd></div>
+      <div><dt>Interpretação <small>(opinião)</small></dt><dd>${esc(x.interpretacao)}</dd></div>
+      <div><dt>Soluções</dt><dd><ul>${(x.solucoes||[]).map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
+    </dl>
+    <aside class="lado">
+      ${x.grafico?.length ? `<div class="box" style="margin:0"><h2>Em barras</h2><div class="barras" role="img" aria-label="${x.grafico.map(g => g.rotulo + ': ' + (g.texto||g.valor)).join('; ')}">${x.grafico.map((g,i) => `<div class="barra" style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.rotulo)} <b>${esc(g.texto||g.valor)}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}</div></div>` : ''}
+      <div class="box" style="margin:0"><h2>O que é o quê</h2><ul class="tipos" style="margin:0">${(x.classificacao||[]).map(t => `<li><span class="etq ${COR[t.tipo]||''}">${esc(t.tipo)}</span><span>${esc(t.texto)}</span></li>`).join('')}</ul></div>
+      ${x.materia ? `<a class="btn" href="materia/${esc(x.materia)}/">Ler o texto completo</a>` : ''}
+    </aside></div>`;
+  compartilhar($('#sh1'), 'conta/' + x.slug + '/', 'Faz a conta: ' + x.titulo);
+}
+addEventListener('hashchange', mostra); mostra();
+</script>
+</body>
+</html>

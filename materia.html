@@ -44,7 +44,7 @@ async function mostra(){
       <p class="dek">Opinião vem marcada como opinião. O que está em apuração vem marcado como em apuração.</p>
       <div class="chips" role="group" aria-label="Filtrar por categoria"><button class="chip" aria-pressed="true" data-c="">Todas</button>${cats.map(c => `<button class="chip" aria-pressed="false" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
       <div class="lista" id="ls"></div>`;
-    const pinta = c => { $('#ls').innerHTML = l.filter(x => !c || x.categoria === c).map(x => `<a href="#${esc(x.slug)}"><small>${esc(x.categoria)} · ${esc(x.editoria)} ${ST[x.status]||''}</small><b>${esc(x.titulo)}</b><small>${esc(x.linha_fina)}</small></a>`).join(''); };
+    const pinta = c => { $('#ls').innerHTML = l.filter(x => !c || x.categoria === c).map(x => `<a href="materia/${esc(x.slug)}/"><small>${esc(x.categoria)} · ${esc(x.editoria)} ${ST[x.status]||''}</small><b>${esc(x.titulo)}</b><small>${esc(x.linha_fina)}</small></a>`).join(''); };
     $$('.chip').forEach(b => b.onclick = () => { $$('.chip').forEach(o => o.setAttribute('aria-pressed', o === b)); pinta(b.dataset.c); });
     pinta(''); return;
   }
@@ -65,12 +65,12 @@ async function mostra(){
     ${x.fatos?.length ? `<div class="box"><h2>O que a gente confirmou</h2><ul>${x.fatos.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
     ${x.perguntas?.length ? `<div class="box y"><h2>O que ainda está em aberto</h2><ul>${x.perguntas.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
     ${x.fontes?.length ? `<div class="box"><h2>Fontes</h2><ul>${x.fontes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.data ? ` (${esc(f.data.split('-').reverse().join('/'))})` : ''}</li>`).join('')}</ul></div>` : ''}
-    ${x.conta ? `<p><a class="mais" href="conta.html#${esc(x.conta)}">Ver a conta aberta, com fonte →</a></p>` : ''}
+    ${x.conta ? `<p><a class="mais" href="conta/${esc(x.conta)}/">Ver a conta aberta, com fonte →</a></p>` : ''}
     <div id="sh2" style="margin:28px 0"></div>
     <div class="vazio" style="max-width:68ch"><b>Sabe mais sobre isso? Viu algum erro?</b><p>Manda pra redação. Se a gente errou, corrige em público e diz o que mudou.</p><a class="btn" href="contato.html#redacao">Falar com a redação</a></div>
   </article>`;
-  compartilhar($('#sh1'), 'materia.html#' + x.slug, x.titulo);
-  compartilhar($('#sh2'), 'materia.html#' + x.slug, x.titulo);
+  compartilhar($('#sh1'), 'materia/' + x.slug + '/', x.titulo);
+  compartilhar($('#sh2'), 'materia/' + x.slug + '/', x.titulo);
   scrollTo(0, 0);
 }
 addEventListener('hashchange', mostra); mostra();
