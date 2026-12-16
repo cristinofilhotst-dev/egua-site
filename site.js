@@ -119,8 +119,6 @@ E.topo = () => {
   E.$$('#menu a', h).forEach(a => a.addEventListener('click', fecha));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') fecha(); });
   if(home){
-    document.body.classList.add('nobanner');
-    new IntersectionObserver(([en]) => document.body.classList.toggle('nobanner', en.isIntersecting), {rootMargin:'-68px 0px 0px 0px'}).observe(E.$('.banner'));
   }
 };
 E.rodape = async () => {
