@@ -42,8 +42,7 @@
   </div>
   <div class="parede">
     <img class="selo" src="img/selo.svg" alt="ÉGUA! São Luís • MA" width="440" height="300">
-    <a class="uca" href="conta.html#camara-955-cargos" aria-label="Seu Uçá pergunta: Éééégua… tu já viu quanto custou isso aqui? Abrir a conta">
-      <span class="balao">Éééégua… tu já viu quanto custou isso aqui?</span>
+    <a class="uca" id="uca" href="conta.html#camara-955-cargos" aria-label="Seu Uçá pergunta: Éééégua… tu já viu quanto custou isso aqui? Abrir a conta da Câmara">
       <img src="img/seu-uca.webp" alt="" width="491" height="737">
     </a>
   </div>
@@ -230,6 +229,22 @@
 <footer id="rod"></footer>
 
 <script src="posts.js"></script>
+<script src="js/seu-uca.js"></script>
+<script>
+/* Seu Uçá no banner: entra de lado, levanta a sobrancelha, pergunta, faz a conta da Câmara. Repete de tempos em tempos. */
+(() => {
+  const el = document.getElementById('uca'); if(!el || !window.SeuUca) return;
+  globalThis.SEU_UCA_CONTA = 38852616;
+  el.innerHTML = '';
+  const largo = matchMedia('(min-width: 821px)').matches;
+  const uca = SeuUca.mount(el, { viewBox: largo ? '-380 -880 760 940' : '-600 -880 1040 940', label: 'Seu Uçá, o caranguejo da ÉGUA!, fazendo a conta' });
+  uca.svg.setAttribute('preserveAspectRatio', 'xMaxYMax meet');
+  const FALA = 'Éééégua… tu já viu quanto custou isso aqui?';
+  const cena = () => uca.play('sobrancelha', () => uca.say(FALA, () => uca.play('calculadora', () => uca.play('respiracao'))));
+  uca.play('entrada_saida');
+  setTimeout(() => { cena(); setInterval(cena, 16000); }, 2300);
+})();
+</script>
 <script src="site.js"></script>
 <script>
 (async () => {
