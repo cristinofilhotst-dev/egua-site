@@ -102,6 +102,59 @@ E.compartilhar = (el, pagina, titulo) => {
   });
 };
 
+/* ---------- origem do visitante (primeiro contato), pra saber de onde vem cada pedido ---------- */
+E.origem = () => {
+  try {
+    const k = 'egua-origem', q = new URLSearchParams(location.search);
+    let o = JSON.parse(localStorage.getItem(k) || 'null');
+    if(!o || q.get('utm_source')){
+      const ref = document.referrer && !document.referrer.includes(location.host) ? new URL(document.referrer).hostname : '';
+      o = {fonte: q.get('utm_source') || ref || 'direto', campanha: q.get('utm_campaign') || '', entrada: location.pathname, em: new Date().toISOString().slice(0,10)};
+      localStorage.setItem(k, JSON.stringify(o));
+    }
+    return o;
+  } catch(e){ return {fonte: 'desconhecida'}; }
+};
+E.origem();
+
+/* ---------- formulário de Pra tua empresa: monta o pedido e manda pro WhatsApp comercial ou por e-mail ---------- */
+E.formEmpresa = async (el, {servicos = [], escolhido = '', titulo = 'Pede pra gente', conecta = false} = {}) => {
+  const c = await E.cfg();
+  const opc = servicos.map(x => `<option value="${E.esc(x.slug)}"${x.slug === escolhido ? ' selected' : ''}>${E.esc(x.titulo)}${x.preco ? ' · ' + E.esc(x.preco) : ''}</option>`).join('');
+  const INTER = ['Conexões entre empreendedores', 'Parcerias comerciais', 'Eventos empresariais', 'Rodadas de negócios', 'Oportunidades locais', 'Relacionamento entre empresas'];
+  el.innerHTML = `<form class="form-envio" novalidate>
+    <h3>${E.esc(titulo)}</h3>
+    <div class="duas"><label class="campo">Nome<input name="Nome" required autocomplete="name"></label><label class="campo">Empresa<input name="Empresa" required autocomplete="organization"></label></div>
+    <div class="duas"><label class="campo">Segmento<input name="Segmento" required placeholder="Ex.: lanchonete, salão, loja"></label><label class="campo">WhatsApp<input name="WhatsApp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(98) 9 0000-0000"></label></div>
+    <label class="campo">E-mail<input name="E-mail" type="email" required autocomplete="email"></label>
+    ${conecta ? `<fieldset class="campo inter"><legend>O que te interessa</legend>${INTER.map(t => `<label class="check"><input type="checkbox" name="Interesse" value="${t}"> ${t}</label>`).join('')}</fieldset>`
+      : `<label class="campo">Serviço desejado<select name="Serviço desejado" required><option value="">Escolhe um</option>${opc}<option value="nao-sei">Não sei ainda, me ajuda a escolher</option></select></label>`}
+    <label class="campo">${conecta ? 'O que tu procura' : 'Necessidade do negócio'}<textarea name="${conecta ? 'O que procura' : 'Necessidade do negócio'}" required placeholder="${conecta ? 'Parceiro, fornecedor, cliente, evento...' : 'O que tá pegando, pra quando tu precisa e o que já tem pronto.'}"></textarea></label>
+    <div class="acoes-f"><button class="btn z big" type="button" data-w>Enviar pelo WhatsApp</button>${c.email_comercial ? '<button class="btn o big" type="button" data-e>Mandar por e-mail</button>' : ''}</div>
+    <p class="mini" style="opacity:1;color:#5f5f5a;margin:0">Teus dados vão só pra conversa comercial. Não entram em lista de divulgação nem vão pra redação. <a href="institucional.html#privacidade">Privacidade</a></p>
+  </form>`;
+  const f = E.$('form', el);
+  const monta = () => {
+    const linhas = [], inter = [];
+    for(const [k, v] of new FormData(f)){
+      if(!v) continue;
+      if(k === 'Interesse'){ inter.push(v); continue; }
+      const sel = f.querySelector(`select[name="${k}"]`);
+      linhas.push(`${k}: ${sel ? sel.selectedOptions[0].text : v}`);
+    }
+    if(inter.length) linhas.push('Interesse: ' + inter.join(', '));
+    const o = E.origem();
+    linhas.push('', `Página: ${location.pathname}`, `Origem: ${o.fonte}${o.campanha ? ' / ' + o.campanha : ''} (entrou por ${o.entrada} em ${o.em})`);
+    return (conecta ? 'Égua! Quero entrar na lista da ÉGUA! Conecta.' : 'Égua! Pedido pelo Pra tua empresa.') + '\n\n' + linhas.join('\n');
+  };
+  E.$('[data-w]', f).onclick = () => { if(f.reportValidity()) E.enviar('comercial', monta()); };
+  const em = E.$('[data-e]', f);
+  if(em) em.onclick = () => { if(!f.reportValidity()) return;
+    const assunto = conecta ? 'ÉGUA! Conecta: lista de interesse' : 'Pedido pelo site: ' + (f.querySelector('select')?.selectedOptions[0]?.text || '');
+    location.href = `mailto:${c.email_comercial}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(monta())}`; };
+  return f;
+};
+
 /* ---------- cabeçalho e rodapé ---------- */
 const NAV = [
   ['index.html#falar','Agora'],
@@ -110,15 +163,16 @@ const NAV = [
   ['index.html#faz-a-conta','Faz a conta'],
   ['index.html#prometeu','Prometeu'],
   ['index.html#da-negocio','Dá negócio'],
-  ['index.html#com-a-gente','Pra tua empresa'],
+  ['esporte/','Esporte'],
 ];
 E.topo = () => {
   const h = E.$('#cab'); if(!h) return;
   const home = !!E.$('.banner');
-  const nav = NAV.map(([u,t]) => `<a href="${home ? u.replace('index.html','') : u}">${t}</a>`).join('');
+  const nav = NAV.map(([u,t]) => `<a href="${home ? u.replace('index.html','') : u}"${!u.startsWith('index') && location.pathname.startsWith('/' + u) ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const aqui = pre => location.pathname.startsWith(pre) ? ' aria-current="page"' : '';
   h.innerHTML = `<div class="wrap">
     <a href="index.html" class="home" aria-label="ÉGUA! São Luís, página inicial"><img class="logo" src="img/marca.svg" alt="ÉGUA! São Luís" width="92" height="40"></a>
-    <nav id="menu" aria-label="Seções">${nav}<a href="loja/" class="store"${location.pathname.startsWith('/loja') ? ' aria-current="page"' : ''}>Store</a><a href="busca.html" class="so-menu">Buscar no site</a><a href="contato.html#pauta" class="so-menu">Mandar uma pauta</a></nav>
+    <nav id="menu" aria-label="Seções">${nav}<a href="pra-tua-empresa/" class="emp"${aqui('/pra-tua-empresa')}>Pra tua empresa</a><a href="loja/" class="store"${aqui('/loja')}>Loja Uçá</a><a href="busca.html" class="so-menu">Buscar no site</a><a href="contato.html#pauta" class="so-menu">Mandar uma pauta</a></nav>
     <a class="lupa" href="busca.html" aria-label="Buscar no site"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
     <a class="btn z" href="${home ? '' : 'index.html'}#canal">Entrar no canal</a>
     <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
@@ -140,8 +194,8 @@ E.rodape = async () => {
     <div class="cols">
       <div><h2>A ÉGUA!</h2><a href="institucional.html#quem-somos">Quem somos</a><a href="institucional.html#linha-editorial">Linha editorial</a><a href="institucional.html#correcoes">Política de correções</a><a href="institucional.html#privacidade">Política de privacidade</a><a href="institucional.html#termos">Termos de uso</a></div>
       <div><h2>Participa</h2><a href="contato.html#pauta">Envie uma pauta</a><a href="index.html#mandar">Envie seu vídeo</a><a href="contato.html#redacao">Contato da redação</a></div>
-      <div><h2>ÉGUA! Store</h2><a href="loja/">Vitrine</a><a href="loja/drop-001/">Drop 001 — Da Ilha</a><a href="loja/pedido/">Acompanhar pedido</a><a href="loja/politicas/">Entrega, troca e devolução</a></div>
-      <div><h2>Negócios</h2><a href="contato.html#comercial">Anuncie conosco</a><a href="contato.html#parceiro">Seja um parceiro</a><a href="contato.html#midia-kit">Solicitar mídia kit</a></div>
+      <div><h2>Loja Uçá</h2><a href="loja/">Vitrine</a><a href="loja/drop-001/">Drop 001 — Da Ilha</a><a href="loja/pedido/">Acompanhar pedido</a><a href="loja/politicas/">Entrega, troca e devolução</a></div>
+      <div><h2>Pra tua empresa</h2><a href="pra-tua-empresa/studio/">ÉGUA! Studio</a><a href="pra-tua-empresa/inteligencia/">ÉGUA! Inteligência</a><a href="pra-tua-empresa/midia/">ÉGUA! Mídia</a><a href="pra-tua-empresa/conecta/">ÉGUA! Conecta</a><a href="contato.html#parceiro">Seja um parceiro</a><a href="contato.html#midia-kit">Solicitar mídia kit</a></div>
       <div><h2>Segue a gente</h2><a href="${E.esc(c.instagram_url || 'instagram.html')}" target="_blank" rel="noopener">Instagram ${E.esc(c.instagram_usuario || '')}</a><a href="${E.esc(canal)}">WhatsApp</a>${c.email_redacao ? `<a href="mailto:${E.esc(c.email_redacao)}">${E.esc(c.email_redacao)}</a>` : ''}<a href="busca.html">Buscar no site</a></div>
     </div>
     <p class="mini">Conteúdo pago sempre vem identificado. Opinião vem marcada como opinião. Errou, a gente corrige em público.</p>
@@ -155,7 +209,7 @@ E.indice = async () => {
   return [
     ...m.map(x => ({tipo: x.editoria || 'Matéria', titulo: x.titulo, resumo: x.linha_fina, url: `materia/${x.slug}/`, txt: [x.titulo, x.linha_fina, x.categoria, ...(x.corpo||[])].join(' ')})),
     ...o.map(x => ({tipo: 'Rapaz, aqui dá negócio!', titulo: x.titulo, resumo: x.chamada, url: `oportunidade.html#${x.slug}`, txt: [x.titulo, x.chamada, x.problema, x.contexto, x.quem].join(' ')})),
-    ...s.map(x => ({tipo: 'Pra tua empresa', titulo: x.titulo, resumo: x.chamada, url: `servico.html#${x.slug}`, txt: [x.titulo, x.chamada, x.descricao].join(' ')})),
+    ...s.filter(x => x.ativo !== false).map(x => ({tipo: 'Pra tua empresa', titulo: x.titulo, resumo: x.chamada, url: `servico.html#${x.slug}`, txt: [x.titulo, x.chamada, x.descricao].join(' ')})),
     ...c.map(x => ({tipo: 'Faz a conta', titulo: x.titulo, resumo: x.conta, url: `conta/${x.slug}/`, txt: [x.titulo, x.origem, x.impacto, x.interpretacao].join(' ')})),
   ];
 };

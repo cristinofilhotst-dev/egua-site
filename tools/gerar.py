@@ -54,6 +54,34 @@ def pagina(molde, pasta, slug, titulo, descricao, imagem, publicada=None, extra_
     (destino / 'index.html').write_text(s)
     return url
 
+FRENTES = {
+    '': ('Pra tua empresa', 'Rapaz, bora fazer teu negócio crescer. Criatividade, inteligência de mercado e oportunidades para quem empreende em São Luís.'),
+    'studio': ('ÉGUA! Studio', 'Teu negócio precisa ser visto. Marketing, conteúdo, criatividade e presença digital, com preço e prazo na vitrine.'),
+    'inteligencia': ('ÉGUA! Inteligência', 'Antes de investir, entende o mercado. Informação que ajuda teu negócio a tomar decisões melhores.'),
+    'midia': ('ÉGUA! Mídia', 'Apresenta teu negócio pra Ilha. Publicidade, campanhas, conteúdo patrocinado e projetos especiais.'),
+    'conecta': ('ÉGUA! Conecta', 'Negócio bom também nasce de boas conexões. Cadastro gratuito de interesse na futura rede empresarial da ÉGUA!.'),
+}
+
+def empresa():
+    """Gera /pra-tua-empresa/ e /pra-tua-empresa/<frente>/ a partir de empresa.html."""
+    urls = []
+    for f, (nome, desc) in FRENTES.items():
+        s = (RAIZ / 'empresa.html').read_text()
+        url = f'{DOM}/pra-tua-empresa/' + (f + '/' if f else '')
+        t = f'{nome} | ÉGUA! São Luís'
+        s = re.sub(r'<title>.*?</title>', f'<title>{esc(t)}</title>', s, count=1)
+        s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', s, count=1)
+        s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', s, count=1)
+        s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(t)}">', s, count=1)
+        s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s, count=1)
+        s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s, count=1)
+        s = s.replace('</head>', f'<script>window.EGUA_FRENTE = {json.dumps(f)};</script>\n</head>', 1)
+        d = RAIZ / 'pra-tua-empresa' / f if f else RAIZ / 'pra-tua-empresa'
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(s)
+        urls.append(url)
+    return urls
+
 def main():
     urls = [f'{DOM}/']
     for pasta in ('materia', 'conta'):
@@ -71,6 +99,7 @@ def main():
     for c in contas:
         img = capa.get(c['slug'], f'{DOM}/img/og.png')
         urls.append(pagina('conta.html', 'conta', c['slug'], 'Faz a conta: ' + c['titulo'], c.get('conta', ''), img))
+    urls += empresa() + [f'{DOM}/esporte/']
     hoje = datetime.date.today().isoformat()
     fixas = ['materia.html', 'oportunidade.html', 'servico.html', 'contato.html', 'institucional.html', 'busca.html']
     import gerar_loja  # gera /loja/ e grava loja/urls.txt
