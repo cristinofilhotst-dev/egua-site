@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="egua-v" content="ba1c92899f">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉGUA! TV | São Luís como você nunca viu</title>
+<meta name="description" content="ÉGUA! TV: documentários, investigações, entrevistas e histórias de São Luís. Primeira série original: Ilha por Dentro — Coroadinho. Em breve, no YouTube.">
+<link rel="canonical" href="https://eguama.com.br/tv/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ÉGUA! São Luís">
+<meta property="og:title" content="ÉGUA! TV | São Luís como você nunca viu">
+<meta property="og:description" content="Documentários, investigações, entrevistas e histórias de São Luís. Primeira série original: Ilha por Dentro — Coroadinho. Em breve, no YouTube.">
+<meta property="og:url" content="https://eguama.com.br/tv/">
+<meta property="og:image" content="https://eguama.com.br/img/tv/og-egua-tv.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#193DA3">
+<link rel="icon" href="img/selo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css?v=2fef5c2314">
+<link rel="stylesheet" href="site.css?v=a67db86565">
+</head>
+<body class="tv-pg">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="cab"></header>
+<main id="conteudo">
+
+<section class="tv-hero" aria-labelledby="tv-titulo">
+  <div class="wrap">
+    <p class="trilha"><a href="index.html">Início</a> / ÉGUA! TV</p>
+    <img class="tv-logo" src="img/tv/egua-tv.svg" alt="ÉGUA! TV" width="560" height="194">
+    <h1 id="tv-titulo">São Luís como você <span>nunca viu.</span></h1>
+    <p class="tv-lead">Documentários, investigações, entrevistas, histórias de quem faz a diferença e discussões inteligentes sobre o futuro da nossa cidade.</p>
+    <div class="tv-bts" id="tv-canal"></div>
+    <p class="tv-hero-cred">Imagem de satélite: Copernicus Sentinel-2, 04.11.2025</p>
+  </div>
+</section>
+
+<section class="band tv-destaque" id="destaque" aria-labelledby="destaque-t">
+  <div class="wrap" id="tv-destaque"></div>
+</section>
+
+<section class="band tv-series" id="series" aria-labelledby="series-t">
+  <div class="wrap">
+    <div class="cab"><div><span class="kick">Programação original</span><h2 id="series-t">As séries da ÉGUA! TV</h2></div>
+      <p>Seis séries, uma cidade. Cada uma com cara própria e o mesmo compromisso: dado com fonte, imagem real e São Luís no centro.</p></div>
+    <div class="tv-grade" id="tv-grade"></div>
+  </div>
+</section>
+
+<section class="band tv-eps" id="episodios" aria-labelledby="eps-t">
+  <div class="wrap">
+    <div class="cab"><div><span class="kick">Episódios</span><h2 id="eps-t">Por editoria</h2></div></div>
+    <div class="tv-filtros" id="tv-filtros" role="tablist" aria-label="Filtrar por editoria"></div>
+    <div id="tv-lista"></div>
+  </div>
+</section>
+
+<section class="band tv-pauta">
+  <div class="wrap">
+    <h2>Tem uma história da Ilha que merece tela?</h2>
+    <p>Bairro, pessoa, obra, conta pública: manda pra redação. A gente apura antes de gravar.</p>
+    <a class="btn y" href="contato.html#pauta">Mandar uma pauta</a>
+  </div>
+</section>
+
+</main>
+<footer id="rod"></footer>
+<script src="site.js?v=3d0b1bcd91"></script>
+<script>
+(async () => {
+const {esc, $, $$, dados} = EGUA;
+const tv = await dados('tv');
+const series = tv.series || [], eps = tv.episodios || [];
+const S = Object.fromEntries(series.map(s => [s.id, s]));
+const canal = (tv.canal || {}).youtube_url || '';
+const ytId = id => /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : '';
+
+// botão do canal: só vira link quando a URL oficial estiver confirmada no data/tv.json
+$('#tv-canal').innerHTML = (canal
+  ? `<a class="btn y" href="${esc(canal)}" target="_blank" rel="noopener">Inscrever-se no canal</a>`
+  : `<span class="tv-embreve-bt" aria-disabled="true">Canal no YouTube: em breve</span>`)
+  + `<a class="lnk" href="tv/#series">Conhecer as séries</a>`;
+
+const tag = (s, cls = '') => s ? `<span class="tv-tag tv-${esc(s.id)} ${cls}">${s.glifo ? `<b aria-hidden="true">${esc(s.glifo)}</b>` : ''}${esc(s.nome)}</span>` : '';
+const player = (e) => {
+  const id = ytId(e.youtube_id);
+  const img = `<img src="${esc(e.capa)}" alt="${esc(e.capa_alt || '')}" width="1600" height="900" loading="lazy">`;
+  if(!id) return `<div class="tv-tela">${img}<span class="tv-selo-eb">Em breve</span></div>`;
+  return `<div class="tv-tela" data-yt="${id}">${img}<button class="tv-play" aria-label="Assistir: ${esc(e.chamada)}"><i></i></button></div>`;
+};
+
+// destaque
+const d = eps.find(e => e.destaque) || eps[0];
+if(d){
+  const s = S[d.serie];
+  $('#tv-destaque').innerHTML = `<div class="tv-dest">
+    ${player(d)}
+    <div class="tv-dest-txt">
+      <span class="kick">Primeira série original</span>
+      <div class="tv-meta">${tag(s)}<span class="tv-ep">Episódio ${esc(d.numero)}</span></div>
+      <h2 id="destaque-t">${esc(d.chamada)}</h2>
+      <p class="tv-tit">${esc(d.titulo)}</p>
+      <p>${ytId(d.youtube_id) ? '' : '<b class="tv-eb">EM BREVE</b> '}Narração, dados verificados, mapas, imagens reais autorizadas, depoimentos e análises técnicas sobre um dos maiores bairros de São Luís.</p>
+      ${d.credito ? `<p class="tv-cred">${esc(d.credito)}</p>` : ''}
+    </div></div>`;
+} else {
+  $('#tv-destaque').innerHTML = `<div class="box"><h2>Primeiro episódio chegando</h2><p style="margin:0">Quando sair, aparece aqui primeiro.</p></div>`;
+}
+
+// catálogo de séries
+$('#tv-grade').innerHTML = series.map(s => {
+  const n = eps.filter(e => e.serie === s.id);
+  const no_ar = n.filter(e => ytId(e.youtube_id)).length;
+  const st = no_ar ? `${no_ar} episódio${no_ar > 1 ? 's' : ''}` : (n.length ? `Episódio ${esc(n[0].numero)} em breve` : 'Em breve');
+  return `<article class="tv-serie" id="serie-${esc(s.id)}">
+    <img src="img/tv/serie-${esc(s.id)}.jpg" alt="" width="720" height="720" loading="lazy">
+    <div><span class="tv-ed">${esc(s.editoria)}</span><h3>${esc(s.nome)}</h3><p>${esc(s.descricao)}</p>
+    ${s.nota ? `<p class="tv-nota">${esc(s.nota)}</p>` : ''}<span class="tv-st${no_ar ? ' on' : ''}">${st}</span></div>
+  </article>`;
+}).join('');
+
+// episódios por editoria
+const eds = ['Todas', ...series.map(s => s.editoria)];
+let atual = 'Todas';
+const lista = () => {
+  const ss = series.filter(s => atual === 'Todas' || s.editoria === atual);
+  $('#tv-lista').innerHTML = ss.map(s => {
+    const n = eps.filter(e => e.serie === s.id);
+    return `<div class="tv-bloco"><h3>${tag(s)}<small>${esc(s.editoria)}</small></h3>${n.length
+      ? `<div class="tv-cards">${n.map(e => `<article class="tv-card">${player(e)}<p><b>${esc(s.nome)} ${esc(e.numero)}: ${esc(e.chamada)}</b><br>${esc(e.titulo)}</p></article>`).join('')}</div>`
+      : `<p class="tv-vazio">Ainda sem episódio. Quando sair, aparece aqui.</p>`}</div>`;
+  }).join('');
+  liga();
+};
+$('#tv-filtros').innerHTML = eds.map(e => `<button role="tab" aria-selected="${e === atual}" data-ed="${esc(e)}">${esc(e)}</button>`).join('');
+$$('#tv-filtros button').forEach(b => b.onclick = () => {
+  atual = b.dataset.ed; $$('#tv-filtros button').forEach(x => x.setAttribute('aria-selected', x === b)); lista();
+});
+
+// vídeo só carrega quando a pessoa clica (sem rastreio do YouTube antes disso)
+function liga(){
+  $$('.tv-tela[data-yt]').forEach(t => t.onclick = () => {
+    t.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&rel=0" title="Vídeo da ÉGUA! TV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+}
+lista();
+})();
+</script>
+</body>
+</html>

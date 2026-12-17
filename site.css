@@ -515,3 +515,72 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:1340px){#cab nav a.emp+a.store{margin:10px 0 0}}
 #rod .pe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;border-top:1px solid #2c2c2a;padding-top:16px}#rod .pe .mini{margin:0}
 #rod .por-cris{margin:0;font-size:12px;color:#77776f;letter-spacing:.02em}
+
+/* ---------- ÉGUA! TV ---------- */
+#cab nav a.tv{color:var(--y);background:var(--k);font-weight:800;padding:4px 12px;border-radius:999px;margin-left:10px}
+#cab nav a.tv:hover{color:var(--y);box-shadow:inset 0 0 0 2px var(--y)}
+#cab nav a.tv+a.emp{margin-left:6px}
+@media(max-width:1340px){#cab nav a.tv,#cab nav a.tv+a.emp{margin:14px 0 0;padding:14px 18px;border-radius:0;border-bottom:0}}
+.tv-hero{position:relative;background:#193DA3 url(img/tv/ilha-satelite.jpg) center/cover;color:#F6F5EF;overflow:hidden}
+.tv-hero::before{content:"";position:absolute;inset:0;background:#193DA3;opacity:.74}
+.tv-hero .wrap{position:relative;padding-block:clamp(40px,7vw,96px)}
+.tv-hero .wrap::after{content:"";position:absolute;inset:clamp(16px,2.4vw,30px) max(8px,2.4vw);pointer-events:none;
+  --c:#E5FF00;--a:clamp(28px,4vw,56px);--e:clamp(5px,.6vw,9px);
+  background:linear-gradient(var(--c),var(--c)) 0 0/var(--a) var(--e),linear-gradient(var(--c),var(--c)) 0 0/var(--e) var(--a),
+  linear-gradient(var(--c),var(--c)) 100% 0/var(--a) var(--e),linear-gradient(var(--c),var(--c)) 100% 0/var(--e) var(--a),
+  linear-gradient(var(--c),var(--c)) 0 100%/var(--a) var(--e),linear-gradient(var(--c),var(--c)) 0 100%/var(--e) var(--a),
+  linear-gradient(var(--c),var(--c)) 100% 100%/var(--a) var(--e),linear-gradient(var(--c),var(--c)) 100% 100%/var(--e) var(--a);background-repeat:no-repeat}
+.tv-hero .trilha,.tv-hero .trilha a{color:#c9d2f2}
+.tv-logo{width:min(560px,86%);height:auto;margin:6px 0 28px -1.2%}
+.tv-hero h1{font:400 clamp(44px,7vw,104px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;max-width:12ch;margin:0 0 22px}
+.tv-hero h1 span{color:var(--y)}
+.tv-lead{font-size:clamp(18px,1.8vw,22px);max-width:46ch;margin:0 0 30px}
+.tv-bts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.tv-bts .lnk{color:#F6F5EF}
+.tv-embreve-bt{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;color:#F6F5EF;box-shadow:inset 0 0 0 2px rgba(246,245,239,.55);cursor:default}
+.tv-dest{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tv-dest h2{font:400 clamp(44px,5.4vw,80px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;margin:14px 0 8px}
+.tv-tit{font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.25;margin:0 0 16px;max-width:24ch}
+.tv-dest-txt p{max-width:46ch}
+.tv-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tv-ep{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;box-shadow:inset 0 0 0 2px var(--ink)}
+.tv-eb{background:var(--y);color:var(--k);padding:2px 8px;font-size:14px;letter-spacing:.06em}
+.tv-cred{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.tv-tela{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+.tv-tela img,.tv-tela iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.tv-tela[data-yt]{cursor:pointer}
+.tv-selo-eb{position:absolute;right:14px;top:14px;background:var(--k);color:var(--y);font:800 14px/1 Inter;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px}
+.tv-play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--y);cursor:pointer}
+.tv-play i{position:absolute;left:38px;top:30px;border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.tv-tag{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:8px 11px 7px;background:var(--y);color:var(--k)}
+.tv-tag b{font:400 16px/1 Anton,Impact,sans-serif}
+.tv-tag.tv-mandato-em-pauta{background:var(--k);color:var(--y)}
+.tv-tag.tv-sao-luis-que-da-certo{background:#193DA3;color:var(--y)}
+.tv-tag.tv-egua-lab{background:#193DA3;color:#F6F5EF}
+.tv-tag.tv-seu-uca{background:var(--k);color:var(--y)}
+.tv-series{background:var(--line)}
+.tv-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.tv-serie{background:var(--bg);display:grid;grid-template-rows:auto 1fr}
+.tv-serie img{width:100%;height:auto;aspect-ratio:1}
+.tv-serie>div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.tv-serie h3{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0}
+.tv-serie p{margin:0;font-size:16px;line-height:1.5}
+.tv-ed{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.tv-nota{color:var(--mute);font-size:14px!important}
+.tv-st{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;background:var(--k);color:var(--y)}
+.tv-st.on{background:var(--y);color:var(--k)}
+.tv-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tv-filtros button{font:700 15px Inter;padding:10px 16px;border-radius:999px;border:0;background:var(--line);color:var(--ink);cursor:pointer}
+.tv-filtros button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tv-bloco{border-top:2px solid var(--ink);padding:18px 0 26px}
+.tv-bloco h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tv-bloco h3 small{font:500 14px Inter;color:var(--mute)}
+.tv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tv-card p{margin:10px 0 0;font-size:16px;line-height:1.4}
+.tv-vazio{margin:0;color:var(--mute)}
+.tv-pauta{background:#111;color:#F6F5EF}
+.tv-pauta h2{font:400 clamp(34px,4.4vw,60px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;max-width:20ch;margin:0 0 14px}
+.tv-pauta p{max-width:52ch;margin:0 0 24px;font-size:18px}
+@media(max-width:980px){.tv-dest{grid-template-columns:minmax(0,1fr)}.tv-grade,.tv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tv-grade,.tv-cards{grid-template-columns:minmax(0,1fr)}}
+.tv-hero-cred{margin:34px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
