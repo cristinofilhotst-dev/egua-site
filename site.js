@@ -15,6 +15,16 @@ E.dados = nome => cache[nome] ||= fetch(`data/${nome}.json`, {cache:'no-cache'})
 E.itens = nome => E.dados(nome).then(d => Array.isArray(d) ? d : (d.itens || []));
 E.cfg = () => E.dados('config').catch(() => ({}));
 
+/* ---------- versão: se o navegador guardou uma página velha, recarrega uma vez ---------- */
+(() => {
+  const m = document.querySelector('meta[name="egua-v"]'); if(!m) return;
+  fetch('/versao.txt', {cache:'no-store'}).then(r => r.ok ? r.text() : '').then(v => {
+    v = v.trim(); if(!v || v === m.content) return;
+    const k = 'egua-v-' + v; if(sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1'); location.reload();
+  }).catch(() => {});
+})();
+
 /* ---------- datas ---------- */
 const MES = ['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'];
 E.data = iso => { if(!iso) return ''; const [a,m,d] = iso.split('-').map(Number); return `${d} ${MES[m-1]} ${a}`; };

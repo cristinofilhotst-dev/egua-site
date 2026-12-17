@@ -77,6 +77,7 @@ def main():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{hoje}</lastmod></url>\n' for u in todas) + '</urlset>\n'
     (RAIZ / 'sitemap.xml').write_text(xml)
     print(f'{len(urls) - 1} páginas geradas; sitemap com {len(todas)} endereços.')
+    import versao; versao.main()
 
 if __name__ == '__main__':
     main()
