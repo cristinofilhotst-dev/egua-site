@@ -180,12 +180,12 @@
   </div>
 </section>
 
-<!-- 10 o maranhão que dá certo -->
+<!-- 10 são luís que dá certo -->
 <section class="dacerto band" id="da-certo">
   <div class="wrap">
     <div>
       <span class="kick k2">Reconhecimento</span>
-      <h2 style="margin-top:10px">O Maranhão que <span>dá certo</span></h2>
+      <h2 style="margin-top:10px">São Luís que <span>dá certo</span></h2>
       <p class="lead">A gente cobra porque acredita. E quando alguém faz bem-feito, também faz questão de mostrar.</p>
       <button class="btn y" type="button" id="b-indica">Conhece alguém que merece aparecer?</button>
       <p class="regra" style="margin-top:22px">Ninguém paga pra aparecer aqui. Reconhecimento é escolha editorial. Conteúdo pago sai em outro lugar e vem sempre identificado.</p>
@@ -378,7 +378,7 @@ itens('dacerto').then(l => {
   $('#dacerto').innerHTML = l.length ? `<div class="lista">${l.map(x => `<a href="${esc(x.link || '#')}"><small>${esc(x.bairro || '')}</small><b>${esc(x.titulo)}</b><small>${esc(x.resumo || '')}</small></a>`).join('')}</div>`
   : `<div class="vazio"><b>A primeira história entra quando a gente apurar.</b><p>Pode ser a tua indicação: um negócio, um projeto, um servidor, uma escola. Gente que resolve.</p></div>`;
 });
-$('#b-indica').onclick = () => enviar('redacao', 'Égua! Conheço alguém que merece aparecer no "O Maranhão que dá certo".\n\nQuem é:\nO que faz de bem-feito:\nOnde (bairro/cidade):\nComo falar com a pessoa:\n');
+$('#b-indica').onclick = () => enviar('redacao', 'Égua! Conheço alguém que merece aparecer no "São Luís que dá certo".\n\nQuem é:\nO que faz de bem-feito:\nOnde (bairro/cidade):\nComo falar com a pessoa:\n');
 
 /* 12 serviços */
 itens('servicos').then(l => {

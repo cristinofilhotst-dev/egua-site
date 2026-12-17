@@ -1,4 +1,11 @@
 {
- "_leia": "O Maranhão que dá certo. Reconhecimento editorial: ninguém paga pra aparecer aqui.",
- "itens": []
+ "_leia": "São Luís que dá certo. Reconhecimento editorial: ninguém paga pra aparecer aqui.",
+ "itens": [
+  {
+   "bairro": "Coroadinho · Educação",
+   "titulo": "Do Coroadinho ao doutorado: o professor Joás Serra Coelho",
+   "resumo": "Aprovado no doutorado em Cultura e Sociedade da UFMA, o primeiro da família na pós-graduação federal.",
+   "link": "materia/joas-do-coroadinho-ao-doutorado/"
+  }
+ ]
 }

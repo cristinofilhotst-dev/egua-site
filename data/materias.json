@@ -2,6 +2,35 @@
  "_leia": "Matérias. status: 'publicada' ou 'em-apuracao'. Datas no formato AAAA-MM-DD. No corpo, '## ' abre intertítulo e '> ' abre citação. Foto ilustrativa precisa dizer isso no crédito.",
  "itens": [
   {
+   "slug": "joas-do-coroadinho-ao-doutorado",
+   "titulo": "Égua, rapaz! Do Coroadinho ao doutorado!",
+   "linha_fina": "Joás Serra Coelho, criado no Coroadinho, foi aprovado no doutorado em Cultura e Sociedade da UFMA. É o primeiro da família na pós-graduação de uma universidade federal.",
+   "editoria": "São Luís que dá certo",
+   "categoria": "Educação e cultura",
+   "status": "publicada",
+   "publicada_em": "2026-12-16",
+   "atualizada_em": "2026-12-16",
+   "autor": "Redação ÉGUA!",
+   "chamada": "",
+   "corpo": [
+    "Professor, artista, pesquisador e produtor cultural. Joás Serra Coelho, criado no Coroadinho, acaba de conquistar uma nova etapa da sua trajetória acadêmica: a aprovação no doutorado em Cultura e Sociedade pela UFMA.",
+    "Primeiro da família a trilhar os caminhos da pós-graduação em uma universidade federal, Joás carrega consigo a força da sua comunidade e o compromisso de valorizar a cultura produzida nas nossas periferias.",
+    "Em um depoimento à ÉGUA!, deixou um recado especial para a nova geração:",
+    "> “Quando um de nós chega, precisa deixar o caminho mais aberto para que outros também possam chegar.”",
+    "É sobre isso, rapaz!",
+    "São Luís não é feita apenas de problemas. É feita de gente talentosa, conhecimento, cultura e histórias que merecem ser conhecidas.",
+    "Parabéns, professor Joás!",
+    "Com essa história, inauguramos nossa editoria SÃO LUÍS QUE DÁ CERTO.",
+    "Conhece alguém que também merece ter sua história contada? Manda pra gente!"
+   ],
+   "fatos": [],
+   "perguntas": [],
+   "post": "slqdc-001",
+   "foto": "img/materias/joas-do-coroadinho-ao-doutorado.webp",
+   "foto_credito": "Arte: São Luís que dá certo — ÉGUA!",
+   "og": "img/insta/slqdc-001/slqdc-001-slide-01-capa.webp"
+  },
+  {
    "slug": "camara-955-cargos",
    "titulo": "Égua, rapaz! R$ 38,85 milhões a mais por ano?",
    "linha_fina": "Entenda o impacto financeiro potencial das duas medidas aprovadas pela Câmara de São Luís.",

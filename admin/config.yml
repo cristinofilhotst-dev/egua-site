@@ -43,7 +43,7 @@ collections:
               - {name: slug, label: "Endereço (sem acento, com hífen)", pattern: ['^[a-z0-9-]+$', "Só letras minúsculas, números e hífen"]}
               - {name: titulo, label: Título}
               - {name: linha_fina, label: Linha fina}
-              - {name: editoria, label: Editoria, widget: select, options: ["Comentário", "Leituras da Ilha", "Faz a conta", "Prometeu, tá anotado", "Foi você quem mostrou", "O Maranhão que dá certo", "Rapaz, aqui dá negócio!"]}
+              - {name: editoria, label: Editoria, widget: select, options: ["Comentário", "São Luís que dá certo", "Leituras da Ilha", "Faz a conta", "Prometeu, tá anotado", "Foi você quem mostrou", "São Luís que dá certo", "Rapaz, aqui dá negócio!"]}
               - {name: categoria, label: Categoria, widget: select, options: ["Política e gestão pública", "Economia e negócios", "Cotidiano da Ilha", "Cultura e comportamento", "Oportunidades"]}
               - {name: status, label: Situação, widget: select, options: [{label: Publicada, value: publicada}, {label: Em apuração, value: em-apuracao}]}
               - {name: publicada_em, label: Publicada em, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false}
@@ -153,7 +153,7 @@ collections:
               - {name: atualizacao, label: Atualização, required: false}
 
       - name: dacerto
-        label: O Maranhão que dá certo
+        label: São Luís que dá certo
         file: data/dacerto.json
         fields:
           - {name: _leia, label: Instrução, widget: hidden}
