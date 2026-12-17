@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="egua-v" content="34dc365dbd">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esporte | ÉGUA! São Luís</title>
+<meta name="description" content="ÉGUA! no Jogo: o dinheiro, a gestão e a cidade por trás do esporte em São Luís.">
+<link rel="canonical" href="https://eguama.com.br/esporte/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ÉGUA! São Luís">
+<meta property="og:title" content="Esporte | ÉGUA! São Luís">
+<meta property="og:description" content="ÉGUA! no Jogo: o dinheiro, a gestão e a cidade por trás do esporte em São Luís.">
+<meta property="og:url" content="https://eguama.com.br/esporte/">
+<meta property="og:image" content="https://eguama.com.br/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#193DA3">
+<link rel="icon" href="img/selo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css?v=2fef5c2314">
+<link rel="stylesheet" href="site.css?v=6547a349d4">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="cab"></header>
+<main id="conteudo" class="pg"><div class="wrap" id="pg">
+<p class="trilha"><a href="index.html">Início</a> / Esporte</p>
+<span class="kick">Editoria</span>
+<h1>ÉGUA! no Jogo</h1>
+<p class="dek">O dinheiro, a gestão e a cidade por trás do esporte em São Luís. Aqui a gente não comenta o juiz: comenta a conta.</p>
+<div id="lista"></div>
+</div></main>
+<footer id="rod"></footer>
+<script src="site.js?v=8044ad7f4a"></script>
+<script>
+(async () => {
+const {esc, $, itens} = EGUA;
+const l = (await itens('materias')).filter(x => x.status === 'publicada' && /jogo|esporte/i.test(x.editoria || ''));
+$('#lista').innerHTML = l.length
+  ? `<div class="lista">${l.map(x => `<a href="materia/${esc(x.slug)}/"><b>${esc(x.titulo)}</b><small>${esc(x.linha_fina || '')}</small></a>`).join('')}</div>`
+  : `<div class="box"><h2>Primeira rodada chegando</h2><p style="margin:0">Ainda não tem matéria publicada nesta editoria. Quando sair, aparece aqui primeiro. Viu algo no esporte da Ilha que precisa de conta? <a href="contato.html#pauta">Manda a pauta</a>.</p></div>`;
+})();
+</script>
+</body>
+</html>

@@ -31,3 +31,12 @@ O GitHub Pages guarda as páginas por até 10 minutos no navegador. Por isso `to
 carimba `?v=` nos CSS/JS e escreve `versao.txt`; o `site.js` recarrega a página uma vez quando
 ela está velha. Roda sozinho no fim do `tools/gerar.py` e no gancho de commit
 (`.git/hooks/pre-commit`, que é local: num clone novo, rode `python3 tools/versao.py` antes de commitar).
+
+## Pra tua empresa
+- Páginas: `/pra-tua-empresa/` e `/pra-tua-empresa/<studio|inteligencia|midia|conecta>/`, geradas de `empresa.html` pelo `tools/gerar.py`.
+- Produtos em `data/servicos.json` (painel: "Pra tua empresa: produtos"). `ativo` tira do site sem apagar; `disponivel=false` mostra "Em desenvolvimento"; preço vazio = sob proposta. Mudar preço, prazo ou ligar/desligar produto não precisa rodar nada: as páginas leem o JSON.
+- Pedido: formulário único (`EGUA.formEmpresa` no `site.js`) manda pro WhatsApp comercial (`data/config.json`) ou por e-mail, com o produto, a página e a origem do visitante (utm_source, site de onde veio, primeira página).
+- Pedidos, clientes, pagamentos e indicadores ainda não têm banco: chegam no WhatsApp/e-mail. Pra guardar leads no painel é preciso um banco (ex.: Supabase) com aprovação.
+
+## Painel
+`/admin` usa o backend `github`. Pra entrar, falta criar um app OAuth no GitHub e um serviço de login (Decap não faz login direto no GitHub Pages). Sem isso, editar pelo próprio GitHub continua funcionando.

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="4a106cff03">
+<meta name="egua-v" content="34dc365dbd">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pra tua empresa | ÉGUA! São Luís</title>
 <meta name="description" content="Raio-X do teu negócio, Arruma a Casa, Mês Pronto, Diária de Vídeo e mais: produtos da ÉGUA! pra empreendedor de São Luís, com preço e prazo.">
@@ -16,47 +16,47 @@
 <meta property="og:url" content="https://eguama.com.br/servico.html">
 <meta property="og:image" content="https://eguama.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#183CA6">
+<meta name="theme-color" content="#193DA3">
 <link rel="icon" href="img/selo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="posts.css?v=641c2c52a8">
-<link rel="stylesheet" href="site.css?v=50ef0e0577">
+<link rel="stylesheet" href="posts.css?v=2fef5c2314">
+<link rel="stylesheet" href="site.css?v=6547a349d4">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header id="cab"></header>
 <main id="conteudo" class="pg"><div class="wrap" id="pg"></div></main>
 <footer id="rod"></footer>
-<script src="site.js?v=33264b511c"></script>
+<script src="site.js?v=8044ad7f4a"></script>
 <script>
 const {esc,$,$$,itens,data,corpo,compartilhar,enviar} = EGUA;
 const titulo = t => { document.title = t + ' | ÉGUA! São Luís'; };
 const naoAchou = (o, volta, txt) => { $('#pg').innerHTML = `<div class="nf"><p class="trilha"><a href="index.html">Início</a></p><h1>Égua, essa página não existe.</h1><p class="dek">${txt}</p><a class="btn" href="${volta}">Ver a lista</a></div>`; };
 
 async function mostra(){
-  const l = await itens('servicos'); const s = EGUA.slug();
+  let l = await itens('servicos'); const s = EGUA.slug();
+  l = l.filter(m => m.ativo !== false);
   const x = l.find(m => m.slug === s);
-  const outros = l.filter(m => m !== x);
+  const outros = l.filter(m => m !== x && (!x || m.frente === x.frente));
   if(!x){
     titulo('Pra tua empresa');
     $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / Pra tua empresa</p><h1>Bora trabalhar junto?</h1><p class="dek">Conteúdo pago sempre vem identificado. A opinião editorial não está à venda.</p><div class="lista">${l.map(o => `<a href="#${esc(o.slug)}"><b>${esc(o.titulo)}</b><small>${esc(o.chamada)}${o.preco ? ' · ' + esc(o.preco) : ''}</small></a>`).join('')}</div>`;
     return;
   }
   titulo(x.titulo);
-  $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / <a href="index.html#com-a-gente">Pra tua empresa</a></p>
+  $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / <a href="pra-tua-empresa/">Pra tua empresa</a>${x.frente ? ` / <a href="pra-tua-empresa/${esc(x.frente)}/">${esc({studio:'ÉGUA! Studio',inteligencia:'ÉGUA! Inteligência',midia:'ÉGUA! Mídia',conecta:'ÉGUA! Conecta'}[x.frente] || '')}</a>` : ''}</p>
     <span class="kick">Pra tua empresa</span><h1>${esc(x.titulo)}</h1><p class="dek">${esc(x.chamada)}</p>
     <div class="cols2"><dl class="ficha2">
       <div><dt>O que é</dt><dd>${esc(x.descricao)}</dd></div>
       <div><dt>O que entrega</dt><dd><ul>${x.entregaveis.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
       <div><dt>Pra que serve</dt><dd><ul>${x.beneficios.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
       <div><dt>Como contrata</dt><dd>${esc(x.contratacao)}</dd></div></dl>
-    <aside class="lado">${x.preco ? `<div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${esc(x.preco)}</p><p style="margin:8px 0 0"><b>Prazo:</b> ${esc(x.prazo)}.</p></div>
-      <button class="btn" id="quero">Quero esse</button>` : `<div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${/consulta/i.test(x.contratacao) ? 'Sob consulta' : 'Sob orçamento'}</p><p style="margin:8px 0 0">Escopo e custo aprovados por escrito antes de começar.</p></div>
-      <a class="btn" href="contato.html#comercial/${esc(x.slug)}">Pedir proposta</a><a class="btn o" href="contato.html#midia-kit">Solicitar mídia kit</a>`}
+    <aside class="lado">${x.preco ? `<div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${esc(x.preco)}</p><p style="margin:8px 0 0"><b>Prazo:</b> ${x.prazo ? esc(x.prazo) : 'combinado antes de começar'}.</p></div>
+      <a class="btn" href="pra-tua-empresa/${esc(x.frente)}/?p=${esc(x.slug)}#pedido">Quero esse</a>` : `<div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${/consulta/i.test(x.contratacao) ? 'Sob consulta' : 'Sob orçamento'}</p><p style="margin:8px 0 0">Escopo e custo aprovados por escrito antes de começar.</p></div>
+      ${x.disponivel === false ? `<a class="btn" href="pra-tua-empresa/${esc(x.frente)}/#pedido">Quero ser avisado</a>` : `<a class="btn" href="pra-tua-empresa/${esc(x.frente || '')}${x.frente ? '/' : ''}?p=${esc(x.slug)}#pedido">Pedir proposta</a>`}<a class="btn o" href="contato.html#midia-kit">Solicitar mídia kit</a>`}
       <p class="mini" style="color:var(--mute)">Outros formatos: ${outros.map(o => `<a href="#${esc(o.slug)}">${esc(o.titulo)}</a>`).join(', ')}.</p></aside></div>`;
-  const q = $('#quero'); if(q) q.onclick = () => enviar('comercial', x.mensagem);
   scrollTo(0, 0);
 }
 addEventListener('hashchange', mostra); mostra();
