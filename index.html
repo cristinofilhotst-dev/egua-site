@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="bbee232b08">
+<meta name="egua-v" content="245bf635fd">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ÉGUA! | São Luís — Mídia, inteligência e oportunidades</title>
 <meta name="description" content="Mídia independente de São Luís do Maranhão. Opinião com fundamento, a conta aberta, promessas públicas anotadas, participação de quem vive a Ilha e oportunidades de negócio.">
@@ -38,6 +38,19 @@
 .mz-uca>img{height:88%;width:auto;filter:drop-shadow(0 16px 16px rgba(0,0,0,.28))}
 .mz-uca svg{width:100%;height:100%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.28))}
 .mz-leg{position:absolute;z-index:3;right:-2%;bottom:3%;max-width:78%;transform:rotate(-1.5deg);background:var(--bb);color:#F6F5EF;font:700 clamp(13px,1.2vw,15px)/1.35 Inter,sans-serif;padding:8px 12px;box-shadow:3px 3px 0 #111;border-left:6px solid #111}
+.servs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.serv .dor{font-size:14px;font-style:italic;color:var(--mute)}.serv.dest .dor{color:var(--k)}
+.serv .pz{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:auto;padding-top:8px}
+.serv .pz .preco{font:400 clamp(28px,2.6vw,36px)/1 Anton,Impact,sans-serif;margin:0;padding:0}
+.serv .pz .preco small{display:block;font:700 13px/1.4 Inter,sans-serif;text-transform:none}
+.serv .prazo{font-size:14px;font-weight:700;color:var(--mute)}.serv.dest .prazo{color:var(--k)}
+.serv .ac{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.serv.dest .btn{background:#111;color:var(--y);border-color:#111}
+.maiores{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:18px;padding:14px 18px;background:var(--bb);color:#F6F5EF;font-size:15px}
+.maiores b{font:400 20px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--y)}
+.maiores a{color:#F6F5EF;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.maiores span{margin-left:auto;font-size:13px;opacity:.8}
+@media(max-width:980px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.servs{grid-template-columns:minmax(0,1fr)}.maiores span{margin-left:0}}
 .bx{position:relative;overflow:hidden}
 .bx .uca{position:absolute;display:block;z-index:2}
 .bx .uca>img{position:absolute;right:10%;bottom:0;height:92%;width:auto}
@@ -218,8 +231,9 @@
 <!-- 12 bora trabalhar junto -->
 <section class="band" id="com-a-gente">
   <div class="wrap">
-    <div class="cab"><h2>Bora trabalhar junto?</h2><p>A ÉGUA! se sustenta fazendo pra empresas o que faz pra cidade: contar bem uma história e fazer a conta direito. Conteúdo pago sempre vem identificado.</p></div>
+    <div class="cab"><h2>Bora trabalhar junto?</h2><p>Produto pequeno, preço na vitrine e entrega em poucos dias. A ÉGUA! se sustenta fazendo pra empresas o que faz pra cidade: contar bem uma história e fazer a conta direito. Conteúdo pago sempre vem identificado.</p></div>
     <div class="servs" id="servs"></div>
+    <div class="maiores" id="maiores"></div>
     <div class="kit"><p><strong>Quer conhecer a ÉGUA! antes de conversar?</strong> Pede o mídia kit. Ele sai com números reais, quando a gente tiver números reais pra mostrar.</p><a class="btn" href="contato.html#midia-kit">Solicitar mídia kit</a></div>
   </div>
 </section>
@@ -413,7 +427,12 @@ $('#b-indica').onclick = () => enviar('redacao', 'Égua! Conheço alguém que me
 
 /* 12 serviços */
 itens('servicos').then(l => {
-  $('#servs').innerHTML = l.map((x,i) => `<div class="serv ${i?'':'dest'}"><h3>${esc(x.titulo)}</h3><p>${esc(x.chamada)}</p><span class="preco">${/consulta/i.test(x.contratacao) ? 'Sob consulta' : 'Sob orçamento'}</span><a class="lk" href="servico.html#${esc(x.slug)}">Como funciona →</a></div>`).join('');
+  const r = l.filter(x => x.tipo === 'rapido'), m = l.filter(x => x.tipo !== 'rapido');
+  $('#servs').innerHTML = r.map((x,i) => `<div class="serv ${i?'':'dest'}"><span class="dor">${esc(x.resolve)}</span><h3>${esc(x.titulo)}</h3><p>${esc(x.chamada)}</p>
+    <div class="pz"><span class="preco">${/^a partir de /i.test(x.preco) ? `<small>a partir de</small>${esc(x.preco.replace(/^a partir de /i, ''))}` : esc(x.preco)}</span><span class="prazo">${esc(x.prazo)}</span></div>
+    <div class="ac"><button class="btn${i?' o':''}" data-quero="${esc(x.slug)}">Quero esse</button><a class="lk" href="servico.html#${esc(x.slug)}">Como funciona →</a></div></div>`).join('');
+  $$('#servs [data-quero]').forEach(b => b.onclick = () => { const x = r.find(y => y.slug === b.dataset.quero); enviar('comercial', x.mensagem); });
+  $('#maiores').innerHTML = m.length ? `<b>Pra projetos maiores</b>${m.map(x => `<a href="servico.html#${esc(x.slug)}">${esc(x.titulo)}</a>`).join('')}<span>Sob orçamento</span>` : '';
 });
 
 /* 13 insta */

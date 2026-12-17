@@ -2,17 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="bbee232b08">
+<meta name="egua-v" content="245bf635fd">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pra tua empresa | ÉGUA! São Luís</title>
-<meta name="description" content="Studio, patrocínio de séries, Inteligência e Conecta: como a ÉGUA! trabalha com empresas. Preço sob orçamento ou consulta.">
+<meta name="description" content="Raio-X do teu negócio, Arruma a Casa, Mês Pronto, Diária de Vídeo e mais: produtos da ÉGUA! pra empreendedor de São Luís, com preço e prazo.">
 <meta name="claude:search" content="Página de serviço da ÉGUA! para empresas: nome do produto, descrição, entregáveis, benefícios e forma de contratação, com botão para o formulário comercial e para pedir o mídia kit. Sem serviço escolhido, mostra os quatro.">
 <link rel="canonical" href="https://eguama.com.br/servico.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="ÉGUA! São Luís">
 <meta property="og:title" content="Pra tua empresa | ÉGUA! São Luís">
-<meta property="og:description" content="Studio, patrocínio de séries, Inteligência e Conecta: como a ÉGUA! trabalha com empresas. Preço sob orçamento ou consulta.">
+<meta property="og:description" content="Raio-X do teu negócio, Arruma a Casa, Mês Pronto, Diária de Vídeo e mais: produtos da ÉGUA! pra empreendedor de São Luís, com preço e prazo.">
 <meta property="og:url" content="https://eguama.com.br/servico.html">
 <meta property="og:image" content="https://eguama.com.br/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@ async function mostra(){
   const outros = l.filter(m => m !== x);
   if(!x){
     titulo('Pra tua empresa');
-    $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / Pra tua empresa</p><h1>Bora trabalhar junto?</h1><p class="dek">Conteúdo pago sempre vem identificado. A opinião editorial não está à venda.</p><div class="lista">${l.map(o => `<a href="#${esc(o.slug)}"><b>${esc(o.titulo)}</b><small>${esc(o.chamada)}</small></a>`).join('')}</div>`;
+    $('#pg').innerHTML = `<p class="trilha"><a href="index.html">Início</a> / Pra tua empresa</p><h1>Bora trabalhar junto?</h1><p class="dek">Conteúdo pago sempre vem identificado. A opinião editorial não está à venda.</p><div class="lista">${l.map(o => `<a href="#${esc(o.slug)}"><b>${esc(o.titulo)}</b><small>${esc(o.chamada)}${o.preco ? ' · ' + esc(o.preco) : ''}</small></a>`).join('')}</div>`;
     return;
   }
   titulo(x.titulo);
@@ -52,9 +52,11 @@ async function mostra(){
       <div><dt>O que entrega</dt><dd><ul>${x.entregaveis.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
       <div><dt>Pra que serve</dt><dd><ul>${x.beneficios.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
       <div><dt>Como contrata</dt><dd>${esc(x.contratacao)}</dd></div></dl>
-    <aside class="lado"><div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${/consulta/i.test(x.contratacao) ? 'Sob consulta' : 'Sob orçamento'}</p><p style="margin:8px 0 0">Escopo e custo aprovados por escrito antes de começar.</p></div>
-      <a class="btn" href="contato.html#comercial/${esc(x.slug)}">Pedir proposta</a><a class="btn o" href="contato.html#midia-kit">Solicitar mídia kit</a>
+    <aside class="lado">${x.preco ? `<div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${esc(x.preco)}</p><p style="margin:8px 0 0"><b>Prazo:</b> ${esc(x.prazo)}.</p></div>
+      <button class="btn" id="quero">Quero esse</button>` : `<div class="box y" style="margin:0"><h2>Preço</h2><p style="margin:0;font-size:22px;font-weight:800">${/consulta/i.test(x.contratacao) ? 'Sob consulta' : 'Sob orçamento'}</p><p style="margin:8px 0 0">Escopo e custo aprovados por escrito antes de começar.</p></div>
+      <a class="btn" href="contato.html#comercial/${esc(x.slug)}">Pedir proposta</a><a class="btn o" href="contato.html#midia-kit">Solicitar mídia kit</a>`}
       <p class="mini" style="color:var(--mute)">Outros formatos: ${outros.map(o => `<a href="#${esc(o.slug)}">${esc(o.titulo)}</a>`).join(', ')}.</p></aside></div>`;
+  const q = $('#quero'); if(q) q.onclick = () => enviar('comercial', x.mensagem);
   scrollTo(0, 0);
 }
 addEventListener('hashchange', mostra); mostra();

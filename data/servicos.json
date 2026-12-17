@@ -1,6 +1,134 @@
 {
- "_leia": "Bora trabalhar junto? Sem preço fixo: sob orçamento ou sob consulta. Não invente clientes nem resultados.",
+ "_leia": "Bora trabalhar junto? tipo 'rapido' = produto com preço na vitrine e prazo (aprovado por Cris em 17/12/2026); tipo 'maior' = degrau de cima, sob orçamento ou consulta. mensagem = texto que vai pronto pro WhatsApp comercial. Não invente clientes nem resultados.",
  "itens": [
+  {
+   "slug": "raio-x",
+   "tipo": "rapido",
+   "titulo": "Raio-X do teu negócio",
+   "resolve": "“Não sei o que tá errado”",
+   "chamada": "Em 2 dias tu sabe o que tá espantando cliente no Google, no Insta e no Zap.",
+   "preco": "R$ 147",
+   "prazo": "2 dias úteis",
+   "mensagem": "Quero o Raio-X do meu negócio",
+   "descricao": "A porta de entrada. Tu manda o @ do Insta e o nome no Google. Recebe em 2 dias um PDF de uma página com uma nota de 0 a 10 pra Google, Instagram e WhatsApp, as 10 correções mais urgentes em ordem e os textos já escritos.",
+   "entregaveis": [
+    "PDF de uma página com nota de 0 a 10 pra Google, Instagram e WhatsApp.",
+    "As 10 correções mais urgentes, em ordem.",
+    "Textos já escritos: bio nova, descrição pro Google, mensagem de saudação.",
+    "Um áudio de 5 minutos explicando."
+   ],
+   "beneficios": [
+    "Se fechar o Arruma a Casa em 15 dias, os R$ 147 viram desconto."
+   ],
+   "contratacao": "Preço fechado. Tu paga e recebe em 2 dias úteis."
+  },
+  {
+   "slug": "arruma-a-casa",
+   "tipo": "rapido",
+   "titulo": "Arruma a Casa",
+   "resolve": "“Ninguém me acha e eu demoro a responder”",
+   "chamada": "A gente conserta. Em 5 dias teu negócio aparece, responde e recebe avaliação.",
+   "preco": "R$ 597",
+   "prazo": "5 dias úteis",
+   "mensagem": "Quero o Arruma a Casa pro meu negócio",
+   "descricao": "A gente executa o que o Raio-X apontou, em 5 dias úteis.",
+   "entregaveis": [
+    "Perfil no Google completo: fotos, horário, categorias, produtos.",
+    "Bio e destaques do Insta com capas, link único na bio.",
+    "WhatsApp Business com catálogo de até 20 itens, saudação, ausência e respostas rápidas.",
+    "Uma plaquinha de balcão com QR pra o cliente deixar avaliação."
+   ],
+   "beneficios": [
+    "O ajuste nas contas é feito numa chamada contigo logado. A ÉGUA! não guarda senha de ninguém."
+   ],
+   "contratacao": "Preço fechado. Quem comprou o Raio-X nos últimos 15 dias tem os R$ 147 de desconto."
+  },
+  {
+   "slug": "mes-pronto",
+   "tipo": "rapido",
+   "titulo": "Mês Pronto",
+   "resolve": "“Não tenho tempo de pensar post”",
+   "chamada": "O mês inteiro de posts na tua mão antes do mês começar.",
+   "preco": "a partir de R$ 497/mês",
+   "prazo": "até dia 25 do mês anterior",
+   "mensagem": "Quero o Mês Pronto pro meu negócio",
+   "descricao": "Até o dia 25, tu recebe o mês seguinte inteiro. A diferença pro social media comum é o olhar de jornalista: gancho com cara da Ilha, nada de “bom dia, clientes!”.",
+   "entregaveis": [
+    "12 artes de feed.",
+    "8 stories.",
+    "As legendas.",
+    "Um calendário dizendo o que postar em cada dia."
+   ],
+   "beneficios": [
+    "Tu mesmo posta, ou paga R$ 200 a mais pra gente agendar.",
+    "Quem assina ganha os Kits Data que Vende do mês."
+   ],
+   "contratacao": "Assinatura mensal."
+  },
+  {
+   "slug": "diaria-de-video",
+   "tipo": "rapido",
+   "titulo": "Diária de Vídeo",
+   "resolve": "“Vídeo bom é caro”",
+   "chamada": "Uma manhã no teu negócio, quatro vídeos prontos.",
+   "preco": "R$ 990",
+   "prazo": "3 dias úteis após gravar",
+   "mensagem": "Quero a Diária de Vídeo pro meu negócio",
+   "descricao": "Uma ida de até 3 horas ao negócio, com roteiro combinado antes. Sai a R$ 247 por vídeo.",
+   "entregaveis": [
+    "4 vídeos verticais de até 45 segundos.",
+    "Legendados.",
+    "Entregues em 3 dias úteis após a gravação."
+   ],
+   "beneficios": [
+    "Roteiro combinado antes de gravar."
+   ],
+   "contratacao": "Preço fechado. Data da gravação combinada pelo WhatsApp."
+  },
+  {
+   "slug": "kit-data-que-vende",
+   "tipo": "rapido",
+   "titulo": "Kit Data que Vende",
+   "resolve": "“Não sei o que postar no Dia das Mães”",
+   "chamada": "Um pacote pronto pra cada data que mexe com o caixa.",
+   "preco": "R$ 197 por data",
+   "prazo": "5 dias antes da data",
+   "mensagem": "Quero o Kit Data que Vende pro meu negócio",
+   "descricao": "Um pacote pronto pra cada data que mexe com o caixa. Calendário de São Luís: Dia das Mães, Dia dos Namorados, São João, Dia dos Pais, Aniversário de São Luís (8 de setembro), Dia das Crianças, Black Friday e Natal.",
+   "entregaveis": [
+    "3 artes de feed.",
+    "3 stories.",
+    "Um roteiro de vídeo curto.",
+    "A mensagem de promoção pro WhatsApp.",
+    "Uma ideia de ação no balcão."
+   ],
+   "beneficios": [
+    "Com o teu logo, as tuas cores, os teus produtos e preços."
+   ],
+   "contratacao": "Preço por data. Entrega 5 dias antes."
+  },
+  {
+   "slug": "vale-a-pena-abrir-aqui",
+   "tipo": "rapido",
+   "titulo": "Vale a Pena Abrir Aqui?",
+   "resolve": "“Será que tem procura nesse bairro?”",
+   "chamada": "Pra quem vai abrir, mudar de ponto ou lançar um serviço.",
+   "preco": "R$ 397",
+   "prazo": "5 dias úteis",
+   "mensagem": "Quero o Vale a Pena Abrir Aqui?",
+   "descricao": "É a ÉGUA! Inteligência em formato que o empreendedor entende. Toda afirmação com fonte e limite escrito.",
+   "entregaveis": [
+    "Concorrentes num raio de 1 km, com nota e número de avaliações.",
+    "Do que os clientes deles mais reclamam.",
+    "Preços e horários públicos.",
+    "3 riscos e 3 oportunidades."
+   ],
+   "beneficios": [
+    "Visita ao ponto é opcional, por mais R$ 150.",
+    "Limite: não é estudo de viabilidade financeira e não promete faturamento."
+   ],
+   "contratacao": "Preço fechado. Entrega em 5 dias úteis."
+  },
   {
    "slug": "studio",
    "titulo": "ÉGUA! Studio",
@@ -16,7 +144,8 @@
     "Linguagem local, sem cara de propaganda genérica.",
     "Roteiro focado em como o negócio resolve o problema do cliente."
    ],
-   "contratacao": "Escopo e custos aprovados por escrito. Sob orçamento."
+   "contratacao": "Escopo e custos aprovados por escrito. Sob orçamento.",
+   "tipo": "maior"
   },
   {
    "slug": "patrocinio",
@@ -30,7 +159,8 @@
    "beneficios": [
     "Associação com temas relevantes da cidade."
    ],
-   "contratacao": "A marca não compra a opinião editorial. Sob consulta."
+   "contratacao": "A marca não compra a opinião editorial. Sob consulta.",
+   "tipo": "maior"
   },
   {
    "slug": "inteligencia",
@@ -44,7 +174,8 @@
    "beneficios": [
     "Decisão com base local, não só em percepção."
    ],
-   "contratacao": "Começamos com briefs pequenos sob encomenda."
+   "contratacao": "Começamos com briefs pequenos sob encomenda.",
+   "tipo": "maior"
   },
   {
    "slug": "conecta",
@@ -60,7 +191,8 @@
    "beneficios": [
     "Conexões com consentimento, sem intermediar contratação pública."
    ],
-   "contratacao": "O apoiador pode custear o encontro. Não escolhe convidados, fornecedores ou conclusões."
+   "contratacao": "O apoiador pode custear o encontro. Não escolhe convidados, fornecedores ou conclusões.",
+   "tipo": "maior"
   }
  ]
 }
