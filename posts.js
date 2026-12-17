@@ -9,6 +9,7 @@ window.EGUA_POSTS = [
   "legenda": "ÉGUA, RAPAZ! DO COROADINHO AO DOUTORADO! 🦀🎓\nProfessor, artista, pesquisador e produtor cultural. Joás Serra Coelho, criado no Coroadinho, acaba de conquistar uma nova etapa da sua trajetória acadêmica: a aprovação no doutorado em Cultura e Sociedade pela UFMA.\nPrimeiro da família a trilhar os caminhos da pós-graduação em uma universidade federal, Joás carrega consigo a força da sua comunidade e o compromisso de valorizar a cultura produzida nas nossas periferias.\nEm um depoimento à ÉGUA!, deixou um recado especial para a nova geração:\n“Quando um de nós chega, precisa deixar o caminho mais aberto para que outros também possam chegar.”\nÉ sobre isso, rapaz!\nSão Luís não é feita apenas de problemas. É feita de gente talentosa, conhecimento, cultura e histórias que merecem ser conhecidas.\nParabéns, professor Joás!\nCom essa história, inauguramos nossa editoria SÃO LUÍS QUE DÁ CERTO.\nConhece alguém que também merece ter sua história contada? Manda pra gente!\n🦀 ÉGUA! — Mídia, inteligência e oportunidades.\n#Égua #SãoLuísQueDáCerto #Coroadinho #UFMA #Educação #SãoLuís #Cultura",
   "imgs": [
    "img/insta/slqdc-001/slqdc-001-slide-01-capa.webp",
+   "img/insta/slqdc-001/slqdc-001-slide-02-quem-e-joas.webp",
    "img/insta/slqdc-001/slqdc-001-slide-03-trajetoria.webp",
    "img/insta/slqdc-001/slqdc-001-slide-04-o-primeiro-da-familia.webp",
    "img/insta/slqdc-001/slqdc-001-slide-05-conhecimento-que-volta.webp",
