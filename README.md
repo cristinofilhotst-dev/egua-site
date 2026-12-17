@@ -25,3 +25,9 @@ Só entra no site o que tem `status: "publicada"`. Pautas em apuração ficam em
   O bloco opcional `site` no pacote.json controla slug, conta aberta, banner "A conta do dia", bairro e link do Instagram.
 - **Instagram → site:** `.github/workflows/instagram.yml` roda de hora em hora e grava `data/instagram.json`
   com o segredo `IG_TOKEN`. Posts que já estão no `posts.js` não repetem.
+
+## Cache e versão
+O GitHub Pages guarda as páginas por até 10 minutos no navegador. Por isso `tools/versao.py`
+carimba `?v=` nos CSS/JS e escreve `versao.txt`; o `site.js` recarrega a página uma vez quando
+ela está velha. Roda sozinho no fim do `tools/gerar.py` e no gancho de commit
+(`.git/hooks/pre-commit`, que é local: num clone novo, rode `python3 tools/versao.py` antes de commitar).
