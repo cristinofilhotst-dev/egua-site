@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="5ad0ab5d55">
+<meta name="egua-v" content="216fde3642">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matérias | ÉGUA! São Luís</title>
 <meta name="description" content="Comentários, leituras e apurações da ÉGUA! sobre São Luís, com fonte, data e o que ainda está em aberto.">
@@ -65,7 +65,7 @@ async function mostra(){
     <div class="texto" style="margin-top:24px">${x.chamada ? `<p><strong>${esc(x.chamada)}</strong></p>` : ''}${corpo(x.corpo)}</div>
     ${x.fatos?.length ? `<div class="box"><h2>O que a gente confirmou</h2><ul>${x.fatos.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
     ${x.perguntas?.length ? `<div class="box y"><h2>O que ainda está em aberto</h2><ul>${x.perguntas.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-    ${x.fontes?.length ? `<div class="box"><h2>Fontes</h2><ul>${x.fontes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>${f.data ? ` (${esc(f.data.split('-').reverse().join('/'))})` : ''}</li>`).join('')}</ul></div>` : ''}
+    ${x.fontes?.length ? `<div class="box"><h2>Fontes</h2><ul>${x.fontes.map(f => `<li>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>` : esc(f.nome)}${f.data ? ` (${esc(f.data.split('-').reverse().join('/'))})` : ''}</li>`).join('')}</ul></div>` : ''}
     ${x.conta ? `<p><a class="mais" href="conta/${esc(x.conta)}/">Ver a conta aberta, com fonte →</a></p>` : ''}
     <div id="sh2" style="margin:28px 0"></div>
     <div class="vazio" style="max-width:68ch"><b>Sabe mais sobre isso? Viu algum erro?</b><p>Manda pra redação. Se a gente errou, corrige em público e diz o que mudou.</p><a class="btn" href="contato.html#redacao">Falar com a redação</a></div>

@@ -2,6 +2,37 @@
  "_leia": "Matérias. status: 'publicada' ou 'em-apuracao'. Datas no formato AAAA-MM-DD. No corpo, '## ' abre intertítulo e '> ' abre citação. Foto ilustrativa precisa dizer isso no crédito.",
  "itens": [
   {
+   "slug": "rapaz-a-ilha-ta-correndo",
+   "titulo": "Rapaz, a Ilha tá correndo!",
+   "linha_fina": "Domingo (20), a Litorânea é dos corredores: 5 km, 5 km PCD e 10 km.",
+   "editoria": "ÉGUA! no Jogo",
+   "categoria": "Cotidiano da Ilha",
+   "status": "publicada",
+   "publicada_em": "2026-12-17",
+   "atualizada_em": "2026-12-17",
+   "autor": "Redação ÉGUA!",
+   "chamada": "",
+   "corpo": [
+    "Domingo (20), a Litorânea é dos corredores: 5 km, 5 km PCD e 10 km.",
+    "Mas a ÉGUA! quer olhar além da linha de chegada. Correr é saúde, convivência e um jeito diferente de ocupar a cidade. E onde tem gente correndo, tem negócio girando: loja, alimentação, assessoria, fotografia, fisioterapia, turismo.",
+    "A pergunta que fica: e se toda São Luís pudesse correr, e não só quem mora perto da orla?",
+    "E tu, rapaz? Já começou a correr ou ainda tá correndo só atrás dos boletos?"
+   ],
+   "fatos": [],
+   "perguntas": [],
+   "fontes": [
+    {
+     "nome": "Página oficial da prova (CronoEsportes): distâncias e categoria PCD (andante e cadeirante)",
+     "data": "2026-12-17",
+     "url": ""
+    }
+   ],
+   "post": "esporte-001",
+   "foto": "img/materias/rapaz-a-ilha-ta-correndo.webp",
+   "foto_credito": "Imagem ilustrativa gerada por IA.",
+   "og": "img/insta/esporte-001/egua-esporte-001-slide-01-capa.webp"
+  },
+  {
    "slug": "joas-do-coroadinho-ao-doutorado",
    "titulo": "Égua, rapaz! Do Coroadinho ao doutorado!",
    "linha_fina": "Joás Serra Coelho, criado no Coroadinho, foi aprovado no doutorado em Cultura e Sociedade da UFMA. É o primeiro da família na pós-graduação de uma universidade federal.",

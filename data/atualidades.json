@@ -2,6 +2,11 @@
  "_leia": "Faixa 'O que tá dando o que falar?'. Cada item aponta para uma matéria (slug) ou oportunidade.",
  "itens": [
   {
+   "categoria": "Cotidiano da Ilha",
+   "titulo": "Rapaz, a Ilha tá correndo!",
+   "link": "materia/rapaz-a-ilha-ta-correndo/"
+  },
+  {
    "categoria": "São Luís que dá certo",
    "titulo": "Do Coroadinho ao doutorado",
    "link": "materia/joas-do-coroadinho-ao-doutorado/"

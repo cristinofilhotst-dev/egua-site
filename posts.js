@@ -2,6 +2,23 @@
    O mais novo primeiro. Pra incluir um post novo: copiar as artes pra img/insta/<id>/ e acrescentar um item. */
 window.EGUA_POSTS = [
  {
+  "id": "esporte-001",
+  "tipo": "carrossel",
+  "quadro": "ÉGUA! Esporte",
+  "titulo": "Rapaz, a Ilha tá correndo!",
+  "legenda": "Rapaz, a Ilha tá correndo! 🏃\n\nDomingo (20), a Litorânea é dos corredores: 5 km, 5 km PCD e 10 km.\n\nMas a ÉGUA! quer olhar além da linha de chegada. Correr é saúde, convivência e um jeito diferente de ocupar a cidade. E onde tem gente correndo, tem negócio girando: loja, alimentação, assessoria, fotografia, fisioterapia, turismo.\n\nA pergunta que fica: e se toda São Luís pudesse correr, e não só quem mora perto da orla?\n\nE tu, rapaz? Já começou a correr ou ainda tá correndo só atrás dos boletos?\n\n🦀 ÉGUA! ESPORTE\n\nImagens ilustrativas geradas por IA.\n\n#Égua #ÉguaEsporte #SãoLuís #CorridaDeRua #Litorânea #Maranhão",
+  "imgs": [
+   "img/insta/esporte-001/egua-esporte-001-slide-01-capa.webp",
+   "img/insta/esporte-001/egua-esporte-001-slide-02-o-acontecimento.webp",
+   "img/insta/esporte-001/egua-esporte-001-slide-03-comportamento.webp",
+   "img/insta/esporte-001/egua-esporte-001-slide-04-economia.webp",
+   "img/insta/esporte-001/egua-esporte-001-slide-05-desenvolvimento-urbano.webp",
+   "img/insta/esporte-001/egua-esporte-001-slide-06-encerramento.webp"
+  ],
+  "materia": "rapaz-a-ilha-ta-correndo",
+  "data": "2026-12-17"
+ },
+ {
   "id": "slqdc-001",
   "tipo": "carrossel",
   "quadro": "São Luís que dá certo",
