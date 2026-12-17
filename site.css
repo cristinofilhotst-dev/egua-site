@@ -420,11 +420,11 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .pz .prazo{font-size:14px;font-weight:700;color:var(--mute)}
 .jornada{background:#F6F5EF;color:#111}.jornada .cab p{color:#5f5f5a}
 @media(prefers-color-scheme:dark){.jornada{background:#1b1b1a;color:var(--ink)}}
-.passos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;counter-reset:p}
-.passos li{counter-increment:p;background:var(--bg);padding:20px 18px;font-size:15px;color:var(--mute)}
-.passos li::before{content:counter(p,decimal-leading-zero);display:block;font:400 34px/1 Anton,Impact,sans-serif;color:var(--bb);margin-bottom:8px}
-.passos b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-@media(max-width:900px){.passos{grid-template-columns:minmax(0,1fr)}}
+.jornada .passos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;counter-reset:p}
+.jornada .passos li{display:block;counter-increment:p;background:var(--bg);padding:20px 18px;font-size:15px;color:var(--mute)}
+.jornada .passos li::before{content:counter(p,decimal-leading-zero);display:block;font:400 34px/1 Anton,Impact,sans-serif;color:var(--bb);margin-bottom:8px}
+.jornada .passos b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+@media(max-width:900px){.jornada .passos{grid-template-columns:minmax(0,1fr)}}
 .regra{margin-top:24px;padding:16px 20px;border-left:6px solid var(--bb);background:var(--line);max-width:80ch;font-size:16px}
 .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
 .pc{background:var(--bg);padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px}
