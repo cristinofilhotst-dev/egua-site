@@ -99,7 +99,7 @@ def main():
     for c in contas:
         img = capa.get(c['slug'], f'{DOM}/img/og.png')
         urls.append(pagina('conta.html', 'conta', c['slug'], 'Faz a conta: ' + c['titulo'], c.get('conta', ''), img))
-    urls += empresa() + [f'{DOM}/esporte/']
+    urls += empresa() + [f'{DOM}/esporte/', f'{DOM}/tv/']
     hoje = datetime.date.today().isoformat()
     fixas = ['materia.html', 'oportunidade.html', 'servico.html', 'contato.html', 'institucional.html', 'busca.html']
     import gerar_loja  # gera /loja/ e grava loja/urls.txt

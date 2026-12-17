@@ -172,7 +172,7 @@ E.topo = () => {
   const aqui = pre => location.pathname.startsWith(pre) ? ' aria-current="page"' : '';
   h.innerHTML = `<div class="wrap">
     <a href="index.html" class="home" aria-label="ÉGUA! São Luís, página inicial"><img class="logo" src="img/marca.svg" alt="ÉGUA! São Luís" width="92" height="40"></a>
-    <nav id="menu" aria-label="Seções">${nav}<a href="pra-tua-empresa/" class="emp"${aqui('/pra-tua-empresa')}>Pra tua empresa</a><a href="loja/" class="store"${aqui('/loja')}>Loja Uçá</a><a href="busca.html" class="so-menu">Buscar no site</a><a href="contato.html#pauta" class="so-menu">Mandar uma pauta</a></nav>
+    <nav id="menu" aria-label="Seções">${nav}<a href="tv/" class="tv"${aqui('/tv')}>ÉGUA! TV</a><a href="pra-tua-empresa/" class="emp"${aqui('/pra-tua-empresa')}>Pra tua empresa</a><a href="loja/" class="store"${aqui('/loja')}>Loja Uçá</a><a href="busca.html" class="so-menu">Buscar no site</a><a href="contato.html#pauta" class="so-menu">Mandar uma pauta</a></nav>
     <a class="lupa" href="busca.html" aria-label="Buscar no site"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
     <a class="btn z" href="${home ? '' : 'index.html'}#canal">Entrar no canal</a>
     <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
@@ -192,7 +192,7 @@ E.rodape = async () => {
   f.innerHTML = `<div class="faixa" aria-hidden="true"></div><div class="wrap">
     <div class="assin"><img src="img/marca.svg" alt="ÉGUA!" width="110" height="48"><p><b>ÉGUA! | SÃO LUÍS — MA</b><br>Mídia, inteligência e oportunidades.</p></div>
     <div class="cols">
-      <div><h2>A ÉGUA!</h2><a href="institucional.html#quem-somos">Quem somos</a><a href="institucional.html#linha-editorial">Linha editorial</a><a href="institucional.html#correcoes">Política de correções</a><a href="institucional.html#privacidade">Política de privacidade</a><a href="institucional.html#termos">Termos de uso</a></div>
+      <div><h2>A ÉGUA!</h2><a href="institucional.html#quem-somos">Quem somos</a><a href="tv/">ÉGUA! TV</a><a href="institucional.html#linha-editorial">Linha editorial</a><a href="institucional.html#correcoes">Política de correções</a><a href="institucional.html#privacidade">Política de privacidade</a><a href="institucional.html#termos">Termos de uso</a></div>
       <div><h2>Participa</h2><a href="contato.html#pauta">Envie uma pauta</a><a href="index.html#mandar">Envie seu vídeo</a><a href="contato.html#redacao">Contato da redação</a></div>
       <div><h2>Loja Uçá</h2><a href="loja/">Vitrine</a><a href="loja/drop-001/">Drop 001 — Da Ilha</a><a href="loja/pedido/">Acompanhar pedido</a><a href="loja/politicas/">Entrega, troca e devolução</a></div>
       <div><h2>Pra tua empresa</h2><a href="pra-tua-empresa/studio/">ÉGUA! Studio</a><a href="pra-tua-empresa/inteligencia/">ÉGUA! Inteligência</a><a href="pra-tua-empresa/midia/">ÉGUA! Mídia</a><a href="pra-tua-empresa/conecta/">ÉGUA! Conecta</a><a href="contato.html#parceiro">Seja um parceiro</a><a href="contato.html#midia-kit">Solicitar mídia kit</a></div>

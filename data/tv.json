@@ -1,0 +1,19 @@
+{
+ "_leia": "ÉGUA! TV. canal.youtube_url fica vazio até a URL oficial do canal estar confirmada: sem ela o botão mostra 'Canal no YouTube: em breve'. Episódio sem youtube_id aparece como EM BREVE. Nunca pôr vídeo, depoimento ou link que não exista. youtube_id = o código depois de watch?v= no endereço do vídeo.",
+ "canal": {
+  "nome": "ÉGUA! TV",
+  "assinatura": "São Luís como você nunca viu.",
+  "youtube_url": ""
+ },
+ "series": [
+  {"id": "ilha-por-dentro", "nome": "Ilha por Dentro", "editoria": "Documentário", "glifo": "▢", "descricao": "Documentários investigativos sobre os bairros de São Luís, com dados, história, infraestrutura, economia, representatividade política e propostas de desenvolvimento."},
+  {"id": "mandato-em-pauta", "nome": "Mandato em Pauta", "editoria": "Transparência pública", "glifo": "“", "descricao": "Entrevistas e manifestações de representantes públicos, contextualizadas e verificadas editorialmente, com foco na transparência e prestação de contas.", "nota": "Vídeos enviados por representantes públicos só entram com autorização e contextualização editorial."},
+  {"id": "sao-luis-que-da-certo", "nome": "São Luís que Dá Certo", "editoria": "Histórias", "glifo": "★", "descricao": "Histórias de empreendedores, atletas, professores, artistas e pessoas que contribuem para a transformação da cidade."},
+  {"id": "egua-lab", "nome": "ÉGUA! LAB", "editoria": "Inovação urbana", "glifo": "+", "descricao": "Estudos técnicos, engenharia, tecnologia, inovação urbana e propostas de transformação social."},
+  {"id": "faz-a-conta", "nome": "Faz a Conta", "editoria": "Economia", "glifo": "=", "descricao": "Análises econômicas, investimentos, orçamento público e inteligência financeira aplicada à cidade."},
+  {"id": "seu-uca", "nome": "Seu Uçá", "editoria": "Humor e opinião", "glifo": "", "descricao": "Comentários inteligentes, humor regional e reflexões sobre o cotidiano de São Luís."}
+ ],
+ "episodios": [
+  {"serie": "ilha-por-dentro", "numero": "001", "chamada": "Coroadinho", "titulo": "O tamanho de uma cidade. A atenção que merece?", "capa": "img/tv/ilha-por-dentro-001-coroadinho.jpg", "capa_alt": "Capa de Ilha por Dentro 001: imagem de satélite da Ilha em azul com o Coroadinho em cor, numa janela de 3 por 3 km. Coroadinho: o tamanho de uma cidade. A atenção que merece? 51.050 moradores (IBGE, Censo 2022).", "credito": "Imagem de satélite: Copernicus Sentinel-2, 04.11.2025", "youtube_id": "", "destaque": true}
+ ]
+}
