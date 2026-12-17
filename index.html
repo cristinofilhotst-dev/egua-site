@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="80aab98520">
+<meta name="egua-v" content="e4306db096">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ÉGUA! | São Luís — Mídia, inteligência e oportunidades</title>
 <meta name="description" content="Mídia independente de São Luís do Maranhão. Opinião com fundamento, a conta aberta, promessas públicas anotadas, participação de quem vive a Ilha e oportunidades de negócio.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="posts.css?v=2fef5c2314">
-<link rel="stylesheet" href="site.css?v=a50c0da659">
+<link rel="stylesheet" href="site.css?v=4a89f6ee83">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"ÉGUA!","alternateName":"ÉGUA! São Luís","url":"https://eguama.com.br/","logo":"https://eguama.com.br/img/selo.svg","slogan":"Mídia, inteligência e oportunidades.","areaServed":{"@type":"City","name":"São Luís","containedInPlace":{"@type":"State","name":"Maranhão"}},"sameAs":["https://www.instagram.com/egua.ma/"],"publishingPrinciples":"https://eguama.com.br/institucional.html#linha-editorial","correctionsPolicy":"https://eguama.com.br/institucional.html#correcoes"}
 </script>
@@ -446,7 +446,9 @@ itens('oportunidades').then(l => {
 
 /* 10 o maranhão que dá certo */
 itens('dacerto').then(l => {
-  $('#dacerto').innerHTML = l.length ? `<div class="lista">${l.map(x => `<a href="${esc(x.link || '#')}"><small>${esc(x.bairro || '')}</small><b>${esc(x.titulo)}</b><small>${esc(x.resumo || '')}</small></a>`).join('')}</div>`
+  $('#dacerto').innerHTML = l.length ? `<div class="dc-l${l.length > 1 ? ' dc-mais' : ''}">${l.map(x => `<a class="dc-c" href="${esc(x.link || '#')}">
+    ${x.imagem ? `<span class="dc-img"><img src="${esc(x.imagem)}" alt="" loading="lazy" width="1080" height="1350"></span>` : ''}
+    <span class="dc-tx"><span class="dc-tg">${x.edicao ? 'Nº ' + esc(x.edicao) + ' · ' : ''}${esc(x.bairro || '')}</span><b>${esc(x.titulo)}</b><span class="dc-r">${esc(x.resumo || '')}</span><span class="dc-ler">Ler a história →</span></span></a>`).join('')}</div>`
   : `<div class="vazio"><b>A primeira história entra quando a gente apurar.</b><p>Pode ser a tua indicação: um negócio, um projeto, um servidor, uma escola. Gente que resolve.</p></div>`;
 });
 $('#b-indica').onclick = () => enviar('redacao', 'Égua! Conheço alguém que merece aparecer no "São Luís que dá certo".\n\nQuem é:\nO que faz de bem-feito:\nOnde (bairro/cidade):\nComo falar com a pessoa:\n');
