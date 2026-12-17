@@ -2,6 +2,25 @@
    O mais novo primeiro. Pra incluir um post novo: copiar as artes pra img/insta/<id>/ e acrescentar um item. */
 window.EGUA_POSTS = [
  {
+  "id": "fac-003-reveillon-2027",
+  "tipo": "carrossel",
+  "quadro": "Faz a conta",
+  "titulo": "Réveillon de 2027: R$ 4,4 milhões. Bora fazer essa conta?",
+  "legenda": "Réveillon de 2027: R$ 4,4 milhões. Bora fazer essa conta? 🧮\n\nA Prefeitura de São Luís contratou Rey Vaqueiro por R$ 1 milhão, sem licitação (a lei permite para artista consagrado), e fechou parceria de R$ 3.438.291,31 para produzir a festa.\n\nSomando: R$ 4.438.291,31. Só o cachê é 22,5% disso. Dá R$ 4,07 por morador.\n\nE pode não ser tudo: segurança, limpeza e outros custos podem estar em outros contratos.\n\nFontes: Imirante (16/12/2026) e O Imparcial (26/11/2026 e ago/2025, estimativa do IBGE).\n\nMas e na prática? Arrasta pro lado.",
+  "imgs": [
+   "img/insta/fac-003-reveillon-2027/slide-01-capa.webp",
+   "img/insta/fac-003-reveillon-2027/slide-02-o-que-aconteceu.webp",
+   "img/insta/fac-003-reveillon-2027/slide-03-e-o-resto-da-festa.webp",
+   "img/insta/fac-003-reveillon-2027/slide-04-faz-a-conta.webp",
+   "img/insta/fac-003-reveillon-2027/slide-05-quanto-pesa-o-show.webp",
+   "img/insta/fac-003-reveillon-2027/slide-06-por-morador.webp",
+   "img/insta/fac-003-reveillon-2027/slide-07-o-que-precisamos-saber.webp",
+   "img/insta/fac-003-reveillon-2027/slide-08-encerramento.webp"
+  ],
+  "materia": "reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta",
+  "data": "2026-12-17"
+ },
+ {
   "id": "esporte-001",
   "tipo": "carrossel",
   "quadro": "ÉGUA! Esporte",

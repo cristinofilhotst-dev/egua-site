@@ -2,6 +2,11 @@
  "_leia": "Faixa 'O que tá dando o que falar?'. Cada item aponta para uma matéria (slug) ou oportunidade.",
  "itens": [
   {
+   "categoria": "Faz a conta",
+   "titulo": "Réveillon de 2027: R$ 4,4 milhões. Bora fazer essa conta?",
+   "link": "materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/"
+  },
+  {
    "categoria": "Cotidiano da Ilha",
    "titulo": "Rapaz, a Ilha tá correndo!",
    "link": "materia/rapaz-a-ilha-ta-correndo/"
@@ -20,11 +25,6 @@
    "categoria": "Faz a conta",
    "titulo": "Orçamento 2027: quanto dá pra cada um?",
    "link": "materia/orcamento-2027/"
-  },
-  {
-   "categoria": "Economia e negócios",
-   "titulo": "O Carnaval tem 24 dias. E os outros 341?",
-   "link": "materia/e-nos-outros-341-dias/"
   }
  ]
 }

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="58e2cfd451">
+<meta name="egua-v" content="790df35f48">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rapaz, a Ilha tá correndo! | ÉGUA! São Luís</title>
@@ -66,7 +66,7 @@ async function mostra(){
     <p class="dek">${esc(x.linha_fina)}</p>
     <div class="meta"><span>Por <b>${esc(x.autor)}</b></span><span>Publicada em <time datetime="${x.publicada_em}">${data(x.publicada_em)}</time></span>${x.atualizada_em && x.atualizada_em !== x.publicada_em ? `<span>Atualizada em <time datetime="${x.atualizada_em}">${data(x.atualizada_em)}</time></span>` : ''}${ST[x.status]||''}</div>
     <div id="sh1"></div>
-    ${x.foto ? `<figure class="capa-foto" style="margin-top:24px"><img src="${esc(x.foto)}" alt="" width="720" height="405"><figcaption>${esc(x.foto_credito)}</figcaption></figure>` : ''}
+    ${x.foto ? `<figure class="capa-foto" style="margin-top:24px"><img src="${esc(x.foto)}" alt="" width="720" height="405">${x.foto_credito ? `<figcaption>${esc(x.foto_credito)}</figcaption>` : ''}</figure>` : ''}
     <div class="texto" style="margin-top:24px">${x.chamada ? `<p><strong>${esc(x.chamada)}</strong></p>` : ''}${corpo(x.corpo)}</div>
     ${x.fatos?.length ? `<div class="box"><h2>O que a gente confirmou</h2><ul>${x.fatos.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
     ${x.perguntas?.length ? `<div class="box y"><h2>O que ainda está em aberto</h2><ul>${x.perguntas.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}

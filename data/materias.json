@@ -2,6 +2,52 @@
  "_leia": "Matérias. status: 'publicada' ou 'em-apuracao'. Datas no formato AAAA-MM-DD. No corpo, '## ' abre intertítulo e '> ' abre citação. Foto ilustrativa precisa dizer isso no crédito.",
  "itens": [
   {
+   "slug": "reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta",
+   "titulo": "Réveillon de 2027: R$ 4,4 milhões. Bora fazer essa conta?",
+   "linha_fina": "A Prefeitura de São Luís contratou Rey Vaqueiro por R$ 1 milhão, sem licitação, e fechou parceria de R$ 3.438.291,31 para a festa da virada.",
+   "editoria": "Faz a conta",
+   "categoria": "Política e gestão pública",
+   "status": "publicada",
+   "publicada_em": "2026-12-17",
+   "atualizada_em": "2026-12-17",
+   "autor": "Redação ÉGUA!",
+   "chamada": "",
+   "corpo": [
+    "A Prefeitura de São Luís, pela Secretaria Municipal de Cultura (Secult), contratou o cantor Rey Vaqueiro por R$ 1 milhão para se apresentar no Réveillon de 2027, no Centro. Segundo o Imirante, o contrato foi assinado na segunda-feira (14) e o extrato saiu no Diário Oficial do Município de terça (15). A contratação foi por inexigibilidade de licitação, com base no artigo 74, inciso II, da Lei 14.133/2021, que permite contratar artista consagrado sem concorrência.",
+    "Na mesma publicação, segundo o Imirante, a Secult firmou termo de colaboração de R$ 3.438.291,31 com a Associação Alternativa e Recreativa Sociocultural BG Artes Música e Danças, escolhida por chamamento público, para programação artística, estrutura, acessibilidade e salvaguarda da cultura maranhense. O edital do chamamento, publicado em outubro, previa até R$ 3.441.666,68 para a parceria, de acordo com O Imparcial.",
+    "Bora fazer essa conta? Somando os dois valores publicados, o Réveillon de 2027 custa pelo menos R$ 4.438.291,31. O cachê de Rey Vaqueiro sozinho é 22,5% disso. Dividindo pela população estimada pelo IBGE para São Luís, de 1.089.215 habitantes (dado publicado pelo O Imparcial), dá R$ 4,07 por morador.",
+    "O valor pode não ser o custo total da virada: segurança, limpeza e outras despesas podem estar em outros contratos que não apareceram nessa publicação. A ÉGUA! não encontrou o extrato no Diário Oficial durante a apuração; os valores são atribuídos ao Imirante.",
+    "## Comentário da ÉGUA! (opinião)",
+    "Contratar artista sem licitação é permitido pela lei, e festa também é política pública de cultura e turismo. A pergunta é de prioridade e de transparência: a cidade sabe, com extrato publicado e data marcada, quanto custa a virada. Já a conta de quem pega ônibus todo dia ainda está em negociação."
+   ],
+   "fontes": [
+    {
+     "nome": "Imirante",
+     "data": "2026-12-16",
+     "url": "https://imirante.com/noticias/sao-luis/2026/12/16/ipolitica-prefeitura-contrata-rey-vaqueiro-r-1-milhao-luis"
+    },
+    {
+     "nome": "O Imparcial",
+     "data": "2026-11-26",
+     "url": "https://oimparcial.com.br/sao-luis/entretenimento-e-cultura/2026/11/reveillon-2027-sao-luis-o-que-ja-e-oficial/"
+    },
+    {
+     "nome": "O Imparcial",
+     "data": "2025-08",
+     "url": "https://oimparcial.com.br/noticias/2025/08/maranhao-ultrapassa-7-milhoes-de-habitantes/"
+    },
+    {
+     "nome": "Imirante",
+     "data": "2026-12-15",
+     "url": "https://m.imirante.com/noticias/sao-luis/2026/12/15/ipolitica-set-quer-compensacao-gastos-escala-5x2"
+    }
+   ],
+   "post": "fac-003-reveillon-2027",
+   "foto": "img/materias/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta.webp",
+   "foto_credito": "Arte: Faz a conta — ÉGUA!",
+   "og": "img/insta/fac-003-reveillon-2027/slide-01-capa.webp"
+  },
+  {
    "slug": "rapaz-a-ilha-ta-correndo",
    "titulo": "Rapaz, a Ilha tá correndo!",
    "linha_fina": "Domingo (20), a Litorânea é dos corredores: 5 km, 5 km PCD e 10 km.",
