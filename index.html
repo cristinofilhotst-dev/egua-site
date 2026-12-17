@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="d96d22c4a3">
+<meta name="egua-v" content="80aab98520">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ÉGUA! | São Luís — Mídia, inteligência e oportunidades</title>
 <meta name="description" content="Mídia independente de São Luís do Maranhão. Opinião com fundamento, a conta aberta, promessas públicas anotadas, participação de quem vive a Ilha e oportunidades de negócio.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="posts.css?v=2fef5c2314">
-<link rel="stylesheet" href="site.css?v=e1809ea988">
+<link rel="stylesheet" href="site.css?v=a50c0da659">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"ÉGUA!","alternateName":"ÉGUA! São Luís","url":"https://eguama.com.br/","logo":"https://eguama.com.br/img/selo.svg","slogan":"Mídia, inteligência e oportunidades.","areaServed":{"@type":"City","name":"São Luís","containedInPlace":{"@type":"State","name":"Maranhão"}},"sameAs":["https://www.instagram.com/egua.ma/"],"publishingPrinciples":"https://eguama.com.br/institucional.html#linha-editorial","correctionsPolicy":"https://eguama.com.br/institucional.html#correcoes"}
 </script>
@@ -207,11 +207,20 @@
 <!-- 11 canal -->
 <section class="canal band" id="canal">
   <div class="wrap">
-    <div>
+    <div class="cn-t">
+      <span class="cn-tg">Canal no WhatsApp</span>
       <h2>A ÉGUA! no teu <span>WhatsApp</span></h2>
       <p>Uma leitura por dia, direto no zap. Sem grupo, sem corrente, sem spam. Sai quando quiser.</p>
+      <a class="btn z big" style="margin-top:26px" href="#canal" data-canal>Entrar no canal</a>
     </div>
-    <a class="btn z" href="#canal" data-canal>Entrar no canal</a>
+    <figure class="cn-f">
+      <div class="cel" aria-hidden="true">
+        <div class="cel-top"><img src="img/selo.svg" alt="" width="36" height="36"><div><b>ÉGUA! São Luís</b><small>Canal</small></div></div>
+        <div class="cel-msgs" id="cel-msgs"></div>
+      </div>
+      <img class="cn-uca" src="img/seu-uca-pincas.webp" alt="" width="491" height="719" loading="lazy">
+      <figcaption>Exemplo de como chega, com o que saiu no site.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -335,6 +344,15 @@ itens('contas').then(l => {
   d.querySelectorAll('a[href^="conta/"]').forEach(a => a.href = 'conta/' + x.slug + '/');
   const u = $('#uca'); if(u) u.href = 'conta/' + x.slug + '/';
   if(b.visor) globalThis.SEU_UCA_CONTA = b.visor;
+});
+/* canal: o celular mostra a conta e a leitura mais recentes do site */
+Promise.all([itens('contas'), itens('materias')]).then(([cs, ms]) => {
+  const el = $('#cel-msgs'); if(!el) return;
+  const c = cs.find(x => x.banner), m = ms.find(x => x.status === 'publicada' && x.slug !== (c && c.slug));
+  let h = '';
+  if(c){ const b = c.banner; h += `<div class="bal"><div class="bal-arte"><span>${esc(b.etiqueta)}</span><b>${esc(b.numero)}</b><small>${esc(b.complemento)}</small></div><p>${esc(b.resumo)}</p><a>eguama.com.br/conta/${esc(c.slug)}</a><time>07:30</time></div>`; }
+  if(m) h += `<div class="bal"><p><b>${esc(m.titulo)}</b><br>${esc(m.linha_fina || '')}</p><a>eguama.com.br/materia/${esc(m.slug)}</a><time>12:10</time></div>`;
+  el.innerHTML = h;
 });
 /* 02 assuntos */
 itens('atualidades').then(l => {
