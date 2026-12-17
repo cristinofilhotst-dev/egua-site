@@ -1,5 +1,5 @@
 {
- "_leia": "Faz a conta. Todo número precisa de origem, metodologia, conta e fonte. Classifique cada afirmação como Fato, Estimativa, Hipótese ou Opinião. Gráfico só com dado confiável.",
+ "_leia": "Faz a conta. Todo número precisa de origem, metodologia, conta e fonte. Classifique cada afirmação como Fato, Estimativa, Hipótese ou Opinião. Gráfico só com dado confiável. O campo opcional \"banner\" põe a conta no topo da página inicial (a primeira da lista que tiver banner).",
  "itens": [
   {
    "slug": "camara-955-cargos",
@@ -62,7 +62,16 @@
      "texto": "R$ 5,58 mi"
     }
    ],
-   "materia": "camara-955-cargos"
+   "materia": "camara-955-cargos",
+   "banner": {
+    "etiqueta": "Faz a conta · 001",
+    "chapeu": "Câmara de São Luís · 15/12/2026",
+    "numero": "R$ 38,85 mi",
+    "complemento": "a mais por ano?",
+    "resumo": "955 cargos comissionados e reembolso dos vereadores de R$ 20 mil para R$ 35 mil. A gente fez a conta, com fonte.",
+    "fontes": "Fontes: Imirante, Jornal Pequeno e Portal R92.",
+    "visor": 38852616
+   }
   },
   {
    "slug": "orcamento-2027",
