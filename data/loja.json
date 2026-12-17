@@ -1,5 +1,5 @@
 {
- "_leia": "ÉGUA! Store. NÃO invente preço, estoque, prazo nem dado técnico: deixe vazio até Cris aprovar. preco em reais (número, ex.: 129.9). estoque: vazio = não controlado; número = total. estoque_tamanhos: lista {tamanho, quantidade} quando controlar por tamanho. status: 'em-breve' (reserva), 'pre-venda', 'a-venda', 'esgotado'. mockup: true mostra o aviso de imagem conceitual. config.vendas_ativas só vira true com aprovação de Cris, pagamento e entrega definidos. Depois de mudar nome, foto ou produto novo: python3 tools/gerar.py.",
+ "_leia": "UÇÁ Store (loja da ÉGUA!). NÃO invente preço, estoque, prazo nem dado técnico: deixe vazio até Cris aprovar. preco em reais (número, ex.: 129.9). estoque: vazio = não controlado; número = total. estoque_tamanhos: lista {tamanho, quantidade} quando controlar por tamanho. status: 'em-breve' (reserva), 'pre-venda', 'a-venda', 'esgotado'. mockup: true mostra o aviso de imagem conceitual. config.vendas_ativas só vira true com aprovação de Cris, pagamento e entrega definidos. Depois de mudar nome, foto ou produto novo: python3 tools/gerar.py. ativo: false tira o produto do site sem apagar.",
  "config": {
   "vendas_ativas": false,
   "prefixo_pedido": "EGS",
@@ -9,11 +9,12 @@
    "retirada": "",
    "faixas": []
   },
-  "aviso_mockup": "Mockup conceitual: a peça física ainda não foi produzida nem fotografada."
+  "aviso_mockup": "Mockup conceitual: a peça física ainda não foi produzida nem fotografada.",
+  "pagamento_leia": "link_pagamento de cada produto: link de cobrança criado no Mercado Pago, InfinitePay ou PagSeguro. Só aparece com vendas_ativas=true."
  },
  "campanha": {
-  "titulo": "ÉGUA! Agora a gente veste a Ilha.",
-  "subtitulo": "Da nossa cultura. Do nosso jeito.",
+  "titulo": "Quem é da Ilha, entende.",
+  "subtitulo": "UÇÁ — Drop 001 / Da Ilha. Moda, cultura e lifestyle de São Luís.",
   "botao": "Conhecer a coleção",
   "frases": [
    [
@@ -21,7 +22,7 @@
     "É identidade."
    ],
    [
-    "Quem é da Ilha, entende.",
+    "A Ilha agora também se veste.",
     "São Luís vai com a gente."
    ]
   ],
@@ -30,12 +31,11 @@
  "colecoes": [
   {
    "slug": "drop-001",
-   "nome": "Drop 001 — Da Ilha",
+   "nome": "Drop 001 / Da Ilha",
    "linha": "Nossa primeira coleção. Nossa identidade.",
-   "texto": "Seu Uçá, o caranguejo mais desconfiado de São Luís, a flor dos azulejos do Centro e a radiola que não sabe ser discreta. Coleção compacta, pensada pra quem é daqui ou carrega a Ilha onde for.",
+   "texto": "Seu Uçá, o caranguejo mais desconfiado de São Luís, a flor dos azulejos do Centro e a radiola que não sabe ser discreta. Três camisetas, dois bonés e uma cartela de adesivos, pra quem é daqui ou carrega a Ilha onde for.",
    "fotos": [
     "img/loja/drop-001-mesa.webp",
-    "img/loja/drop-001-casa.webp",
     "img/loja/drop-001-rua.webp"
    ]
   }
@@ -43,13 +43,13 @@
  "categorias": [
   "Camisetas",
   "Bonés",
-  "Casa",
-  "Adesivos"
+  "Adesivos",
+  "Casa"
  ],
  "itens": [
   {
    "slug": "camiseta-discreto-igual-uma-radiola",
-   "nome": "Camiseta Discreto igual uma radiola",
+   "nome": "Camiseta Discreto Igual Uma Radiola",
    "categoria": "Camisetas",
    "colecao": "drop-001",
    "descricao": "Seu Uçá encostado na radiola, estampa grande nas costas.",
@@ -70,7 +70,9 @@
    "detalhes": [],
    "mockup": true,
    "destaque": true,
-   "estoque_tamanhos": []
+   "estoque_tamanhos": [],
+   "ativo": true,
+   "link_pagamento": ""
   },
   {
    "slug": "camiseta-seu-uca",
@@ -95,17 +97,19 @@
    "detalhes": [],
    "mockup": true,
    "destaque": false,
-   "estoque_tamanhos": []
+   "estoque_tamanhos": [],
+   "ativo": true,
+   "link_pagamento": ""
   },
   {
    "slug": "camiseta-azulejo-uca",
-   "nome": "Camiseta Azulejo Uçá",
+   "nome": "Camiseta Azulejo UÇÁ",
    "categoria": "Camisetas",
    "colecao": "drop-001",
    "descricao": "A flor do azulejo e UÇÁ no peito.",
    "cores": [
     {
-     "nome": "Azul",
+     "nome": "Azul royal",
      "hex": "#1F3FBF",
      "fotos": [
       "img/loja/camiseta-azulejo.webp"
@@ -120,7 +124,9 @@
    "detalhes": [],
    "mockup": true,
    "destaque": false,
-   "estoque_tamanhos": []
+   "estoque_tamanhos": [],
+   "ativo": true,
+   "link_pagamento": ""
   },
   {
    "slug": "bone-seu-uca",
@@ -130,7 +136,7 @@
    "descricao": "Seu Uçá de frente, com a plaquinha ÉGUA!.",
    "cores": [
     {
-     "nome": "Azul",
+     "nome": "Azul royal",
      "hex": "#1F3FBF",
      "fotos": [
       "img/loja/bone-seu-uca.webp"
@@ -145,11 +151,13 @@
    "detalhes": [],
    "mockup": true,
    "destaque": false,
-   "estoque_tamanhos": []
+   "estoque_tamanhos": [],
+   "ativo": true,
+   "link_pagamento": ""
   },
   {
    "slug": "bone-azulejo-uca",
-   "nome": "Boné Azulejo Uçá",
+   "nome": "Boné Azulejo UÇÁ",
    "categoria": "Bonés",
    "colecao": "drop-001",
    "descricao": "A flor do azulejo e UÇÁ em azul.",
@@ -170,82 +178,9 @@
    "detalhes": [],
    "mockup": true,
    "destaque": false,
-   "estoque_tamanhos": []
-  },
-  {
-   "slug": "caneca-discreto-igual-uma-radiola",
-   "nome": "Caneca Discreto igual uma radiola",
-   "categoria": "Casa",
-   "colecao": "drop-001",
-   "descricao": "Pro café de quem nunca foi discreto.",
-   "cores": [
-    {
-     "nome": "Branca com azul",
-     "hex": "#F3EFE6",
-     "fotos": [
-      "img/loja/caneca-radiola.webp"
-     ]
-    }
-   ],
-   "tamanhos": [],
-   "preco": null,
-   "preco_antigo": null,
-   "estoque": null,
-   "status": "em-breve",
-   "detalhes": [],
-   "mockup": true,
-   "destaque": false,
-   "estoque_tamanhos": []
-  },
-  {
-   "slug": "garrafa-azulejo-uca",
-   "nome": "Garrafa Azulejo Uçá",
-   "categoria": "Casa",
-   "colecao": "drop-001",
-   "descricao": "A flor do azulejo e UÇÁ, com alça.",
-   "cores": [
-    {
-     "nome": "Azul",
-     "hex": "#1F3FBF",
-     "fotos": [
-      "img/loja/garrafa-uca.webp"
-     ]
-    }
-   ],
-   "tamanhos": [],
-   "preco": null,
-   "preco_antigo": null,
-   "estoque": null,
-   "status": "em-breve",
-   "detalhes": [],
-   "mockup": true,
-   "destaque": false,
-   "estoque_tamanhos": []
-  },
-  {
-   "slug": "copo-seu-uca",
-   "nome": "Copo Seu Uçá",
-   "categoria": "Casa",
-   "colecao": "drop-001",
-   "descricao": "Seu Uçá na frente, com tampa.",
-   "cores": [
-    {
-     "nome": "Preto",
-     "hex": "#1E1E1E",
-     "fotos": [
-      "img/loja/copo-seu-uca.webp"
-     ]
-    }
-   ],
-   "tamanhos": [],
-   "preco": null,
-   "preco_antigo": null,
-   "estoque": null,
-   "status": "em-breve",
-   "detalhes": [],
-   "mockup": true,
-   "destaque": false,
-   "estoque_tamanhos": []
+   "estoque_tamanhos": [],
+   "ativo": true,
+   "link_pagamento": ""
   },
   {
    "slug": "adesivos-seu-uca",
@@ -270,7 +205,90 @@
    "detalhes": [],
    "mockup": true,
    "destaque": false,
-   "estoque_tamanhos": []
+   "estoque_tamanhos": [],
+   "ativo": true,
+   "link_pagamento": ""
+  },
+  {
+   "slug": "caneca-discreto-igual-uma-radiola",
+   "nome": "Caneca Discreto igual uma radiola",
+   "categoria": "Casa",
+   "colecao": "drop-001",
+   "descricao": "Pro café de quem nunca foi discreto.",
+   "cores": [
+    {
+     "nome": "Branca com azul",
+     "hex": "#F3EFE6",
+     "fotos": [
+      "img/loja/caneca-radiola.webp"
+     ]
+    }
+   ],
+   "tamanhos": [],
+   "preco": null,
+   "preco_antigo": null,
+   "estoque": null,
+   "status": "em-breve",
+   "detalhes": [],
+   "mockup": true,
+   "destaque": false,
+   "estoque_tamanhos": [],
+   "ativo": false,
+   "link_pagamento": ""
+  },
+  {
+   "slug": "garrafa-azulejo-uca",
+   "nome": "Garrafa Azulejo Uçá",
+   "categoria": "Casa",
+   "colecao": "drop-001",
+   "descricao": "A flor do azulejo e UÇÁ, com alça.",
+   "cores": [
+    {
+     "nome": "Azul",
+     "hex": "#1F3FBF",
+     "fotos": [
+      "img/loja/garrafa-uca.webp"
+     ]
+    }
+   ],
+   "tamanhos": [],
+   "preco": null,
+   "preco_antigo": null,
+   "estoque": null,
+   "status": "em-breve",
+   "detalhes": [],
+   "mockup": true,
+   "destaque": false,
+   "estoque_tamanhos": [],
+   "ativo": false,
+   "link_pagamento": ""
+  },
+  {
+   "slug": "copo-seu-uca",
+   "nome": "Copo Seu Uçá",
+   "categoria": "Casa",
+   "colecao": "drop-001",
+   "descricao": "Seu Uçá na frente, com tampa.",
+   "cores": [
+    {
+     "nome": "Preto",
+     "hex": "#1E1E1E",
+     "fotos": [
+      "img/loja/copo-seu-uca.webp"
+     ]
+    }
+   ],
+   "tamanhos": [],
+   "preco": null,
+   "preco_antigo": null,
+   "estoque": null,
+   "status": "em-breve",
+   "detalhes": [],
+   "mockup": true,
+   "destaque": false,
+   "estoque_tamanhos": [],
+   "ativo": false,
+   "link_pagamento": ""
   }
  ],
  "medidas": {
@@ -290,5 +308,9 @@
    ],
    "linhas": []
   }
+ },
+ "marca": {
+  "nome": "UÇÁ",
+  "assinatura": "Uma marca da ÉGUA!"
  }
 }
