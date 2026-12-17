@@ -1,6 +1,6 @@
-/* ÉGUA! Store — vitrine, coleção, produto, sacola, checkout, pedido e medidas.
+/* UÇÁ Store (loja da ÉGUA!) — vitrine, coleção, produto, sacola, checkout, pedido e medidas.
    Tudo vem de data/loja.json (editável pelo painel). Nada de senha ou token aqui.
-   Enquanto config.vendas_ativas for false, a sacola vira RESERVA: nada é cobrado,
+   Enquanto config.vendas_ativas for false, a sacola vira LISTA DE ESPERA: nada é cobrado,
    o pedido sai como mensagem pro WhatsApp comercial e a gente confirma preço e prazo. */
 (() => {
 const {esc, $, $$, enviar, aviso} = EGUA;
@@ -84,7 +84,8 @@ P.vitrine = () => {
   const c = D.campanha, col = D.colecoes[0];
   $('#lj-capa').innerHTML = `<div class="lj-capa-txt">
       <p class="lj-drop">${esc(col.nome)}</p>
-      <h1>${esc(c.titulo).replace('Agora a gente veste a Ilha.', '<span>Agora a gente veste a Ilha.</span>')}</h1>
+      <p class="lj-marca" aria-hidden="true">${esc(D.marca?.nome || 'UÇÁ')}</p>
+      <h1><span class="sr">${esc(D.marca?.nome || 'UÇÁ')}: </span>${esc(c.titulo)}</h1>
       <p class="lj-sub">${esc(c.subtitulo)}</p>
       <div class="lj-bts"><a class="btn y big" href="loja/${esc(col.slug)}/">${esc(c.botao)}</a><a class="lj-lnk" href="#vitrine">Ver todas as peças</a></div>
     </div>
@@ -99,7 +100,7 @@ P.vitrine = () => {
 P.colecao = () => {
   const col = D.colecoes.find(c => c.slug === SLUG) || D.colecoes[0];
   const itens = D.itens.filter(p => p.colecao === col.slug);
-  $('#lj-col-cab').innerHTML = `<p class="trilha"><a href="loja/">Store</a> / ${esc(col.nome)}</p>
+  $('#lj-col-cab').innerHTML = `<p class="trilha"><a href="loja/">Loja Uçá</a> / ${esc(col.nome)}</p>
     <p class="lj-drop">Coleção</p><h1>${esc(col.nome)}</h1><p class="lj-sub">${esc(col.linha)}</p><p class="lj-col-p">${esc(col.texto)}</p>`;
   $('#lj-col-fotos').innerHTML = col.fotos.map((f, i) => `<img src="${esc(f)}" alt="Foto ${i + 1} do ${esc(col.nome)}" loading="${i ? 'lazy' : 'eager'}" width="1122" height="1402">`).join('');
   vitrine(itens, $('#lj-grade'), $('#lj-chips'));
@@ -108,7 +109,7 @@ P.colecao = () => {
 
 P.produto = () => {
   const p = D.itens.find(x => x.slug === SLUG);
-  if(!p){ raiz.innerHTML = `<div class="wrap nf"><h1>Égua, essa peça não existe.</h1><a class="btn" href="loja/">Voltar pra Store</a></div>`; return; }
+  if(!p){ raiz.innerHTML = `<div class="wrap nf"><h1>Égua, essa peça não existe.</h1><a class="btn" href="loja/">Voltar pra loja</a></div>`; return; }
   const col = D.colecoes.find(c => c.slug === p.colecao);
   let cor = 0, tam = '', qtd = 1;
   const tems = p.tamanhos?.length > 0;
@@ -117,7 +118,7 @@ P.produto = () => {
     const fotos = c.fotos.length ? c.fotos : [foto(p)];
     const pode = vende(p), sem = esgotado(p, tam);
     raiz.innerHTML = `<div class="wrap lj-prod">
-      <p class="trilha"><a href="loja/">Store</a> / ${col ? `<a href="loja/${esc(col.slug)}/">${esc(col.nome)}</a> / ` : ''}${esc(p.nome)}</p>
+      <p class="trilha"><a href="loja/">Loja Uçá</a> / ${col ? `<a href="loja/${esc(col.slug)}/">${esc(col.nome)}</a> / ` : ''}${esc(p.nome)}</p>
       <div class="lj-prod-g">
         <div class="lj-galeria">
           <figure><img id="lj-fg" src="${esc(fotos[0])}" alt="${esc(p.nome)}, ${esc(c.nome || '')}" width="800" height="1000">${p.mockup ? '<figcaption>Mockup conceitual</figcaption>' : ''}</figure>
@@ -132,13 +133,13 @@ P.produto = () => {
             <div class="lj-cores">${p.cores.map((k, i) => `<button type="button" class="lj-cor" data-c="${i}" aria-pressed="${i === cor}" aria-label="${esc(k.nome)}"><i style="background:${esc(k.hex)}"></i></button>`).join('')}</div></fieldset>
           <fieldset class="lj-opc"><legend>Tamanho${tam ? `: <b>${esc(tam)}</b>` : ''}</legend>
             ${tems ? `<div class="lj-tams">${p.tamanhos.map(t => `<button type="button" class="lj-tam" data-t="${esc(t)}" aria-pressed="${t === tam}" ${esgotado(p, t) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`
-                   : `<p class="mut lj-pq">${p.categoria === 'Camisetas' || p.categoria === 'Bonés' ? 'A grade de tamanhos entra quando o fornecedor fechar a modelagem. Separa a tua e conta o tamanho no WhatsApp.' : 'Tamanho único.'}</p>`}
+                   : `<p class="mut lj-pq">${p.categoria === 'Camisetas' || p.categoria === 'Bonés' ? 'A grade de tamanhos entra quando o fornecedor fechar a modelagem. Entra na lista e conta o tamanho que tu usa.' : 'Tamanho único.'}</p>`}
             ${p.categoria === 'Camisetas' || p.categoria === 'Bonés' ? '<a class="lj-lnk2" href="loja/medidas/">Guia de medidas</a>' : ''}</fieldset>
           <div class="lj-compra">
             <label class="lj-qtd"><span class="sr">Quantidade</span><button type="button" data-q="-1" aria-label="Menos um">−</button><output>${qtd}</output><button type="button" data-q="1" aria-label="Mais um">+</button></label>
-            <button class="btn ${pode ? 'y' : ''} big" type="button" id="lj-add" ${sem ? 'disabled' : ''}>${sem ? 'Esgotou' : pode ? 'Pôr na sacola' : 'Separar a minha'}</button>
+            <button class="btn ${pode ? 'y' : ''} big" type="button" id="lj-add" ${sem ? 'disabled' : ''}>${sem ? 'Esgotou' : pode ? 'Pôr na sacola' : 'Entrar na lista de espera'}</button>
           </div>
-          <p class="mini lj-explica">${pode ? 'Pagamento e entrega aparecem no fechamento do pedido.' : 'As vendas ainda não abriram. Separar não é comprar: tu entra na lista dessa peça, a gente avisa preço e prazo primeiro e só cobra quando tu confirmar.'}</p>
+          <p class="mini lj-explica">${pode ? 'Pagamento e entrega aparecem no fechamento do pedido.' : 'As vendas ainda não abriram. Lista de espera não é compra: a gente avisa preço, tamanhos e prazo primeiro, e tu decide se leva.'}</p>
           ${p.detalhes?.length ? `<div class="box"><h2>Detalhes</h2><ul>${p.detalhes.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : `<div class="box"><h2>Detalhes</h2><p class="mut" style="margin:0">Tecido, gramatura e acabamento entram quando a peça física ficar pronta. A gente não anuncia o que ainda não viu.</p></div>`}
           <p class="mini"><a href="loja/politicas/">Entrega, troca e devolução</a> · <a href="loja/pedido/">Acompanhar pedido</a></p>
         </div>
@@ -164,8 +165,8 @@ P.produto = () => {
 function painelAdd(p, cor, tam){
   let d = $('#lj-ok');
   if(!d){ d = document.createElement('dialog'); d.id = 'lj-ok'; d.className = 'caixa'; document.body.appendChild(d); d.addEventListener('click', e => { if(e.target === d) d.close(); }); }
-  d.innerHTML = `<h2>${vende(p) ? 'Tá na sacola' : 'Separada'}</h2><p><b>${esc(p.nome)}</b><br><span class="mut">${esc([cor, tam].filter(Boolean).join(' · '))}</span></p>
-    <div class="acoes"><a class="btn y" href="loja/sacola/">Ver a sacola</a><button class="btn o" type="button">Continuar olhando</button></div>`;
+  d.innerHTML = `<h2>${vende(p) ? 'Tá na sacola' : 'Tá na lista'}</h2><p><b>${esc(p.nome)}</b><br><span class="mut">${esc([cor, tam].filter(Boolean).join(' · '))}</span></p>
+    <div class="acoes"><a class="btn y" href="loja/sacola/">${vende(p) ? 'Ver a sacola' : 'Ver minha lista'}</a><button class="btn o" type="button">Continuar olhando</button></div>`;
   $('button', d).onclick = () => d.close(); d.showModal();
 }
 
@@ -178,7 +179,7 @@ P.sacola = () => {
   const pinta = () => {
     const L = linhas();
     if(!L.length){
-      raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Store</a> / Sacola</p><h1>Tua sacola tá vazia</h1><p class="dek">Dá uma olhada no Drop 001 e separa a tua.</p><a class="btn y big" href="loja/drop-001/">Conhecer a coleção</a></div>`;
+      raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Loja Uçá</a> / Sacola</p><h1>Tua lista tá vazia</h1><p class="dek">Dá uma olhada no Drop 001 e escolhe a tua.</p><a class="btn y big" href="loja/drop-001/">Conhecer a coleção</a></div>`;
       return;
     }
     const sub = L.reduce((t, i) => t + (typeof i.p.preco === 'number' ? i.p.preco * i.qtd : 0), 0);
@@ -186,9 +187,9 @@ P.sacola = () => {
     const fTxt = entrega === 'retirada' ? 'Grátis' : frete ? brl(frete.valor) : 'A combinar';
     const total = !semPreco && (entrega === 'retirada' || frete) ? brl(sub + (entrega === 'retirada' ? 0 : frete.valor)) : 'A confirmar';
     raiz.innerHTML = `<div class="wrap lj-sac-pg">
-      <p class="trilha"><a href="loja/">Store</a> / Sacola</p>
-      <h1>${reserva() ? 'Tua reserva' : 'Tua sacola'}</h1>
-      ${reserva() ? `<p class="lj-res"><b>As vendas ainda não abriram.</b> Isso aqui é uma reserva: nada é cobrado agora. A gente confirma preço, tamanho e prazo pelo WhatsApp, e tu decide se fecha.</p>` : ''}
+      <p class="trilha"><a href="loja/">Loja Uçá</a> / Sacola</p>
+      <h1>${reserva() ? 'Lista de espera' : 'Tua sacola'}</h1>
+      ${reserva() ? `<p class="lj-res"><b>As vendas ainda não abriram.</b> Isso aqui é a tua lista de espera: nada é cobrado. Quando o Drop 001 sair, a gente chama no WhatsApp com preço, tamanhos e prazo, e tu decide se leva.</p>` : ''}
       <div class="lj-sac-g">
         <div>
           <ul class="lj-itens">${L.map(i => `<li>
@@ -221,7 +222,7 @@ P.sacola = () => {
               <dt>Frete</dt><dd>${fTxt}</dd>
               <dt class="t">Total</dt><dd class="t">${total}</dd></dl>
           ${frete?.prazo ? `<p class="mini">Prazo de entrega: ${esc(frete.prazo)} dias úteis depois da confirmação.</p>` : ''}
-          <button class="btn z big" type="button" id="lj-env">${reserva() ? 'Enviar reserva pelo WhatsApp' : 'Fechar pedido pelo WhatsApp'}</button>
+          <button class="btn z big" type="button" id="lj-env">${reserva() ? 'Entrar na lista pelo WhatsApp' : 'Fechar pedido pelo WhatsApp'}</button>
           <p class="mini">${reserva() ? 'Nada é cobrado pelo site.' : esc(cfg.pagamento || 'Pagamento combinado no WhatsApp: a gente manda o link ou a chave Pix junto com a confirmação.')}</p>
         </aside>
       </div></div>`;
@@ -262,16 +263,18 @@ P.sacola = () => {
     const cod = `${cfg.prefixo_pedido || 'EGS'}-${String(hoje.getFullYear()).slice(2)}${String(hoje.getMonth() + 1).padStart(2, '0')}${String(hoje.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const v = k => f.elements[k]?.value?.trim() || '';
     const end = entrega === 'retirada' ? `Retirada: ${fr.retirada}` : `Entrega: ${v('Rua')}, ${v('Número')}${v('Complemento') ? ' ' + v('Complemento') : ''}, ${v('Bairro')}, ${v('Cidade')}, CEP ${v('CEP')}${frete ? ` (frete ${brl(frete.valor)})` : ' (frete a combinar)'}`;
-    const txt = `Égua! ${reserva() ? 'Reserva' : 'Pedido'} ${cod} da ÉGUA! Store.\n\n` +
+    const txt = `Égua! ${reserva() ? 'Lista de espera' : 'Pedido'} ${cod} da UÇÁ Store.\n\n` +
       L.map(i => `• ${i.qtd}x ${i.p.nome}${i.cor ? ' / ' + i.cor : ''}${i.tam ? ' / ' + i.tam : ''}${typeof i.p.preco === 'number' ? ' — ' + brl(i.p.preco * i.qtd) : ''}`).join('\n') +
       `\n\nNome: ${v('Nome')}\nWhatsApp: ${v('WhatsApp')}${v('E-mail') ? '\nE-mail: ' + v('E-mail') : ''}\n${end}${v('Recado') ? '\nRecado: ' + v('Recado') : ''}`;
     const peds = ler(CHAVE_PED, []); peds.unshift({cod, data: hoje.toISOString(), itens: L.map(i => ({nome: i.p.nome, cor: i.cor, tam: i.tam, qtd: i.qtd})), reserva: reserva()}); gravar(CHAVE_PED, peds.slice(0, 20));
     enviar('comercial', txt);
     salvaSacola([]);
-    raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Store</a> / ${reserva() ? 'Reserva' : 'Pedido'}</p>
-      <p class="lj-drop">${reserva() ? 'Reserva' : 'Pedido'} ${esc(cod)}</p><h1>Égua, tá anotado!</h1>
+    raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Loja Uçá</a> / ${reserva() ? 'Lista de espera' : 'Pedido'}</p>
+      <p class="lj-drop">${reserva() ? 'Lista de espera' : 'Pedido'} ${esc(cod)}</p><h1>Égua, tá anotado!</h1>
       <p class="dek">Guarda esse código: <b>${esc(cod)}</b>. Se o WhatsApp não abriu, copia a mensagem e manda pra gente.</p>
-      <div class="acoes"><button class="btn" type="button" id="lj-cp">Copiar mensagem</button><a class="btn o" href="loja/pedido/">Acompanhar pedido</a><a class="btn o" href="loja/">Voltar pra Store</a></div></div>`;
+      <div class="acoes"><button class="btn" type="button" id="lj-cp">Copiar mensagem</button><a class="btn o" href="loja/pedido/">Acompanhar pedido</a><a class="btn o" href="loja/">Voltar pra loja</a></div></div>`;
+    const links = reserva() ? [] : L.filter(i => /^https:\/\//.test(i.p.link_pagamento || ''));
+    if(links.length) $('.acoes', raiz).insertAdjacentHTML('beforebegin', `<div class="box"><h2>Pagamento</h2><p>Espera a gente confirmar o pedido no WhatsApp e paga por aqui:</p><ul>${links.map(i => `<li><a href="${esc(i.p.link_pagamento)}" target="_blank" rel="noopener">${esc(i.p.nome)}</a></li>`).join('')}</ul></div>`);
     $('#lj-cp').onclick = () => EGUA.copiar(txt);
   }
   pinta();
@@ -280,22 +283,22 @@ P.sacola = () => {
 /* ---------- acompanhar pedido ---------- */
 P.pedido = () => {
   const peds = ler(CHAVE_PED, []);
-  raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Store</a> / Acompanhar pedido</p>
+  raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Loja Uçá</a> / Acompanhar pedido</p>
     <h1>Cadê meu pedido?</h1>
     <p class="dek">Bota o código que apareceu no fim do pedido (tipo EGS-261217-AB12). A gente responde no WhatsApp com a situação certinha.</p>
     <form class="form-envio lj-ped" id="lj-pf" novalidate>
       <div class="duas"><label class="campo">Código do pedido<input name="Código" required placeholder="EGS-000000-XXXX" autocapitalize="characters" value="${esc(peds[0]?.cod || '')}"></label><label class="campo">Teu nome<input name="Nome" required autocomplete="name"></label></div>
       <button class="btn z big" type="button" id="lj-pb">Perguntar pelo WhatsApp</button>
     </form>
-    ${peds.length ? `<h2 class="lj-h2">Feitos neste aparelho</h2><ul class="lj-peds">${peds.map(p => `<li><b>${esc(p.cod)}</b> <span class="mut">${new Date(p.data).toLocaleDateString('pt-BR')} · ${p.reserva ? 'reserva' : 'pedido'}</span><br>${p.itens.map(i => `${i.qtd}x ${esc(i.nome)}${i.tam ? ' ' + esc(i.tam) : ''}`).join(', ')}</li>`).join('')}</ul>` : ''}
+    ${peds.length ? `<h2 class="lj-h2">Feitos neste aparelho</h2><ul class="lj-peds">${peds.map(p => `<li><b>${esc(p.cod)}</b> <span class="mut">${new Date(p.data).toLocaleDateString('pt-BR')} · ${p.reserva ? 'lista de espera' : 'pedido'}</span><br>${p.itens.map(i => `${i.qtd}x ${esc(i.nome)}${i.tam ? ' ' + esc(i.tam) : ''}`).join(', ')}</li>`).join('')}</ul>` : ''}
     <div class="box"><h2>Como anda um pedido</h2><ol class="lj-passos"><li><b>Recebido</b>: tua mensagem chegou.</li><li><b>Confirmado</b>: preço, tamanho e entrega fechados contigo.</li><li><b>Pago</b>: pagamento confirmado.</li><li><b>Em produção ou separação</b></li><li><b>Saiu pra entrega</b> ou <b>pronto pra retirar</b>: com código de rastreio quando for pelos Correios.</li><li><b>Entregue</b></li></ol></div></div>`;
-  $('#lj-pb').onclick = () => { const f = $('#lj-pf'); if(!f.reportValidity()) return; enviar('comercial', `Égua! Quero saber do pedido ${f['Código'].value.trim().toUpperCase()} da ÉGUA! Store.\nNome: ${f.Nome.value.trim()}`); };
+  $('#lj-pb').onclick = () => { const f = $('#lj-pf'); if(!f.reportValidity()) return; enviar('comercial', `Égua! Quero saber do pedido ${f['Código'].value.trim().toUpperCase()} da UÇÁ Store.\nNome: ${f.Nome.value.trim()}`); };
 };
 
 /* ---------- guia de medidas ---------- */
 P.medidas = () => {
   const M = D.medidas || {};
-  raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Store</a> / Guia de medidas</p>
+  raiz.innerHTML = `<div class="wrap lj-sac-pg"><p class="trilha"><a href="loja/">Loja Uçá</a> / Guia de medidas</p>
     <h1>Guia de medidas</h1>
     <p class="dek">Pega uma peça tua que veste bem, estica numa mesa e mede.</p>
     <div class="lj-medir"><p><b>Largura:</b> de uma costura lateral à outra, logo abaixo da manga.</p><p><b>Comprimento:</b> do ponto mais alto do ombro até a barra.</p><p><b>Boné:</b> fita métrica em volta da cabeça, um dedo acima da sobrancelha.</p></div>
@@ -305,8 +308,20 @@ P.medidas = () => {
   </div>`;
 };
 
+/* ---------- barra da marca UÇÁ (logo abaixo do cabeçalho do portal) ---------- */
+function barra(){
+  if($('.lj-bar')) return;
+  const cats = D.categorias.filter(c => D.itens.some(p => p.categoria === c));
+  const aqui = location.pathname;
+  const lk = (u, t) => `<a href="${u}"${aqui === '/' + u ? ' aria-current="page"' : ''}>${t}</a>`;
+  raiz.insertAdjacentHTML('beforebegin', `<nav class="lj-bar" aria-label="Loja Uçá"><div class="wrap">
+    <a class="lj-bar-marca" href="loja/">${esc(D.marca?.nome || 'UÇÁ')}</a>
+    <div class="lj-bar-l">${lk('loja/' + (D.colecoes[0]?.slug || '') + '/', 'Drop 001')}${cats.map(c => `<a href="loja/?categoria=${encodeURIComponent(c)}#vitrine">${esc(c)}</a>`).join('')}${lk('loja/medidas/', 'Medidas')}${lk('loja/pedido/', 'Pedido')}</div>
+  </div></nav>`);
+}
+
 /* ---------- arranque ---------- */
 contador();
-EGUA.dados('loja').then(d => { D = d; D.config ||= {}; D.categorias ||= []; (P[PG] || (() => {}))(); })
-  .catch(() => { const a = $('[data-carga]') || raiz; a.innerHTML = '<div class="wrap"><p class="mut">Não deu pra carregar a Store agora. Tenta de novo daqui a pouco.</p></div>'; });
+EGUA.dados('loja').then(d => { D = d; D.config ||= {}; D.categorias ||= []; D.itens = (D.itens || []).filter(p => p.ativo !== false); barra(); (P[PG] || (() => {}))(); })
+  .catch(() => { const a = $('[data-carga]') || raiz; a.innerHTML = '<div class="wrap"><p class="mut">Não deu pra carregar a loja agora. Tenta de novo daqui a pouco.</p></div>'; });
 })();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as páginas da ÉGUA! Store a partir de data/loja.json.
+"""Gera as páginas da UÇÁ Store (loja da ÉGUA!) a partir de data/loja.json.
 
   /loja/                  vitrine (banner da campanha, coleção, categorias)
   /loja/<coleção>/        página da coleção (ex.: /loja/drop-001/)
@@ -49,7 +49,7 @@ def pagina(caminho, titulo, desc, corpo, pg, slug='', img='img/loja/drop-001-mes
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="ÉGUA! Store">
+<meta property="og:site_name" content="UÇÁ Store — ÉGUA!">
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
@@ -83,10 +83,10 @@ CARREGA = '<div class="wrap lj-carga" data-carga><p class="mut">Carregando…</p
 urls = []
 camp, col0 = L['campanha'], L['colecoes'][0]
 
-urls.append(pagina('loja/', 'ÉGUA! Store | Agora a gente veste a Ilha',
-  f"{camp['subtitulo']} {col0['nome']}: camiseta, boné, caneca, garrafa e adesivo do Seu Uçá.",
+urls.append(pagina('loja/', 'UÇÁ Store | Quem é da Ilha, entende',
+  f"{camp['subtitulo']} {col0['nome']}: camisetas, bonés e adesivos do Seu Uçá.",
   f'''<section class="lj-capa" id="lj-capa"><div class="lj-capa-txt"><p class="lj-drop">{e(col0['nome'])}</p><h1>{e(camp['titulo'])}</h1><p class="lj-sub">{e(camp['subtitulo'])}</p></div></section>
-<section class="lj-frases" id="lj-frases" aria-label="Manifesto da Store"></section>
+<section class="lj-frases" id="lj-frases" aria-label="Manifesto da UÇÁ"></section>
 <section class="band"><div class="wrap lj-col" id="lj-col"></div></section>
 <section class="band lj-vit" id="vitrine" aria-labelledby="vit-t"><div class="wrap">
   <div class="cab"><h2 id="vit-t">Vitrine</h2><p>Filtra por categoria e toca na peça pra ver cor, tamanho e detalhes.</p></div>
@@ -95,12 +95,12 @@ urls.append(pagina('loja/', 'ÉGUA! Store | Agora a gente veste a Ilha',
   <div id="lj-aviso"></div>
   <p class="lj-rodinha"><a href="loja/medidas/">Guia de medidas</a><a href="loja/politicas/">Entrega, troca e devolução</a><a href="loja/pedido/">Acompanhar pedido</a></p>
 </div></section>
-<section class="band lj-indep"><div class="wrap"><p><b>A Store ajuda a manter a ÉGUA! independente.</b> Quem compra veste a Ilha. Não compra opinião editorial.</p></div></section>''',
+<section class="band lj-indep"><div class="wrap"><p><b>UÇÁ é uma marca da ÉGUA!.</b> Cada peça ajuda a manter a mídia independente. Quem compra veste a Ilha, não compra opinião editorial.</p></div></section>''',
   'vitrine', img='img/loja/drop-001-rua.webp',
-  resumo='Vitrine da ÉGUA! Store, a loja da mídia ÉGUA! de São Luís. Banner da campanha "ÉGUA! Agora a gente veste a Ilha", apresentação do Drop 001 — Da Ilha, filtros por categoria e cartões de produto. Vendas ainda não abertas: as peças estão em fase de reserva, com fotos de mockup conceitual.'))
+  resumo='Vitrine da UÇÁ Store, marca de moda e lifestyle da mídia ÉGUA! de São Luís. Banner "Quem é da Ilha, entende", apresentação do Drop 001 — Da Ilha, filtros por categoria e cartões de produto. Vendas ainda não abertas: as peças estão em lista de espera, com fotos de mockup conceitual.'))
 
 for c in L['colecoes']:
-    urls.append(pagina(f"loja/{c['slug']}/", f"{c['nome']} | ÉGUA! Store", f"{c['linha']} {c['texto']}",
+    urls.append(pagina(f"loja/{c['slug']}/", f"{c['nome']} | UÇÁ Store", f"{c['linha']} {c['texto']}",
       f'''<section class="lj-colcab"><div class="wrap" id="lj-col-cab"><h1>{e(c['nome'])}</h1><p>{e(c['linha'])}</p></div></section>
 <section class="lj-colfotos" id="lj-col-fotos" aria-label="Fotos da coleção"></section>
 <section class="band"><div class="wrap"><div class="cab"><h2>As peças</h2></div>
@@ -109,23 +109,23 @@ for c in L['colecoes']:
   <p class="lj-rodinha"><a href="loja/medidas/">Guia de medidas</a><a href="loja/politicas/">Entrega, troca e devolução</a></p></div></section>''',
       'colecao', c['slug'], c['fotos'][0]))
 
-for p in L['itens']:
+for p in [x for x in L['itens'] if x.get('ativo', True)]:
     f = (p.get('cores') or [{}])[0].get('fotos', ['img/loja/drop-001-mesa.webp'])[0]
-    urls.append(pagina(f"loja/produto/{p['slug']}/", f"{p['nome']} | ÉGUA! Store", f"{p['descricao']} {col0['nome']}.",
-      f'''<div class="wrap lj-prod"><p class="trilha"><a href="loja/">Store</a> / {e(p['nome'])}</p><div class="lj-prod-g"><div class="lj-galeria"><figure><img src="{e(f)}" alt="{e(p['nome'])}" width="800" height="1000"></figure></div><div class="lj-info"><h1>{e(p['nome'])}</h1><p class="lj-desc">{e(p['descricao'])}</p><p class="mut">Carregando cores, tamanhos e preço…</p></div></div></div>''',
+    urls.append(pagina(f"loja/produto/{p['slug']}/", f"{p['nome']} | UÇÁ Store", f"{p['descricao']} {col0['nome']}.",
+      f'''<div class="wrap lj-prod"><p class="trilha"><a href="loja/">Loja Uçá</a> / {e(p['nome'])}</p><div class="lj-prod-g"><div class="lj-galeria"><figure><img src="{e(f)}" alt="{e(p['nome'])}" width="800" height="1000"></figure></div><div class="lj-info"><h1>{e(p['nome'])}</h1><p class="lj-desc">{e(p['descricao'])}</p><p class="mut">Carregando cores, tamanhos e preço…</p></div></div></div>''',
       'produto', p['slug'], f,
-      resumo=f"Página de produto da ÉGUA! Store: {p['nome']} ({p['categoria']}). Galeria, seleção de cor e tamanho, quantidade e botão pra separar ou pôr na sacola."))
+      resumo=f"Página de produto da UÇÁ Store: {p['nome']} ({p['categoria']}). Galeria, seleção de cor e tamanho, quantidade e botão pra separar ou pôr na sacola."))
 
-urls.append(pagina('loja/sacola/', 'Sacola | ÉGUA! Store', 'Tua sacola na ÉGUA! Store.', CARREGA, 'sacola',
-  resumo='Sacola e fechamento do pedido da ÉGUA! Store: itens, quantidade, dados, entrega com CEP e frete, resumo e envio do pedido ou da reserva pelo WhatsApp comercial.'))
-urls.append(pagina('loja/pedido/', 'Acompanhar pedido | ÉGUA! Store', 'Acompanha teu pedido da ÉGUA! Store pelo código.', CARREGA, 'pedido'))
-urls.append(pagina('loja/medidas/', 'Guia de medidas | ÉGUA! Store', 'Como medir e tabela de medidas das peças da ÉGUA! Store.', CARREGA, 'medidas'))
+urls.append(pagina('loja/sacola/', 'Sacola | UÇÁ Store', 'Tua sacola e lista de espera na UÇÁ Store.', CARREGA, 'sacola',
+  resumo='Sacola e fechamento do pedido da UÇÁ Store: itens, quantidade, dados, entrega com CEP e frete, resumo e envio do pedido ou da lista de espera pelo WhatsApp comercial.'))
+urls.append(pagina('loja/pedido/', 'Acompanhar pedido | UÇÁ Store', 'Acompanha teu pedido da ÉGUA! Store pelo código.', CARREGA, 'pedido'))
+urls.append(pagina('loja/medidas/', 'Guia de medidas | UÇÁ Store', 'Como medir e tabela de medidas das peças da ÉGUA! Store.', CARREGA, 'medidas'))
 
 pol = (RAIZ / 'tools/loja_politicas.html').read_text()
-urls.append(pagina('loja/politicas/', 'Entrega, troca e devolução | ÉGUA! Store', 'Como funcionam entrega, troca, devolução e privacidade na ÉGUA! Store.', pol, 'politicas'))
+urls.append(pagina('loja/politicas/', 'Entrega, troca e devolução | UÇÁ Store', 'Como funcionam entrega, troca, devolução e privacidade na ÉGUA! Store.', pol, 'politicas'))
 
 # quem tá fora da lista some (produto apagado)
-vivos = {p['slug'] for p in L['itens']}
+vivos = {p['slug'] for p in L['itens'] if p.get('ativo', True)}
 for d in (RAIZ / 'loja/produto').iterdir():
     if d.is_dir() and d.name not in vivos:
         shutil.rmtree(d)

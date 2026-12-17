@@ -237,7 +237,7 @@ collections:
           - {name: ga4_id, label: "ID do Google Analytics 4 (G-XXXX). É público, não é senha.", required: false}
 
   - name: loja
-    label: ÉGUA! Store
+    label: Loja Uçá (UÇÁ Store)
     editor: {preview: false}
     files:
       - name: loja
@@ -253,6 +253,7 @@ collections:
               - {name: prefixo_pedido, label: Prefixo do código do pedido, default: EGS}
               - {name: pagamento, label: "Como paga (aparece no fechamento)", required: false}
               - {name: aviso_mockup, label: Aviso de mockup, widget: hidden}
+              - {name: pagamento_leia, label: Instrução, widget: hidden}
               - name: frete
                 label: Frete e retirada
                 widget: object
@@ -269,6 +270,12 @@ collections:
                       - {name: cep_ate, label: "CEP até (8 dígitos)"}
                       - {name: valor, label: Valor (R$), widget: number, value_type: float}
                       - {name: prazo, label: Prazo (dias úteis), widget: number, required: false}
+          - name: marca
+            label: Marca
+            widget: object
+            fields:
+              - {name: nome, label: Nome da marca, default: UÇÁ}
+              - {name: assinatura, label: Assinatura}
           - name: campanha
             label: Banner da campanha
             widget: object
@@ -297,6 +304,7 @@ collections:
             summary: "{{fields.nome}} — {{fields.status}}"
             fields:
               - {name: slug, label: "Endereço (sem acento, com hífen)"}
+              - {name: ativo, label: "Aparece no site? (desligar tira sem apagar)", widget: boolean, default: true}
               - {name: nome, label: Nome}
               - {name: categoria, label: Categoria}
               - {name: colecao, label: "Coleção (endereço)", default: drop-001}
@@ -321,6 +329,7 @@ collections:
                   - {name: hex, label: Cor, widget: color}
                   - {name: fotos, label: Fotos, widget: list, field: {name: foto, label: Foto, widget: image}}
               - {name: detalhes, label: "Detalhes técnicos (tecido, gramatura...). Só o que for confirmado.", widget: list, required: false}
+              - {name: link_pagamento, label: "Link de pagamento (Mercado Pago, InfinitePay...). Só aparece com vendas abertas.", required: false}
               - {name: mockup, label: "Foto é mockup conceitual?", widget: boolean, default: true}
               - {name: destaque, label: Destaque, widget: boolean, default: false}
           - name: medidas
