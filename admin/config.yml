@@ -1,8 +1,9 @@
-# Painel da ÉGUA! (Decap CMS). Funciona quando o site estiver no GitHub
-# e hospedado (Netlify ou Cloudflare Pages). Não coloque senha nem token aqui:
-# o login é feito pelo GitHub/Netlify Identity, configurado na hospedagem.
+# Painel da ÉGUA! (Decap CMS) em eguama.com.br/admin. O site está no GitHub Pages.
+# Não coloque senha nem token aqui: o login é feito pelo GitHub, por um app OAuth
+# configurado fora do código (ver README, "Painel").
 backend:
-  name: git-gateway        # Netlify Identity. Em Cloudflare Pages, troque por: name: github + repo: <usuario>/<repositorio>
+  name: github             # login pelo GitHub. Precisa de um app OAuth (ver README, "Painel").
+  repo: cristinofilhotst-dev/egua-site
   branch: main
 publish_mode: editorial_workflow   # rascunho → revisão → publicado. Nada vai pro ar sem aprovação.
 locale: pt
@@ -195,21 +196,30 @@ collections:
               - {name: limites, label: Limitações, widget: text}
 
       - name: servicos
-        label: Bora trabalhar junto?
+        label: "Pra tua empresa: produtos"
         file: data/servicos.json
         fields:
           - {name: _leia, label: Instrução, widget: hidden}
           - name: itens
-            label: Serviços
+            label: Produtos
             widget: list
+            summary: "{{fields.titulo}} · {{fields.preco}} ({{fields.frente}})"
             fields:
-              - {name: slug, label: Endereço}
+              - {name: slug, label: "Endereço (sem acento, com hífen)", pattern: ['^[a-z0-9-]+$', "Só letras minúsculas, números e hífen"]}
+              - {name: frente, label: Frente, widget: select, options: [{label: "ÉGUA! Studio", value: studio}, {label: "ÉGUA! Inteligência", value: inteligencia}, {label: "ÉGUA! Mídia", value: midia}, {label: "ÉGUA! Conecta", value: conecta}]}
+              - {name: ativo, label: "No site? (desligado = some do site, sem apagar)", widget: boolean, default: true}
+              - {name: disponivel, label: "À venda? (desligado = aparece como 'Em desenvolvimento')", widget: boolean, default: true}
               - {name: titulo, label: Nome}
+              - {name: resolve, label: "Dor que resolve (frase do cliente, entre aspas)", required: false}
               - {name: chamada, label: Chamada}
+              - {name: preco, label: "Preço (ex.: R$ 147, a partir de R$ 497/mês). Vazio = sob proposta", required: false}
+              - {name: prazo, label: "Prazo (ex.: 2 dias úteis). Vazio = combinado antes de começar", required: false}
               - {name: descricao, label: Descrição, widget: text}
               - {name: entregaveis, label: Entregáveis, widget: list}
-              - {name: beneficios, label: Benefícios, widget: list}
-              - {name: contratacao, label: "Contratação (diga 'sob orçamento' ou 'sob consulta')", widget: text}
+              - {name: beneficios, label: Observações, widget: list, required: false}
+              - {name: contratacao, label: Como contrata, widget: text}
+              - {name: mensagem, label: "Mensagem pronta pro WhatsApp", required: false}
+              - {name: tipo, label: Tipo, widget: hidden, default: rapido}
 
       - name: config
         label: Configurações (WhatsApp, canal, e-mail, medição)

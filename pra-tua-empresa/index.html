@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="egua-v" content="bb1ecf45a2">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pra tua empresa | ÉGUA! São Luís</title>
+<meta name="description" content="Rapaz, bora fazer teu negócio crescer. Criatividade, inteligência de mercado e oportunidades para quem empreende em São Luís.">
+<link rel="canonical" href="https://eguama.com.br/pra-tua-empresa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ÉGUA! São Luís">
+<meta property="og:title" content="Pra tua empresa | ÉGUA! São Luís">
+<meta property="og:description" content="Rapaz, bora fazer teu negócio crescer. Criatividade, inteligência de mercado e oportunidades para quem empreende em São Luís.">
+<meta property="og:url" content="https://eguama.com.br/pra-tua-empresa/">
+<meta property="og:image" content="https://eguama.com.br/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#193DA3">
+<link rel="icon" href="img/selo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css?v=2fef5c2314">
+<link rel="stylesheet" href="site.css?v=6547a349d4">
+<script>window.EGUA_FRENTE = "";</script>
+</head>
+<body class="emp-pg">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="cab"></header>
+<main id="conteudo">
+  <section class="eh"><div class="wrap">
+    <div class="eh-t">
+      <p class="trilha" id="trilha"></p>
+      <span class="eh-tg" id="eh-tg">Pra tua empresa</span>
+      <h1 id="eh-h"></h1>
+      <p class="eh-s" id="eh-s"></p>
+      <div class="eh-bt" id="eh-bt"></div>
+    </div>
+    <img class="eh-uca" src="img/seu-uca.webp" alt="" width="420" height="600">
+  </div></section>
+  <div class="faixa" aria-hidden="true"></div>
+  <div id="corpo"></div>
+  <section class="band" id="pedido"><div class="wrap cols2">
+    <div id="form"></div>
+    <aside class="lado" id="ped-lado"></aside>
+  </div></section>
+  <div id="depois"></div>
+</main>
+<footer id="rod"></footer>
+<script src="site.js?v=8044ad7f4a"></script>
+<script>
+(async () => {
+const {esc, $, $$, itens} = EGUA;
+const F = window.EGUA_FRENTE || '';
+const FRENTES = {
+  studio: {nome: 'ÉGUA! Studio', quero: 'Quero aparecer mais.', desc: 'Marketing, conteúdo, criatividade e presença digital.',
+    h1: 'Teu negócio precisa ser visto.', sub: 'Marketing, conteúdo, criatividade e presença digital.'},
+  inteligencia: {nome: 'ÉGUA! Inteligência', quero: 'Quero tomar decisões melhores.', desc: 'Estudos de mercado, concorrência, localização comercial e oportunidades de negócio.',
+    h1: 'Antes de investir, entende o mercado.', sub: 'Informação que ajuda teu negócio a tomar decisões melhores.'},
+  midia: {nome: 'ÉGUA! Mídia', quero: 'Quero divulgar minha empresa.', desc: 'Publicidade, campanhas, conteúdo patrocinado e projetos especiais.',
+    h1: 'Apresenta teu negócio pra Ilha.', sub: 'Publicidade, campanhas, conteúdo patrocinado e projetos especiais.'},
+  conecta: {nome: 'ÉGUA! Conecta', quero: 'Quero novas oportunidades.', desc: 'Conexões empresariais, parcerias e relacionamento comercial.',
+    h1: 'Negócio bom também nasce de boas conexões.', sub: 'Conexões empresariais, parcerias e relacionamento comercial.', dev: true},
+};
+const todos = (await itens('servicos')).filter(x => x.ativo !== false);
+const q = new URLSearchParams(location.search).get('p') || '';
+const precoHTML = x => x.preco
+  ? (/^a partir de /i.test(x.preco) ? `<small>a partir de</small>${esc(x.preco.replace(/^a partir de /i, ''))}` : esc(x.preco))
+  : '<small>investimento</small>Sob proposta';
+const card = (x, i) => `<article class="pc${i === 0 && x.preco ? ' dest' : ''}" id="p-${esc(x.slug)}">
+  <span class="dor">${esc(x.resolve || '')}</span><h3>${esc(x.titulo)}</h3><p>${esc(x.chamada)}</p>
+  ${x.entregaveis?.length > 1 ? `<ul class="ent">${x.entregaveis.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+  <div class="pz"><span class="preco">${precoHTML(x)}</span><span class="prazo">${x.prazo ? 'Prazo: ' + esc(x.prazo) : (x.preco ? 'Prazo combinado antes de começar' : '')}</span></div>
+  <div class="ac">${x.disponivel === false ? '<span class="etq">Em desenvolvimento</span>' : `<a class="btn${i === 0 && x.preco ? '' : ' o'}" href="${location.pathname}?p=${esc(x.slug)}#pedido" data-quero="${esc(x.slug)}">${x.preco ? 'Quero esse' : 'Pedir proposta'}</a>`}<a class="lk" href="servico.html#${esc(x.slug)}">Como funciona →</a></div>
+</article>`;
+const outras = atual => `<section class="band outras"><div class="wrap"><h2>Outras frentes</h2><div class="of">${Object.entries(FRENTES).filter(([k]) => k !== atual).map(([k, f]) =>
+  `<a href="pra-tua-empresa/${k}/"><small>${esc(f.quero)}</small><b>${esc(f.nome)}</b></a>`).join('')}</div></div></section>`;
+
+let lista = [];
+if(!F){
+  /* página principal */
+  $('#trilha').innerHTML = '<a href="index.html">Início</a> / Pra tua empresa';
+  $('#eh-h').textContent = 'Rapaz, bora fazer teu negócio crescer.';
+  $('#eh-s').textContent = 'Criatividade, inteligência de mercado e oportunidades para quem empreende em São Luís.';
+  $('#eh-bt').innerHTML = '<a class="btn y big" href="pra-tua-empresa/#escolha">Encontre a solução certa</a>';
+  const rx = todos.find(x => x.slug === 'raio-x');
+  $('#corpo').innerHTML = `<section class="band" id="escolha"><div class="wrap">
+    <div class="cab"><h2>Do que teu negócio precisa?</h2><p>Escolhe pela tua necessidade. Cada frente tem produto com preço, prazo e entrega escritos.</p></div>
+    <div class="fr">${Object.entries(FRENTES).map(([k, f]) => `<a class="fr-c fr-${k}" href="pra-tua-empresa/${k}/">
+      <span class="fr-q">${esc(f.quero)}</span><b>${esc(f.nome)}</b><span class="fr-d">${esc(f.desc)}</span>
+      <span class="fr-n">${f.dev ? '<span class="etq">Em desenvolvimento</span>' : todos.filter(x => x.frente === k).length + ' soluções'} →</span></a>`).join('')}</div>
+    ${rx ? `<div class="comeca"><div><span class="kick k2">Não sabe por onde começar?</span><h3>${esc(rx.titulo)}</h3><p>${esc(rx.chamada)}</p></div>
+      <div class="pz"><span class="preco">${precoHTML(rx)}</span><span class="prazo">Prazo: ${esc(rx.prazo)}</span></div>
+      <a class="btn" href="pra-tua-empresa/studio/?p=raio-x#pedido">Quero o Raio-X</a></div>` : ''}
+  </div></section>
+  <section class="band jornada"><div class="wrap">
+    <div class="cab"><h2>Como funciona</h2><p>Sem letra miúda. Tu sabe o que recebe, quanto custa e quando chega.</p></div>
+    <ol class="passos"><li><b>Escolhe</b>o produto pela tua necessidade.</li><li><b>Entende</b>o escopo: o que entra, o que não entra, o prazo.</li><li><b>Pede</b>pelo formulário, WhatsApp ou e-mail.</li><li><b>Conversa</b>com a gente, que confirma tudo por escrito.</li><li><b>Paga e recebe</b>no prazo combinado.</li></ol>
+    <p class="regra">Conteúdo pago sempre vem identificado. Nenhuma venda compra cobertura ou opinião da ÉGUA!. A gente não promete venda nem resultado: entrega o trabalho combinado, bem-feito.</p>
+  </div></section>`;
+  lista = todos.filter(x => x.disponivel !== false);
+} else {
+  const f = FRENTES[F];
+  document.body.classList.add('emp-' + F);
+  $('#trilha').innerHTML = `<a href="index.html">Início</a> / <a href="pra-tua-empresa/">Pra tua empresa</a> / ${esc(f.nome)}`;
+  $('#eh-tg').textContent = f.nome;
+  $('#eh-h').textContent = f.h1;
+  $('#eh-s').textContent = f.sub;
+  lista = todos.filter(x => x.frente === F);
+  const disp = lista.filter(x => x.disponivel !== false);
+  $('#eh-bt').innerHTML = f.dev ? '<a class="btn y big" href="' + location.pathname + '#pedido">Quero entrar na lista</a>'
+    : `<a class="btn y big" href="${location.pathname}#produtos">Ver as soluções</a>`;
+  let extra = '';
+  if(F === 'inteligencia') extra = `<div class="regra"><b>Como a gente trabalha.</b> Dados públicos, fontes identificadas e metodologia transparente. Todo estudo separa o que é fato, o que é estimativa e o que é hipótese, e diz onde ele para. Os preços são propostas iniciais.</div>`;
+  if(F === 'midia') extra = `<div class="regra"><b>Regra da casa.</b> Todo conteúdo comercial publicado na ÉGUA! vem identificado como publicidade ou conteúdo patrocinado. A marca aparece, a opinião editorial continua nossa. E a gente não inventa audiência: os números vêm no <a href="contato.html#midia-kit">mídia kit</a>, quando forem medidos.</div>`;
+  if(F === 'studio') extra = `<div class="regra">Preço e prazo escritos antes de começar. A gente não promete venda: entrega o trabalho combinado, bem-feito.</div>`;
+  if(F === 'conecta'){
+    const cx = lista[0];
+    $('#corpo').innerHTML = `<section class="band"><div class="wrap cols2">
+      <div><span class="etq">Em desenvolvimento</span><h2 class="h2c">A futura rede empresarial da ÉGUA!</h2>
+        <p class="lead">A Conecta ainda não está vendendo nada. Nesta primeira fase, a gente monta a lista de quem quer participar. O cadastro é gratuito.</p>
+        <ul class="foco">${['Conexões entre empreendedores', 'Parcerias comerciais', 'Eventos empresariais', 'Rodadas de negócios', 'Oportunidades locais', 'Relacionamento entre empresas'].map(t => `<li>${t}</li>`).join('')}</ul></div>
+      ${cx ? `<aside class="box" style="margin:0"><h2>Primeiro formato que a gente quer testar</h2><p style="margin:0 0 8px"><b>${esc(cx.chamada)}</b></p><ul>${cx.entregaveis.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="mini" style="color:var(--mute);margin:10px 0 0">${esc(cx.contratacao)}</p></aside>` : ''}
+    </div></section>`;
+  } else {
+    $('#corpo').innerHTML = `<section class="band" id="produtos"><div class="wrap">
+      <div class="pcs">${lista.map(card).join('')}</div>${extra}</div></section>`;
+  }
+  lista = disp;
+  $('#depois').innerHTML = outras(F);
+}
+
+/* formulário */
+const conecta = F === 'conecta';
+await EGUA.formEmpresa($('#form'), {servicos: lista, escolhido: q, conecta,
+  titulo: conecta ? 'Quero entrar na lista' : 'Pede pra gente'});
+$('#ped-lado').innerHTML = conecta
+  ? `<div class="box y" style="margin:0"><h2>O que acontece depois</h2><ul><li>Teu nome entra na lista da Conecta.</li><li>Quando o primeiro encontro tiver data, tu é avisado.</li><li>Sem custo pra entrar na lista.</li></ul></div>`
+  : `<div class="box y" style="margin:0"><h2>O que acontece depois</h2><ul><li>A gente lê teu pedido e responde pelo WhatsApp ou e-mail.</li><li>Confirma o escopo, o prazo e o valor por escrito.</li><li>Só começa depois do teu ok.</li></ul></div><p class="mini" style="color:var(--mute)">Prefere conversar antes? Usa o mesmo formulário e escolhe “Não sei ainda”.</p>`;
+$$('[data-quero]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); const s = $('#form select'); if(s) s.value = a.dataset.quero;
+  history.replaceState(null, '', `${location.pathname}?p=${a.dataset.quero}#pedido`);
+  $('#pedido').scrollIntoView({behavior: 'smooth'}); setTimeout(() => $('#form [name=Nome]').focus({preventScroll: true}), 500);
+}));
+if(location.hash) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 50);
+})();
+</script>
+</body>
+</html>
