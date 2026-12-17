@@ -1,0 +1,29 @@
+name: Puxar posts do Instagram
+on:
+  schedule:
+    - cron: '0 * * * *'   # de hora em hora
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+concurrency: instagram
+jobs:
+  puxar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar posts
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/instagram.py
+      - name: Publicar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "egua-robo"
+          git config user.email "robo@eguama.com.br"
+          git add data/instagram.json img/ig || true
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "Instagram: posts novos"
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true

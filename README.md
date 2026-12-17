@@ -17,3 +17,11 @@ Não coloque senhas ou tokens neste repositório.
 Rodar `python3 tools/gerar.py` antes de enviar. Ele cria o endereço fixo de cada matéria (`/materia/<slug>/`) e conta (`/conta/<slug>/`), a imagem de prévia do WhatsApp e o `sitemap.xml`.
 
 Só entra no site o que tem `status: "publicada"`. Pautas em apuração ficam em `data/rascunhos.json`, que o site não lê.
+
+## Publicação automática
+
+- **Fábrica → site:** depois que a Cris aprova uma versão na ÉGUA! Engine, rodar
+  `python3 tools/publicar_pacote.py <pasta da versão aprovada>` e enviar para a `main`.
+  O bloco opcional `site` no pacote.json controla slug, conta aberta, banner "A conta do dia", bairro e link do Instagram.
+- **Instagram → site:** `.github/workflows/instagram.yml` roda de hora em hora e grava `data/instagram.json`
+  com o segredo `IG_TOKEN`. Posts que já estão no `posts.js` não repetem.

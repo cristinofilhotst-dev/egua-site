@@ -387,7 +387,21 @@ itens('servicos').then(l => {
 
 /* 13 insta */
 const box = p => `<button class="tilebox" data-id="${p.id}" aria-label="Abrir post: ${esc(p.titulo)}">${EGUA_TILE(p)}</button>`;
-$('#feed').innerHTML = EGUA_FEED().slice(0, 8).map(box).join('');
+const pintaFeed = () => { $('#feed').innerHTML = EGUA_FEED().slice(0, 8).map(box).join(''); };
+pintaFeed();
+/* posts que chegam sozinhos do Instagram (tools/instagram.py); os que já estão no posts.js não repetem */
+itens('instagram').then(l => {
+  const norm = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 80);
+  const tem = new Set(EGUA_POSTS.map(p => norm(p.legenda)));
+  const urls = new Set(EGUA_POSTS.map(p => p.url).filter(Boolean));
+  const novos = l.filter(x => !urls.has(x.permalink) && !tem.has(norm(x.legenda))).map(x => ({
+    id: 'ig-' + x.id, tipo: 'carrossel', quadro: 'Instagram', data: x.data, url: x.permalink, imgs: x.imgs,
+    titulo: (x.legenda || '').split('\n')[0].slice(0, 90) || 'Post do @egua.ma', legenda: x.legenda || '' }));
+  if(!novos.length) return;
+  EGUA_POSTS.push(...novos);
+  window.EGUA_ORDEM = EGUA_POSTS.slice().sort((a, b) => String(b.data || '').localeCompare(String(a.data || ''))).map(p => p.id);
+  pintaFeed();
+}).catch(() => {});
 document.addEventListener('click', e => { const b = e.target.closest('.tilebox'); if(b) EGUA_ABRIR(b.dataset.id); });
 window.EGUA_POST_EXTRA = (leg, p) => {
   const url = p.url || c.instagram_url;
