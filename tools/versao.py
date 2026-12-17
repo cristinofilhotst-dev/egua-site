@@ -15,7 +15,7 @@ import hashlib, re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-ATIVOS = ['site.css', 'posts.css', 'site.js', 'posts.js', 'js/seu-uca.js']
+ATIVOS = ['site.css', 'posts.css', 'loja.css', 'site.js', 'posts.js', 'js/seu-uca.js', 'js/loja.js']
 PULA = {'.git', 'admin', 'node_modules'}
 
 def impressao(b):

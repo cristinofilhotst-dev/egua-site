@@ -225,3 +225,108 @@ collections:
           - {name: instagram_usuario, label: Usuário do Instagram}
           - {name: dominio, label: "Domínio (https://...)"}
           - {name: ga4_id, label: "ID do Google Analytics 4 (G-XXXX). É público, não é senha.", required: false}
+
+  - name: loja
+    label: ÉGUA! Store
+    editor: {preview: false}
+    files:
+      - name: loja
+        label: Produtos, preços, estoque e entrega
+        file: data/loja.json
+        fields:
+          - {name: _leia, label: Instrução, widget: hidden}
+          - name: config
+            label: Configuração de vendas
+            widget: object
+            fields:
+              - {name: vendas_ativas, label: "Vendas abertas? (só com aprovação da Cris, pagamento e entrega definidos)", widget: boolean, default: false}
+              - {name: prefixo_pedido, label: Prefixo do código do pedido, default: EGS}
+              - {name: pagamento, label: "Como paga (aparece no fechamento)", required: false}
+              - {name: aviso_mockup, label: Aviso de mockup, widget: hidden}
+              - name: frete
+                label: Frete e retirada
+                widget: object
+                fields:
+                  - {name: _leia, label: Instrução, widget: hidden}
+                  - {name: retirada, label: "Ponto de retirada em mãos (vazio = sem retirada)", required: false}
+                  - name: faixas
+                    label: Faixas de CEP
+                    widget: list
+                    required: false
+                    fields:
+                      - {name: nome, label: "Nome (ex.: São Luís)"}
+                      - {name: cep_de, label: "CEP de (8 dígitos)"}
+                      - {name: cep_ate, label: "CEP até (8 dígitos)"}
+                      - {name: valor, label: Valor (R$), widget: number, value_type: float}
+                      - {name: prazo, label: Prazo (dias úteis), widget: number, required: false}
+          - name: campanha
+            label: Banner da campanha
+            widget: object
+            fields:
+              - {name: titulo, label: Título}
+              - {name: subtitulo, label: Subtítulo}
+              - {name: botao, label: Texto do botão}
+              - {name: foto, label: Foto, widget: image}
+              - name: frases
+                label: Frases
+                widget: list
+                field: {name: frase, label: "Frase (título | complemento)", widget: list}
+          - name: colecoes
+            label: Coleções
+            widget: list
+            fields:
+              - {name: slug, label: "Endereço (ex.: drop-001)"}
+              - {name: nome, label: Nome}
+              - {name: linha, label: Linha fina}
+              - {name: texto, label: Texto, widget: text}
+              - {name: fotos, label: Fotos, widget: list, field: {name: foto, label: Foto, widget: image}}
+          - {name: categorias, label: Categorias, widget: list}
+          - name: itens
+            label: Produtos
+            widget: list
+            summary: "{{fields.nome}} — {{fields.status}}"
+            fields:
+              - {name: slug, label: "Endereço (sem acento, com hífen)"}
+              - {name: nome, label: Nome}
+              - {name: categoria, label: Categoria}
+              - {name: colecao, label: "Coleção (endereço)", default: drop-001}
+              - {name: descricao, label: Descrição curta, widget: text}
+              - {name: status, label: Situação, widget: select, options: [{label: "Em breve (reserva)", value: em-breve}, {label: Pré-venda, value: pre-venda}, {label: À venda, value: a-venda}, {label: Esgotado, value: esgotado}]}
+              - {name: preco, label: "Preço (R$). Vazio = 'Preço no lançamento'", widget: number, value_type: float, required: false}
+              - {name: preco_antigo, label: "Preço antigo (riscado)", widget: number, value_type: float, required: false}
+              - {name: estoque, label: "Estoque total (vazio = não controla)", widget: number, required: false}
+              - name: estoque_tamanhos
+                label: Estoque por tamanho
+                widget: list
+                required: false
+                fields:
+                  - {name: tamanho, label: Tamanho}
+                  - {name: quantidade, label: Quantidade, widget: number}
+              - {name: tamanhos, label: "Tamanhos (ex.: P, M, G, GG)", widget: list, required: false}
+              - name: cores
+                label: Cores
+                widget: list
+                fields:
+                  - {name: nome, label: Nome da cor}
+                  - {name: hex, label: Cor, widget: color}
+                  - {name: fotos, label: Fotos, widget: list, field: {name: foto, label: Foto, widget: image}}
+              - {name: detalhes, label: "Detalhes técnicos (tecido, gramatura...). Só o que for confirmado.", widget: list, required: false}
+              - {name: mockup, label: "Foto é mockup conceitual?", widget: boolean, default: true}
+              - {name: destaque, label: Destaque, widget: boolean, default: false}
+          - name: medidas
+            label: Guia de medidas
+            widget: object
+            fields:
+              - {name: _leia, label: Instrução, widget: hidden}
+              - name: Camisetas
+                label: Camisetas
+                widget: object
+                fields:
+                  - {name: colunas, label: Colunas, widget: list}
+                  - {name: linhas, label: "Linhas (valores separados por |)", widget: list, required: false}
+              - name: Bonés
+                label: Bonés
+                widget: object
+                fields:
+                  - {name: colunas, label: Colunas, widget: list}
+                  - {name: linhas, label: "Linhas (valores separados por |)", widget: list, required: false}
