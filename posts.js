@@ -2,6 +2,26 @@
    O mais novo primeiro. Pra incluir um post novo: copiar as artes pra img/insta/<id>/ e acrescentar um item. */
 window.EGUA_POSTS = [
  {
+  "id": "ipd-001-coroadinho",
+  "tipo": "carrossel",
+  "quadro": "Ilha por Dentro",
+  "titulo": "Coroadinho: a cidade além dos cartões-postais",
+  "legenda": "Rapaz, São Luís é muito maior do que os seus cartões-postais. E é justamente essa cidade que queremos conhecer, investigar e discutir.\n\nNa primeira edição da ILHA POR DENTRO, nosso destino é o Coroadinho. Um território de milhares de moradores, histórias, talentos, negócios e desafios que precisam ser tratados com seriedade.\n\nQuem recebeu os votos dessa comunidade? Quais investimentos chegaram? O que ainda precisa ser feito? E quais soluções poderiam transformar essa realidade?\n\nNão estamos aqui apenas para apontar problemas. Estamos aqui para entender, questionar e propor.\n\nE você, que mora no Coroadinho: qual deveria ser a prioridade do poder público na sua comunidade?\n\nÉGUA! | ILHA POR DENTRO — A cidade além dos cartões-postais.\n\n#Égua #IlhaPorDentro #Coroadinho #SãoLuís #DesenvolvimentoUrbano",
+  "imgs": [
+   "img/insta/ipd-001-coroadinho/slide-01.webp",
+   "img/insta/ipd-001-coroadinho/slide-02.webp",
+   "img/insta/ipd-001-coroadinho/slide-03.webp",
+   "img/insta/ipd-001-coroadinho/slide-04.webp",
+   "img/insta/ipd-001-coroadinho/slide-05.webp",
+   "img/insta/ipd-001-coroadinho/slide-06.webp",
+   "img/insta/ipd-001-coroadinho/slide-07.webp",
+   "img/insta/ipd-001-coroadinho/slide-08.webp",
+   "img/insta/ipd-001-coroadinho/slide-09.webp",
+   "img/insta/ipd-001-coroadinho/slide-10.webp"
+  ],
+  "data": "2026-12-17"
+ },
+ {
   "id": "fac-003-reveillon-2027",
   "tipo": "carrossel",
   "quadro": "Faz a conta",

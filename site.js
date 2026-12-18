@@ -198,7 +198,7 @@ E.rodape = async () => {
       <div><h2>Pra tua empresa</h2><a href="pra-tua-empresa/studio/">ÉGUA! Studio</a><a href="pra-tua-empresa/inteligencia/">ÉGUA! Inteligência</a><a href="pra-tua-empresa/midia/">ÉGUA! Mídia</a><a href="pra-tua-empresa/conecta/">ÉGUA! Conecta</a><a href="contato.html#parceiro">Seja um parceiro</a><a href="contato.html#midia-kit">Solicitar mídia kit</a></div>
       <div><h2>Segue a gente</h2><a href="${E.esc(c.instagram_url || 'instagram.html')}" target="_blank" rel="noopener">Instagram ${E.esc(c.instagram_usuario || '')}</a><a href="${E.esc(canal)}">WhatsApp</a>${c.email_redacao ? `<a href="mailto:${E.esc(c.email_redacao)}">${E.esc(c.email_redacao)}</a>` : ''}<a href="busca.html">Buscar no site</a></div>
     </div>
-    <div class="pe"><p class="mini">Conteúdo pago sempre vem identificado. Opinião vem marcada como opinião. Errou, a gente corrige em público.</p><p class="por-cris">por Cristino Filho</p></div>
+    <div class="pe"><p class="mini">Conteúdo pago sempre vem identificado. Opinião vem marcada como opinião. Errou, a gente corrige em público.</p></div>
   </div>`;
 };
 
