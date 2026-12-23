@@ -110,8 +110,7 @@ const PAUTAS=[
  ['p','Não é o fim da história: a Câmara pode recorrer. A gente atualiza aqui quando mudar.']],
  fontes:['car1','car2'],acao:['Viu novidade sobre isso?','Mandar pra gente','#participar']}
 ];
-const SERIES=['Transporte','Obras','Saúde','Educação','Esporte','Ilha por Dentro','Gente da Ilha','Faz a Conta','ÉGUA! Pergunta','Cultura da Ilha','Câmara SLZ','Ilha em Jogo','Prometeu, Tá Anotado'];
-const HOJE={principal:'orcamento-2027',fixas:['orcamento-2027','cargos-da-camara'],agenda:'coral-na-prefeitura'};
+const SERIES=['Serviço','Transporte','Obras','Saúde','Educação','Esporte','Ilha por Dentro','Gente da Ilha','Faz a Conta','ÉGUA! Pergunta','Cultura da Ilha','Câmara SLZ','Ilha em Jogo','Prometeu, Tá Anotado'];
 const OUV=['Ouvidoria da Prefeitura','Reclamação, pedido de providência e acesso à informação. (98) 99150-3337, segunda a quinta das 9h às 18h, sexta das 9h às 14h.','ouv'];
 /* Meu Bairro: o que a gente já tem de cada um. O resto dos nomes vem de ilha-dados.js */
 const BAIRRO={
@@ -142,6 +141,7 @@ const HIST={
 };
 const TSE=['TSE, eleitorado por local de votação, 1º turno de 2026','https://dadosabertos.tse.jus.br/dataset/eleitorado-2026'];
 const CONECTA=[
+{id:'ufma-professor',tipo:'Vaga',titulo:'Concurso da UFMA: 20 vagas de professor em São Luís',org:'UFMA',onde:'São Luís',ate:'2027-01-06',quando:'Inscrição até 06/01/2027',detalhe:'Edital 400/2026. São 10 vagas em Exatas e Tecnologia, 8 em Ciências Humanas e 2 em Ciências Sociais. A taxa é de R$ 300, e o prazo pra pedir isenção já passou.',link:['Ver edital','https://www.ufma.br/portalUFMA/edital/pFsQIe2Fs7Tn1Go.pdf'],fonte:['UFMA, Edital 400/2026','https://www.ufma.br/portalUFMA/edital/pFsQIe2Fs7Tn1Go.pdf']},
 {id:'senac-seletivo',tipo:'Vaga',titulo:'Seletivo do Senac: 6 vagas',org:'Senac Maranhão',onde:'Maranhão',ate:'2026-12-28',quando:'Inscrição até 28/12/2026, às 23h59',detalhe:'Salários de R$ 3.185,86 a R$ 7.289,03. Edital 008/2026.',link:['Ver edital','https://sistemas.fiema.org.br/seletivos'],fonte:['Imirante, 15/12/2026','https://m.imirante.com/servicos/sao-luis/2026/12/15/senac-maranhao-abre-seletivo-seis-vagas-salarios-ate-r-72-mil']},
 {id:'concurso-do-estado',tipo:'Vaga',titulo:'Concurso do Estado: 2.317 oportunidades',org:'Governo do Maranhão, prova pela FCC',onde:'Maranhão',ate:'2027-01-29',quando:'Inscrição até 29/01/2027, às 23h59',detalhe:'O número inclui cadastro reserva. Prova em 04/04/2027.',link:['Ver página do concurso','https://www.concursosfcc.com.br/concursos/seadm226/index.html'],fonte:['Imirante, 18/11/2026','https://imirante.com/servicos/sao-luis/2026/11/18/ma-abre-concurso-publico-2-mil-vagas-veja']},
 {id:'coral-na-prefeitura',tipo:'Evento',titulo:'Coral dos Agentes e Cris Sereia',org:'Natal de São Luís',onde:'Em frente à Prefeitura, Centro',ate:'2026-12-27',quando:'Domingo, 27/12/2026, às 19h',detalhe:'As luzes do Natal ficam acesas todo dia, das 18h à meia-noite, até 10/01/2027.',link:['Ver programação',F.nat[1]],fonte:F.nat},

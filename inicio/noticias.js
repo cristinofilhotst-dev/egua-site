@@ -1,8 +1,21 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-23';
+const ATUALIZADO='2026-12-23',HORA='17h17'; /* hora da última atualização publicada */
+/* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
+const EDICAO={manchete:'natal-abre-fecha',notas:['terminais-prazo','maranhense-2027']};
+/* Fiscaliza: certo é o que tem fonte lida, falta é o que ninguém respondeu, volta é o dia em que a gente confere de novo (sem data, não aparece). */
+const FISCALIZA=[
+{pauta:'greve-semiurbano',titulo:'Ônibus em São Luís: quando o serviço volta ao normal?',certo:'Sete empresas pararam na manhã de 23/12, com cerca de 85 linhas afetadas. Os rodoviários cobram o adiantamento de dezembro, que vencia no dia 20.',falta:'O dia da volta. E o que o Governo do Estado diz sobre os R$ 10 milhões de subsídio que as empresas cobram.',volta:'2026-12-24',fonte:['O Imparcial, 23/12, 8h51','https://oimparcial.com.br/transito/2026/12/paralisacao-de-onibus-afeta-cerca-de-85-linhas-na-grande-sao-luis/']},
+{pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',certo:'A entrega passou de 25/11/2026 pra 25/05/2027.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
+];
 const NOTICIAS=[
+{id:'natal-abre-fecha',tema:'Serviço',data:'2026-12-23',hora:'14h13',vale:'2026-12-24',lugar:'São Luís',bairros:[],
+ titulo:'Véspera de Natal: banco só até as 11h, shopping até as 18h',
+ fina:'Na sexta, dia 25, banco e loja não abrem. Quem deixou pra última hora tem a quinta.',
+ pontos:[['Bancos, dia 24','Das 9h às 11h'],['São Luís Shopping e Rio Anil, dia 24','Das 9h às 18h'],['Equatorial, dia 24','Das 8h às 12h']],
+ texto:[['fato','No dia 25, as praças de alimentação do São Luís Shopping e do Rio Anil abrem das 12h às 22h. As lojas ficam fechadas.'],['fato','Os bancos também não atendem em 31 de dezembro e 1º de janeiro. A volta é na segunda, 4 de janeiro. O Pix funciona todo dia.'],['fato','Conta de consumo que vence em 25 de dezembro, 31 de dezembro ou 1º de janeiro pode ser paga no dia útil seguinte, sem acréscimo. Imposto tem que ser pago antes.'],['p','A unidade da Equatorial no Rio Anil Shopping atende das 10h às 14h no dia 24.']],
+ fontes:[['O Imparcial, 23/12/2026, 14h13','https://oimparcial.com.br/sao-luis/cidades/2026/12/o-que-abre-e-fecha-natal-ano-novo-sao-luis/']],pergunta:'Achou porta fechada?'},
 {id:'greve-semiurbano',tema:'Transporte',data:'2026-12-23',vale:'2026-12-23',lugar:'Grande Ilha',bairros:['cidade-operaria','cidade-olimpica','jardim-sao-cristovao','sao-raimundo'],
  titulo:'Greve de ônibus: 85 linhas da Grande Ilha amanheceram afetadas',
  fina:'Sete empresas do semiurbano pararam. Na manhã desta quarta, só 30% dessa frota estava na rua.',
@@ -10,10 +23,10 @@ const NOTICIAS=[
  texto:[['fato','O sindicato dos rodoviários diz que as empresas não pagaram o adiantamento de dezembro, que vencia no dia 20.'],['fato','O sindicato das empresas diz que o Governo do Estado atrasou o subsídio de outubro e novembro.'],['p','Na terça, a Marina já tinha tirado cerca de 60 ônibus da rua, com efeito na Cidade Operária, na Cidade Olímpica, no Jardim São Cristóvão e no São Raimundo.']],
  fontes:[['Gilberto Léda, 23/12/2026','https://gilbertoleda.com.br/2026/12/23/greve-de-rodoviarios-afeta-85-linhas-e-deixa-70-da-frota-semiurbana-parada-na-grande-sao-luis'],['Diário do Transporte, 23/12/2026','https://diariodotransporte.com.br/2026/12/23/greve-de-onibus-na-grande-sao-luis-ma-paralisa-veiculos-de-sete-empresas-nesta-quarta-feira-23/'],['Imirante, 22/12/2026','https://m.imirante.com/noticias/sao-luis/2026/12/22/greve-60-onibus-marina-luis-nesta-terca']],
  pergunta:'Tua linha passou hoje?'},
-{id:'terminais-prazo',tema:'Obras',data:'2026-12-22',lugar:'Cohab e Praia Grande',bairros:['cohab','centro'],
+{id:'terminais-prazo',tema:'Obras',data:'2026-12-22',hora:'16h55',lugar:'Cohab e Praia Grande',bairros:['cohab','centro'],
  titulo:'Terminais: a Justiça deu 30 dias pros consertos urgentes',
  fina:'O Tribunal de Contas vistoriou quatro dos cinco terminais. O da Cohab é o que mais preocupa.',
- texto:[['fato','A decisão é de 18 de dezembro. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Segundo o Tribunal, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
+ texto:[['fato','A decisão é de 18 de dezembro, e o prazo conta de quando a Prefeitura for notificada. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Segundo o Tribunal, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
  fontes:[['Imirante, 22/12/2026','https://imirante.com/noticias/sao-luis/2026/12/22/ipolitica-tce-aponta-riscos-terminais-onibus-luis']],pergunta:'Como está o teu terminal?'},
 {id:'escola-modelo',tema:'Educação',data:'2026-12-17',lugar:'Centro',bairros:['centro'],
  titulo:'A Escola Modelo reabriu na Praça Antônio Lobo',
@@ -25,7 +38,7 @@ const NOTICIAS=[
  fina:'A Prefeitura diz que terminou a reforma de todas as unidades de saúde da zona rural.',
  texto:[['fato','O Centro de Saúde Thales Ribeiro Gonçalves reabriu em 10 de dezembro, com aparelho de ultrassom e duas cadeiras de dentista.'],['p','Prédio pronto é metade. A outra metade é ter médico, remédio e vaga. Isso só quem usa pode dizer.']],
  fontes:[['O Imparcial, dezembro de 2026','https://oimparcial.com.br/sao-luis/cidadania/2026/12/prefeitura-de-sao-luis-conclui-revitalizacao-das-unidades-de-saude-da-zona-rural-com-entrega-de-centro-na-vila-esperanca/']],pergunta:'Já conseguiu atendimento lá?'},
-{id:'maranhense-2027',tema:'Esporte',data:'2026-12-19',lugar:'São Luís',bairros:[],
+{id:'maranhense-2027',tema:'Esporte',data:'2026-12-19',hora:'9h54',lugar:'São Luís',bairros:[],
  titulo:'Maranhense começa em 9 de janeiro, com 18 jogos em São Luís',
  fina:'São nove no Castelão e nove no Nhozinho Santos na primeira fase.',
  texto:[['fato','Moto e Maranhão jogam em 23 de janeiro, no Nhozinho Santos. Maranhão e Sampaio, em 31 de janeiro, no Castelão. Sampaio e Moto, em 14 de fevereiro, no Castelão.'],['p','A tabela ainda pode mudar. Confere antes de sair de casa.']],

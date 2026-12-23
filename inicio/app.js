@@ -15,7 +15,7 @@ $$('[data-m]').forEach(e=>e.innerHTML=MARCA[e.dataset.m]);
 
 /* o nosso jeito de apontar: a frase se empolga e ganha um "!" */
 const ex=t=>{t=t.replace(/\.$/,'');const i=t.lastIndexOf(' ')+1;return`${t.slice(0,i)}<span class="ult">${t.slice(i)}<i class="ex" aria-hidden="true">!</i></span>`};
-$$('.topo nav a:not(.bt),footer nav a,.mais').forEach(a=>a.innerHTML=ex(a.textContent));
+$$('.topo nav a:not(.bt),footer nav a,.mais,.ed-lk').forEach(a=>a.innerHTML=ex(a.textContent));
 const mil=n=>n.toLocaleString('pt-BR');
 /* capa */
 const D1=864e5,emDias=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/D1),plural=(n,u)=>`${mil(n)} ${u}${n===1?'':'s'}`,anoDe=d=>`${curta(d)}${d.slice(0,4)!==hoje().slice(0,4)?' de '+d.slice(0,4):''}`,cd=d=>`${+d.slice(8)} ${curta(d).split(' de ')[1].slice(0,3)} ${d.slice(0,4)}`,quandoF=p=>p.fato||p.data;
@@ -30,15 +30,19 @@ const promessa=(p,h='h3')=>{const s=sit(p),o=lugar(p.bairro);return`<li class="p
 <div class="pr-s"><p><b>${s.t}.</b>${s.k==='nao'&&!p.estado?' Não achamos notícia da entrega.':''}${p.nota?' '+p.nota:''}</p><p class="meta">Fonte: ${lig(p.fonte)}</p></div></li>`};
 const PR=[...PROMESSAS].sort((a,b)=>{const x=sit(a),y=sit(b);return x.o-y.o||(x.k==='vem'?x.n-y.n:!!b.estado-!!a.estado||x.n-y.n)||0}),venc=PR.filter(p=>sit(p).k==='nao').length;
 /* capa: a notícia mais nova que ainda vale; depois, as outras do dia */
-const NOT=[...NOTICIAS].sort((a,b)=>b.data.localeCompare(a.data)),abreCapa=NOT.find(n=>!n.vale||n.vale>=hoje())||NOT[0];
-const dm=d=>`<time datetime="${d}"><b>${+d.slice(8)}</b> ${curta(d).split(' de ')[1].slice(0,3)}</time>`;
-{const l=pauta(abreCapa.id),fio=[...NOT.filter(n=>n!==abreCapa).map(n=>pauta(n.id)),...HOJE.fixas.map(pauta)].sort((a,b)=>quandoF(b).localeCompare(quandoF(a))).slice(0,6);
-$('#hoje').innerHTML=`<div class="hj"><article class="lead"><a href="#pauta-${l.id}"><p class="meta"><b>${l.serie}</b>, ${curta(l.data)}</p><h3>${ex(l.titulo)}</h3><p class="lead-f">${l.fina}</p></a>${l.pontos?`<dl class="pts">${l.pontos.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}<div class="acoes"><a class="bt" href="#pauta-${l.id}">Ver a notícia</a><a class="lk" href="#participar">${l.acao[0]}</a></div></article>
-<ol class="fio">${fio.map(p=>`<li><a href="#pauta-${p.id}">${dm(quandoF(p))}<div><h3>${ex(p.curto)}</h3><p class="meta"><b>${p.serie}</b>, ${p.lugar}</p></div></a></li>`).join('')}</ol></div>`;
+const NOT=[...NOTICIAS].sort((a,b)=>b.data.localeCompare(a.data));
+{const naTela=new Set(FISCALIZA.map(f=>f.pauta)),serve=n=>n&&!naTela.has(n.id)&&(!n.vale||n.vale>=hoje()),acha=id=>NOT.find(n=>n.id===id);
+/* venceu ou saiu da lista, entra a mais nova que ainda serve */
+const usa=[EDICAO.manchete,...EDICAO.notas].map(acha).filter(serve);for(const n of NOT)if(usa.length<3&&serve(n)&&!usa.includes(n))usa.push(n);
+const [m,...ns]=usa.slice(0,3),dh=d=>`${d.slice(8)}/${d.slice(5,7)}`,de=n=>`<p class="meta"><time datetime="${n.data}">${dh(n.data)}${n.hora?`, ${n.hora}`:''}</time>, ${lig([n.fontes[0][0].split(',')[0],n.fontes[0][1]])}</p>`;
+$('#v-inicio .ed-hora').innerHTML=`Atualizado em <time datetime="${ATUALIZADO}T${HORA.replace('h',':').padStart(5,'0')}">${dh(ATUALIZADO)}, às ${HORA}</time>`;
+$('#manchete').innerHTML=`<h2><a href="#pauta-${m.id}">${ex(m.titulo)}</a></h2><p class="ed-f">${m.fina}</p>${de(m)}`;
+$('#notas').innerHTML=ns.map(n=>`<li><h2><a href="#pauta-${n.id}">${ex(n.titulo)}</a></h2>${de(n)}</li>`).join('');
+$('#fis').innerHTML=FISCALIZA.map(f=>`<article class="fz"><h3><a href="#pauta-${f.pauta}">${ex(f.titulo)}</a></h3><dl><div class="certo"><dt>Confirmado</dt><dd>${f.certo}</dd></div><div class="resta"><dt>Falta responder</dt><dd>${f.falta}</dd></div></dl><p class="meta">${f.volta>=hoje()?`<b>A gente volta em <time datetime="${f.volta}">${dh(f.volta)}${f.volta.slice(0,4)!==hoje().slice(0,4)?'/'+f.volta.slice(0,4):''}</time></b> `:''}Fonte: ${lig(f.fonte)}</p></article>`).join('');
 $('#prometeu-n').textContent=`${PR.length} obras com data. ${venc} já passaram do prazo.`;
 $('#prometeu').innerHTML=PR.filter(p=>sit(p).k==='nao').slice(0,3).concat(PR.filter(p=>sit(p).k==='vem').slice(0,2),PR.filter(p=>sit(p).k==='ok').slice(0,1)).map(p=>promessa(p)).join('');
 $('#gente').innerHTML=GENTE.map(g=>`<li><h3>${ex(g.nome)}</h3><p class="onde"><a href="#bairro-${g.bairro}">${g.lugar}</a></p><p>${g.texto}</p><p class="meta">Fonte: ${lig(g.fonte)}</p></li>`).join('')+`<li class="falta-g"><h3>E tu, conhece quem?</h3><p>Costureira, mestre, professora, vizinho que resolve. Diz o nome e por que a cidade precisa conhecer.</p><a class="bt" href="#participar">Indicar alguém</a></li>`;
-$$('.atual').forEach(e=>e.textContent=`Conferido em ${porExtenso(ATUALIZADO)}. Toda notícia leva a fonte.`)}
+$$('.atual').forEach(e=>e.textContent=`Conferido em ${porExtenso(ATUALIZADO)}, às ${HORA}. Toda notícia leva a fonte.`)}
 /* promessa acende o bairro no mapa e na página dele */
 for(const p of PR){const o=lugar(p.bairro);if(o&&!o.h&&p.fala)o.h={tema:'obra',fala:p.fala,texto:`${p.nome}, ${p.orgao}${p.valor?', '+p.valor:''}. ${sit(p).t}.${sit(p).k==='nao'&&!p.estado?' Não achamos notícia da entrega.':''}${p.nota?' '+p.nota:''}`,fonte:p.fonte,pauta:p.pauta,pede:p.entregue?'Ficou boa?':'Como tá a obra hoje?'}}
 function promessas(t){$('#l-promessas').innerHTML=PR.filter(p=>t==='tudo'||(/^(ok|nao|vem)$/.test(t)?sit(p).k===t:p.tema===t)).map(p=>promessa(p,'h2')).join('')||nada('Nenhuma promessa assim por aqui.')}
@@ -61,13 +65,13 @@ const fala=(o,{img=true,tag='h2',dentro=false}={})=>{const h=o.h;return`${img&&h
 
 /* conecta */
 const aberta=o=>o.ate>=hoje();
-const prazo=o=>o.demo?DEMO:o.tipo==='Evento'?(aberta(o)?'Vai rolar':'Já passou'):aberta(o)?`Inscrição até ${curta(o.ate)}`:`Encerrou em ${curta(o.ate)}`;
+const prazo=o=>o.demo?DEMO:o.tipo==='Evento'?(aberta(o)?(o.quando.match(/às \d+h\d*/)||['Horário a confirmar'])[0].replace(/^à/,'À'):'Já passou'):aberta(o)?`Inscrição até ${curta(o.ate)}`:`Encerrou em ${curta(o.ate)}`;
 const quando=o=>`<span class="dt" aria-hidden="true"><b>${+o.ate.slice(8)}</b> ${curta(o.ate).split(' de ')[1].slice(0,3)}</span>`;
-const op=(o,h='h3')=>`<details class="op ${aberta(o)||o.demo?'':'fechada'}" id="op-${o.id}"><summary><span class="st ${aberta(o)&&!o.demo?'sim':''}">${prazo(o)}${!o.demo&&o.tipo==='Evento'?`<span class="so"> ${curta(o.ate)}</span>`:''}</span>${quando(o)}<${h}>${ex(o.titulo)}</${h}><span class="meta">${o.tipo}, ${o.org}</span></summary><div class="corpo"><p><b>${o.quando}</b><br>${o.onde}</p><p>${o.detalhe}</p>${o.link?`<a class="bt vazio" href="${o.link[1]}">${o.link[0]}</a>`:''}${o.fonte?`<p class="meta">Fonte: ${lig(o.fonte)}. Conferido em 23/12/2026.</p>`:''}</div></details>`;
+const op=(o,h='h3')=>`<details class="op ${aberta(o)||o.demo?'':'fechada'}" id="op-${o.id}"><summary><span class="st ${aberta(o)&&!o.demo?'sim':''}">${prazo(o)}${!o.demo&&o.tipo==='Evento'?`<span class="so"> ${curta(o.ate)}</span>`:''}</span>${quando(o)}<${h}>${ex(o.titulo)}</${h}><span class="meta">${o.tipo}, ${o.org}<br>${o.onde}</span></summary><div class="corpo"><p><b>${o.quando}</b><br>${o.onde}</p><p>${o.detalhe}</p>${o.link?`<a class="bt vazio" href="${o.link[1]}">${o.link[0]}</a>`:''}${o.fonte?`<p class="meta">Fonte: ${lig(o.fonte)}. Conferido em 23/12/2026.</p>`:''}</div></details>`;
 const ordem=[...CONECTA].sort((a,b)=>(!!a.demo-!!b.demo)||(aberta(b)-aberta(a))||a.ate.localeCompare(b.ate));
-$('#conecta-home').innerHTML=ordem.filter(o=>aberta(o)&&!o.demo&&o.id!==HOJE.agenda).slice(0,3).map(o=>op(o).replace('id="op-','data-op="')).join('');
+const vigentes=ordem.filter(o=>aberta(o)&&!o.demo&&o.onde&&o.link);$('#conecta-home').innerHTML=vigentes.slice(0,4).map(o=>op(o).replace('id="op-','data-op="')).join('');$('#bloco-conecta').hidden=!vigentes.length;
 function filtro(cx,rotulo,ops,f){const id='s-'+cx.id;cx.innerHTML=`<label for="${id}">${rotulo}</label> <select id="${id}">${ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;cx.querySelector('select').onchange=e=>f(e.target.value)}
-function conecta(t){$('#l-conecta').innerHTML=ordem.filter(o=>t==='Tudo'||o.tipo===t).map(o=>op(o,'h2')).join('')}
+function conecta(t){$('#l-conecta').innerHTML=vigentes.filter(o=>t==='Tudo'||o.tipo===t).map(o=>op(o,'h2')).join('')||'<p>Nada aberto assim hoje. Só entra o que tem prazo, local e link de quem abriu.</p>'}
 /* pautas */
 const item=p=>`<li${p.foto?'':' class="sf"'}><a href="#pauta-${p.id}">${imagem(p,'(min-width:900px) 24vw, 40vw')}<div><h2>${ex(p.titulo)}</h2><p>${p.fina}</p>${meta(p)}</div></a></li>`;
 const puxa=p=>`<article class="puxa${p.foto?'':' sf'}"><a href="#pauta-${p.id}">${imagem(p,'(min-width:900px) 60vw, 100vw')}<div><h2>${ex(p.titulo)}</h2><p>${p.fina}</p>${meta(p)}</div></a></article>`;
