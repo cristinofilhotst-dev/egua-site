@@ -332,3 +332,6 @@ body:not(.na-capa) .pe-logo svg{width:170px}
 #ep-form{display:grid;gap:8px;max-width:400px}#ep-form .bt{--f:var(--amarelo);--t:var(--preto);--h:#fff;justify-self:start;margin-top:6px}.ep-e{min-height:1.5em;font-weight:600}.ep-n{font-size:15px;margin-top:16px;max-width:30em;color:#d5d3c8}.ep :focus-visible{outline-color:var(--amarelo)}
 @media(max-width:899px){.ep-mapa{order:-1}.ep-mapa svg{max-height:300px}.ep-t{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.ep-cx{transition:none}}
+/* chamada do Placar: botão apoiado na linha do Fiscaliza */
+.ed-cab .bt{--f:var(--amarelo);--t:var(--preto);--h:var(--azul);--th:#fff;min-height:44px;padding:8px 26px 8px 16px;font-size:16px;align-self:flex-end;margin:-22px 0 -12px}
+@media(max-width:379px){.ed-cab .bt{font-size:15px;padding:8px 20px 8px 10px}.ed-fis .ed-cab{column-gap:10px}}@media(min-width:900px){.ed-cab{min-height:47px}}
