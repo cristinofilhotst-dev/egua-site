@@ -2,494 +2,221 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="egua-v" content="4382f1070c">
+<title>ÉGUA! São Luís</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÉGUA! | São Luís — Mídia, inteligência e oportunidades</title>
-<meta name="description" content="Mídia independente de São Luís do Maranhão. Opinião com fundamento, a conta aberta, promessas públicas anotadas, participação de quem vive a Ilha e oportunidades de negócio.">
-<meta name="claude:search" content="Página inicial de uma mídia independente de São Luís do Maranhão, limpa, com banner azul e azulejo. Tem faixa de assuntos do momento, comentário da semana, leituras da Ilha, envio de vídeo do leitor pelo WhatsApp, galeria de colaborações, a conta explicada com fonte e gráfico, painel de promessas públicas com filtros, oportunidades de negócio, reconhecimento de quem faz bem-feito, canal no WhatsApp, serviços para empresas, feed do Instagram e o manifesto.">
+<meta name="description" content="Rapaz, alguém precisava falar disso! Mídia independente de São Luís: notícias, inteligência, soluções e oportunidades.">
+<meta name="claude:search" content="Página inicial da ÉGUA!, mídia independente de São Luís do Maranhão. A palavra égua aparece numa faixa amarela e quem visita troca a pontuação para ver histórias da cidade em quatro tons: orgulho, cobrança, ideia e espanto. Traz também quem somos, leituras, soluções para empresas e contato por e-mail.">
 <link rel="canonical" href="https://eguama.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="ÉGUA! São Luís">
-<meta property="og:title" content="ÉGUA! | Rapaz, alguém precisava falar disso!">
-<meta property="og:description" content="Humor, opinião e inteligência sobre São Luís. Negócios, cultura e oportunidades.">
+<meta property="og:title" content="Rapaz, alguém precisava falar disso!">
+<meta property="og:description" content="Mídia independente de São Luís: notícias, inteligência, soluções e oportunidades.">
 <meta property="og:url" content="https://eguama.com.br/">
-<meta property="og:image" content="https://eguama.com.br/img/og.png">
+<meta property="og:image" content="https://eguama.com.br/img/og-egua.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="geo.region" content="BR-MA">
-<meta name="geo.placename" content="São Luís">
-<meta name="theme-color" content="#193DA3">
-<link rel="icon" href="img/selo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="posts.css?v=2fef5c2314">
-<link rel="stylesheet" href="site.css?v=a67db86565">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"ÉGUA!","alternateName":"ÉGUA! São Luís","url":"https://eguama.com.br/","logo":"https://eguama.com.br/img/selo.svg","slogan":"Mídia, inteligência e oportunidades.","areaServed":{"@type":"City","name":"São Luís","containedInPlace":{"@type":"State","name":"Maranhão"}},"sameAs":["https://www.instagram.com/egua.ma/"],"publishingPrinciples":"https://eguama.com.br/institucional.html#linha-editorial","correctionsPolicy":"https://eguama.com.br/institucional.html#correcoes"}
-</script>
+<link rel="icon" href="img/icone-egua.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F6F5EF">
 <style>
-/* manifesto: Seu Uçá colado na parede de azulejo, papel rasgado */
-.mz{position:relative;margin:0;aspect-ratio:4/5;max-width:520px;margin-inline:auto;width:100%}
-.mz-papel{position:absolute;inset:0;background:#F6F5EF;clip-path:polygon(0.0% 1.0%,7.1% 0.5%,14.3% 2.1%,21.4% 0.2%,28.6% 1.7%,35.7% 1.2%,42.9% 0.2%,50.0% 1.6%,57.1% 0.1%,64.3% 1.4%,71.4% 0.2%,78.6% 0.3%,85.7% 1.4%,92.9% 2.6%,100.0% 0.4%,98.8% 10.0%,99.8% 20.0%,98.6% 30.0%,98.1% 40.0%,99.9% 50.0%,96.9% 60.0%,99.5% 70.0%,97.7% 80.0%,97.3% 90.0%,97.2% 100.0%,92.9% 99.4%,85.7% 97.4%,78.6% 98.7%,71.4% 98.8%,64.3% 98.0%,57.1% 98.6%,50.0% 97.0%,42.9% 97.0%,35.7% 97.5%,28.6% 99.0%,21.4% 98.2%,14.3% 97.8%,7.1% 98.7%,0.0% 98.3%,2.5% 90.0%,2.2% 80.0%,0.8% 70.0%,1.8% 60.0%,1.7% 50.0%,2.8% 40.0%,2.3% 30.0%,0.9% 20.0%,3.1% 10.0%,0.4% 0.0%);transform:rotate(1.6deg);box-shadow:0 0 0 1px #0001}
-.mz-parede{position:absolute;inset:3.5%;background:#F4F1EA var(--az) 0 0/clamp(58px,6vw,84px) repeat;clip-path:polygon(0.0% 2.2%,7.1% 3.9%,14.3% 0.8%,21.4% 2.5%,28.6% 0.2%,35.7% 3.5%,42.9% 4.0%,50.0% 3.0%,57.1% 4.6%,64.3% 1.6%,71.4% 3.6%,78.6% 3.1%,85.7% 3.0%,92.9% 2.4%,100.0% 4.4%,97.3% 10.0%,98.3% 20.0%,95.1% 30.0%,98.4% 40.0%,98.2% 50.0%,100.0% 60.0%,99.1% 70.0%,96.3% 80.0%,96.8% 90.0%,98.3% 100.0%,92.9% 97.2%,85.7% 95.7%,78.6% 95.4%,71.4% 95.1%,64.3% 98.8%,57.1% 95.5%,50.0% 96.1%,42.9% 96.8%,35.7% 99.3%,28.6% 95.2%,21.4% 97.1%,14.3% 97.7%,7.1% 99.4%,0.0% 99.1%,1.4% 90.0%,2.2% 80.0%,1.9% 70.0%,4.6% 60.0%,5.0% 50.0%,0.8% 40.0%,0.9% 30.0%,1.2% 20.0%,1.2% 10.0%,2.5% 0.0%);box-shadow:inset 0 -60px 60px -40px rgba(0,0,0,.28)}
-.mz-tg{position:absolute;z-index:3;top:4%;right:-3%;transform:rotate(4deg);background:#111;color:var(--y);font:400 clamp(26px,3vw,38px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:10px 16px 12px;box-shadow:4px 4px 0 rgba(0,0,0,.18)}
-.mz-uca{position:absolute;z-index:2;inset:8% 5% 11% 0;display:grid;place-items:end center}
-.mz-uca>img{height:88%;width:auto;filter:drop-shadow(0 16px 16px rgba(0,0,0,.28))}
-.mz-uca svg{width:100%;height:100%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.28))}
-.mz-leg{position:absolute;z-index:3;right:-2%;bottom:3%;max-width:78%;transform:rotate(-1.5deg);background:var(--bb);color:#F6F5EF;font:700 clamp(13px,1.2vw,15px)/1.35 Inter,sans-serif;padding:8px 12px;box-shadow:3px 3px 0 #111;border-left:6px solid #111}
-.bx{position:relative;overflow:hidden}
-.bx .uca{position:absolute;display:block;z-index:2}
-.bx .uca>img{position:absolute;right:10%;bottom:0;height:92%;width:auto}
-.bx .uca svg{filter:drop-shadow(0 16px 16px rgba(0,0,0,.25))}
-.bx .ant{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
-.bx .tg{align-self:flex-start;display:inline-block;background:#111;color:var(--y);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;padding:8px 12px;text-transform:uppercase}
+@font-face{font-family:"Schibsted Grotesk";src:url(fontes/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--am:#EDFF00;--az:#032AE3;--pr:#111111;--mf:#F6F5EF;--m:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mf);color:var(--pr);font:450 18px/1.45 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.008em;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.028em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--az);outline-offset:4px}
+.pula{position:absolute;left:-999px}.pula:focus{left:12px;top:12px;background:#fff;padding:12px;z-index:9}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lt{display:block;height:auto}
+.vai{font-weight:700;display:inline-block;padding:10px 0}
+.vai:hover{text-decoration-color:var(--az)}
 
-.ba{background:var(--bb);color:#fff;min-height:min(80vh,640px);display:grid;grid-template-columns:minmax(0,1fr) 36%}
-.ba .t{padding:clamp(36px,5vw,64px) 0 70px max(20px,7vw);position:relative;z-index:3;display:flex;flex-direction:column;gap:14px}
-.ba .k{margin:0;font:800 14px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--y)}
-.ba .n{font-size:clamp(64px,10.5vw,148px);color:var(--y);margin:0}.ba .n small{display:block;font-size:.4em;color:#fff;margin-top:12px}
-.ba .s{margin:0;font-size:clamp(16px,1.5vw,19px);max-width:44ch;opacity:.92}
-.ba .bts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:6px}
-.ba .fx{position:absolute;bottom:22px;font-size:13px;opacity:.7;margin:0}
-.ba .mural{background:#F4F1EA var(--az) 0 0/clamp(64px,7vw,92px) repeat;box-shadow:inset 18px 0 30px -18px rgba(0,0,0,.35)}
-.ba .uca{right:1%;bottom:0;top:4%;width:52%}
-@media(max-width:820px){.ba{grid-template-columns:1fr}.ba .mural{height:380px;order:-1}.ba .uca{top:0;height:380px;width:100%;right:0}.ba .t{padding-top:28px}}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px var(--m) 0}
+.logo{width:92px;height:auto;display:block}
+header nav{display:flex;gap:clamp(13px,3vw,34px);font-weight:650;font-size:clamp(15px,1.2vw,17px)}
+header nav a{white-space:nowrap;text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
+
+/* abertura: a palavra fica, a pontuação muda */
+.abre{border:0;margin:0;padding:clamp(26px,4vw,44px) 0 clamp(56px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr)}
+.abre h1{font-size:clamp(36px,4.5vw,64px);line-height:1.03;max-width:12em}
+.topo{padding:0 var(--m)}
+.topo p{margin-top:14px;max-width:44em;font-size:clamp(17px,1.5vw,20px)}
+.fala{margin:clamp(24px,3.6vw,50px) 0 0 var(--m);width:min(80vw,700px)}
+.fala svg{display:block;width:100%;height:auto;overflow:visible}
+.cx{fill:var(--am);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sn{visibility:hidden;transform-box:fill-box;transform-origin:0 100%}
+.tons{padding:22px var(--m) 0}
+.tons>p{font-weight:650}
+.lista{display:flex;gap:8px;margin-top:12px;max-width:440px}
+.lista label{flex:1;cursor:pointer;text-align:center;font-size:15px;font-weight:650}
+.mk{display:block;width:100%;height:64px;padding:8px;background:#fff;clip-path:polygon(0 12%,100% 0,90% 88%,0 100%);transition:background .15s}
+.lista label:hover .mk{background:#e4e2d8}
+.lista span{display:block;padding-top:6px}
+.hist{padding:26px var(--m) 0}
+.hist article{display:none;max-width:560px}
+.hist h2{font-size:clamp(28px,3vw,40px)}
+.hist p{margin-top:12px}.hist .vai{margin-top:8px}
+.fonte{font-size:14px;color:#55554f}
+#t1:checked~.fala .sn1,#t2:checked~.fala .sn2,#t3:checked~.fala .sn3,#t4:checked~.fala .sn4{visibility:visible;animation:cresce .35s cubic-bezier(.2,.8,.2,1)}
+#t2:checked~.fala .cx{transform:translate(119px,-17px)}
+#t3:checked~.fala .cx{transform:translate(23px,-3px)}
+#t4:checked~.fala .cx{transform:translate(209px,-29px)}
+#t1:checked~.hist .h1,#t2:checked~.hist .h2,#t3:checked~.hist .h3,#t4:checked~.hist .h4{display:block}
+#t1:checked~.tons [for=t1] .mk,#t2:checked~.tons [for=t2] .mk,#t3:checked~.tons [for=t3] .mk,#t4:checked~.tons [for=t4] .mk{background:var(--pr);color:var(--am)}
+#t1:focus-visible~.tons [for=t1],#t2:focus-visible~.tons [for=t2],#t3:focus-visible~.tons [for=t3],#t4:focus-visible~.tons [for=t4]{outline:3px solid var(--az);outline-offset:4px}
+@keyframes cresce{from{transform:scale(.2)}}
+
+/* quem somos: tu fala, a gente responde */
+.quem{background:var(--pr);color:#fff;padding:clamp(56px,8vw,104px) 0}
+.quem>h2,.quem>.fim{margin:0 var(--m)}
+.par{margin-top:clamp(40px,5vw,60px)}
+.par-l{display:block;width:min(calc(100% - 2*var(--m)),460px);height:auto;margin-left:var(--m);overflow:visible}
+.par-l path.sang,.par-l path.fech{fill:var(--am)}.fech{display:none}
+.par p{margin:18px var(--m) 0}
+.fim{padding-top:clamp(44px,6vw,72px)}.fim p{max-width:27em;font-size:clamp(20px,2vw,26px);line-height:1.35;letter-spacing:-.018em}
+.quem .vai{text-decoration-color:var(--am)}
+
+.ler,.emp{padding:clamp(56px,8vw,104px) var(--m)}
+.ler ul{margin-top:26px}
+.ler li a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0;text-decoration:none}
+.ler li .mk{height:56px;width:56px;padding:6px;background:var(--am)}
+.ler li a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.ler h3{font-size:clamp(21px,2.3vw,30px);line-height:1.18}
+.ler li p{font-size:15px;color:#55554f;margin-top:4px}
+.ler>.vai{margin-top:14px}
+
+.emp{background:#fff}
+.emp>p{margin-top:14px;max-width:34em}
+.emp ul{display:grid;gap:36px;margin-top:38px}
+.emp li q{display:block;quotes:"“" "”";font-size:clamp(23px,2.2vw,29px);font-weight:650;letter-spacing:-.024em;line-height:1.18;text-wrap:balance}
+.emp h3{font-size:18px;letter-spacing:-.012em;margin-top:16px}
+.emp li p{margin-top:4px}.emp li strong{display:block;margin-top:8px;font-weight:700}
+.btn{display:inline-block;border:0;background:var(--pr);color:#fff;font:700 18px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.012em;padding:19px 34px 19px 24px;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:var(--az)}.btn:focus-visible{clip-path:none}
+.emp .btn{margin-top:40px}
+.regra{font-size:15px;color:#55554f}
+
+.etu{background:var(--am);padding:clamp(50px,7vw,90px) var(--m) clamp(56px,8vw,100px)}
+.etu .lt{width:min(66vw,400px)}.etu .pt{fill:var(--az)}
+.etu label{display:block;margin-top:26px;font-size:clamp(24px,2.8vw,36px);font-weight:700;letter-spacing:-.026em;line-height:1.14}
+.etu textarea{display:block;width:100%;max-width:760px;margin-top:18px;border:0;border-bottom:4px solid var(--pr);border-radius:0;background:none;color:var(--pr);caret-color:var(--az);font:600 clamp(23px,2.6vw,32px)/1.3 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;padding:8px 0;resize:none;field-sizing:content;min-height:2.6em}
+.etu textarea::placeholder{color:#55551a;opacity:1}.etu textarea:focus{outline:0;border-color:var(--az)}
+.etu .btn{margin-top:24px}.etu p{margin-top:16px;font-size:16px}
+
+footer{background:var(--pr);color:#fff;padding:44px var(--m) 40px;display:grid;gap:26px}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 28px}footer li a{display:inline-block;padding:9px 0;text-decoration:none}footer a:hover{text-decoration:underline}
+footer p{font-size:15px;color:#c9c8c1}
+
+@media(max-width:380px){header .logo{width:74px}header nav{font-size:14.5px}}
+@media(min-width:900px){
+ .abre{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:64px;align-items:end}
+ .topo{grid-column:1/-1}.fala{grid-column:1;width:auto;max-width:600px}
+ .tons{grid-column:1;grid-row:3;padding:54px 0 0 var(--m)}.lista{max-width:460px}
+ .hist{grid-column:2;grid-row:2/4;padding-left:0;align-self:end;min-height:330px}
+ .pares{display:grid;margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--m);gap:56px}
+ .par-l{width:100%;margin-left:0}.par p{margin-inline:0}.sang{display:none}.fech{display:block}
+ .ler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);column-gap:48px}.ler ul{margin-top:-14px}.ler>.vai{grid-column:2;margin-left:72px;justify-self:start}
+ .etu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);column-gap:48px}.etu .lt{width:100%;max-width:330px}.etu label{margin-top:0}.etu>p{grid-column:2}
+ .emp ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+ footer{grid-template-columns:auto 1fr;align-items:center;column-gap:60px}footer ul{justify-content:end}footer p{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header id="cab"></header>
-
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header>
+ <a href="#conteudo" aria-label="ÉGUA!, início"><svg class="logo" role="img" aria-label="ÉGUA!" xmlns="http://www.w3.org/2000/svg" width="1214" height="728" viewBox="0 0 1214 728"><g transform="translate(58.00 596.43) scale(1.0000)"><path fill="#EDFF00" d="M-58 -425.85 1155.75 -596.43 1006.5 -18.45 -58 131.15V-425.85Z"/><path fill="#111111" d="M334 -296.94 440 -311.84V-56.84C440 -17.07 407.77 19.69 368 25.28L254 41.3V-14.7L370 -31V-52L334 -46.94C275.46 -38.71 228 -79.5 228 -138.04V-176.04C228 -234.59 275.46 -288.71 334 -296.94ZM790 -361.03 896 -375.92V-125.92L790 -111.03C731.46 -102.8 684 -143.59 684 -202.13V-240.13C684 -298.67 731.46 -352.8 790 -361.03ZM106 -264.9C164.54 -273.13 212 -232.34 212 -173.79V-135.79C212 -129.66 211.48 -123.57 210.48 -117.58L70 -97.84V-65.84L199.49 -84.04C181.63 -48.2 146.46 -20.58 106 -14.9C47.46 -6.67 0 -47.46 0 -106V-144C0 -202.54 47.46 -256.67 106 -264.9ZM456 -314.09 526 -323.92V-169.92C526 -150.04 542.12 -136.19 562 -138.98C581.88 -141.78 598 -160.16 598 -180.04V-334.04L668 -343.88V-199.88C668 -141.34 620.54 -87.21 562 -78.98C503.46 -70.76 456 -111.54 456 -170.09ZM997.75 -516.22 1083.75 -528.31 996.94 -234.11 933.44 -225.19ZM86.86 -388.21 172.86 -400.29 140.84 -291.79 63.14 -280.87ZM334 -236.94C314.12 -234.15 298 -215.76 298 -195.88V-137.88C298 -118 314.12 -104.15 334 -106.94C353.88 -109.73 370 -128.12 370 -148V-206C370 -225.88 353.88 -239.73 334 -236.94ZM790 -301.03C770.12 -298.23 754 -279.85 754 -259.97V-201.97C754 -182.08 770.12 -168.23 790 -171.03C809.88 -173.82 826 -192.2 826 -212.09V-270.09C826 -289.97 809.88 -303.82 790 -301.03ZM988.93 -206.99 968 -136.04 912 -128.17 927.51 -198.35ZM106 -204.9C86.12 -202.1 70 -183.72 70 -163.84V-139.84L142 -149.96V-173.96C142 -193.84 125.88 -207.69 106 -204.9Z"/></g></svg></a>
+ <nav aria-label="Principal"><a href="#quem-somos">Quem somos</a><a href="#empresas">Empresas</a><a href="#contato">Contato</a></nav>
+</header>
 <main id="conteudo">
-<!-- 01 capa -->
-<section class="bx ba" id="dia" aria-label="A conta do dia">
-  <div class="t">
-    <span class="tg">Faz a conta · 001</span>
-    <p class="k">Câmara de São Luís · 15/12/2026</p>
-    <h1 class="ant n">R$ 38,85 mi<small>a mais por ano?</small></h1>
-    <p class="s">955 cargos comissionados e reembolso dos vereadores de R$ 20 mil para R$ 35 mil. A gente fez a conta, com fonte.</p>
-    <div class="bts"><a class="btn y" href="conta/camara-955-cargos/">Ver a conta inteira</a><a class="lnk" href="#canal" data-canal>Receber no WhatsApp</a></div>
-    <p class="fx">Fontes: Imirante, Jornal Pequeno e Portal R92.</p>
+<fieldset class="abre">
+ <legend class="so">Escolhe a pontuação do égua</legend>
+ <input class="so" type="radio" name="tom" id="t1" checked>
+ <input class="so" type="radio" name="tom" id="t2">
+ <input class="so" type="radio" name="tom" id="t3">
+ <input class="so" type="radio" name="tom" id="t4">
+ <div class="topo">
+  <h1>Rapaz, alguém precisava falar disso!</h1>
+  <p>Mídia independente de São Luís. Notícias, inteligência, soluções e oportunidades.</p>
+ </div>
+ <div class="fala" aria-hidden="true">
+  <svg viewBox="0 -560 1098 640"><path class="cx" d="M-4000 128.3 1155.75 -596.43 1006.5 -18.45 -4000 685.2Z"/><path fill="currentColor" d="M334 -296.94 440 -311.84V-56.84C440 -17.07 407.77 19.69 368 25.28L254 41.3V-14.7L370 -31V-52L334 -46.94C275.46 -38.71 228 -79.5 228 -138.04V-176.04C228 -234.59 275.46 -288.71 334 -296.94ZM790 -361.03 896 -375.92V-125.92L790 -111.03C731.46 -102.8 684 -143.59 684 -202.13V-240.13C684 -298.67 731.46 -352.8 790 -361.03ZM106 -264.9C164.54 -273.13 212 -232.34 212 -173.79V-135.79C212 -129.66 211.48 -123.57 210.48 -117.58L70 -97.84V-65.84L199.49 -84.04C181.63 -48.2 146.46 -20.58 106 -14.9C47.46 -6.67 0 -47.46 0 -106V-144C0 -202.54 47.46 -256.67 106 -264.9ZM456 -314.09 526 -323.92V-169.92C526 -150.04 542.12 -136.19 562 -138.98C581.88 -141.78 598 -160.16 598 -180.04V-334.04L668 -343.88V-199.88C668 -141.34 620.54 -87.21 562 -78.98C503.46 -70.76 456 -111.54 456 -170.09ZM86.86 -388.21 172.86 -400.29 140.84 -291.79 63.14 -280.87ZM334 -236.94C314.12 -234.15 298 -215.76 298 -195.88V-137.88C298 -118 314.12 -104.15 334 -106.94C353.88 -109.73 370 -128.12 370 -148V-206C370 -225.88 353.88 -239.73 334 -236.94ZM790 -301.03C770.12 -298.23 754 -279.85 754 -259.97V-201.97C754 -182.08 770.12 -168.23 790 -171.03C809.88 -173.82 826 -192.2 826 -212.09V-270.09C826 -289.97 809.88 -303.82 790 -301.03ZM106 -204.9C86.12 -202.1 70 -183.72 70 -163.84V-139.84L142 -149.96V-173.96C142 -193.84 125.88 -207.69 106 -204.9Z"/><g class="sn sn1"><path fill="currentColor" d="M997.75 -516.22 1083.75 -528.31 996.94 -234.11 933.44 -225.19ZM988.93 -206.99 968 -136.04 912 -128.17 927.51 -198.35Z"/></g><g class="sn sn2"><path fill="currentColor" d="M1045 -566.87C1112.93 -576.41 1168 -529.08 1168 -461.15V-449.15C1168 -393.31 1130.78 -340.92 1079.8 -318.75V-257.36L1010.2 -247.57V-379.27C1019.55 -372.55 1031.71 -369.4 1045 -371.27C1074.49 -375.41 1098.4 -402.68 1098.4 -432.17V-458.57C1098.4 -488.06 1074.49 -508.61 1045 -504.47C1018.16 -500.69 995.94 -477.77 992.17 -451.44L922.91 -441.71C930.3 -503.6 982.14 -558.03 1045 -566.87ZM1023.26 -219.41 1098.86 -230.03 1078.6 -151.59 1003 -140.96Z"/></g><g class="sn sn3"><path fill="currentColor" d="M938 -211.83 1028 -224.48 978 -45.45 914 -36.45 938 -211.83Z"/></g><g class="sn sn4"><path fill="currentColor" d="M938.9 -209.95 1016.9 -220.92 996 -139.98 918 -129.02ZM1040.9 -224.29 1118.9 -235.25 1098 -154.31 1020 -143.35ZM1142.9 -238.62 1220.9 -249.59 1200 -168.65 1122 -157.69Z"/></g></svg>
+ </div>
+ <div class="tons">
+  <p>Égua serve pra tudo. Escolhe a tua.</p>
+  <div class="lista">
+   <label for="t1"><svg class="mk" viewBox="-129 -415 430 430" aria-hidden="true"><path d="M85.8 -388.1 171.8 -400.1 84.9 -105.9 21.4 -97ZM76.9 -78.8 56 -7.9 0 0 15.5 -70.2Z" fill="currentColor"/></svg><span>Orgulho</span></label>
+   <label for="t2"><svg class="mk" viewBox="-82 -441 430 430" aria-hidden="true"><path d="M133 -438.7C200.9 -448.2 256 -400.9 256 -333V-321C256 -265.1 218.8 -212.8 167.8 -190.6V-129.2L98.2 -119.4V-251.1C107.5 -244.4 119.7 -241.2 133 -243.1C162.5 -247.2 186.4 -274.5 186.4 -304V-330.4C186.4 -359.9 162.5 -380.4 133 -376.3C106.2 -372.5 83.9 -349.6 80.2 -323.3L10.9 -313.5C18.3 -375.4 70.1 -429.9 133 -438.7ZM111.3 -91.2 186.9 -101.9 166.6 -23.4 91 -12.8Z" fill="currentColor"/></svg><span>Cobrança</span></label>
+   <label for="t3"><svg class="mk" viewBox="-156 -275 430 430" aria-hidden="true"><path d="M26 -83.7 116 -96.3 66 82.7 2 91.7 26 -83.7Z" fill="currentColor"/></svg><span>Ideia</span></label>
+   <label for="t4"><svg class="mk" viewBox="-58 -325 430 430" aria-hidden="true"><path d="M26.9 -81.8 104.9 -92.7 84 -11.8 6 -0.8ZM128.9 -96.1 206.9 -107.1 186 -26.1 108 -15.2ZM230.9 -110.5 308.9 -121.4 288 -40.5 210 -29.5Z" fill="currentColor"/></svg><span>Espanto</span></label>
   </div>
-  <div class="mural"></div>
-  <a class="uca" id="uca" href="conta/camara-955-cargos/" aria-label="Seu Uçá pergunta: Éééégua… tu já viu quanto custou isso aqui? Abrir a conta da Câmara"><img src="img/seu-uca.webp" alt="" width="491" height="737"></a>
+ </div>
+ <div class="hist" aria-live="polite">
+  <article class="h1"><h2>Do Coroadinho ao doutorado.</h2><p>Joás Serra Coelho passou no doutorado em Cultura e Sociedade da UFMA. Ninguém da família tinha chegado à pós numa universidade federal.</p><a class="vai" href="materia/joas-do-coroadinho-ao-doutorado/">Ler a história de Joás</a></article>
+  <article class="h2"><h2>955 cargos novos na Câmara. A Justiça suspendeu. E agora?</h2><p>A decisão é de 18 de dezembro e cabe recurso. Se tudo valesse, a conta chegaria a R$&nbsp;38,85&nbsp;milhões por ano, já com o reembolso maior dos vereadores.</p><a class="vai" href="conta/camara-955-cargos/">Abrir a conta</a><p class="fonte">Fontes: O Imparcial, Jornal Pequeno e Imirante.</p></article>
+  <article class="h3"><h2>Casarão fechado no Centro também é ponto comercial.</h2><p>Comércio embaixo, moradia em cima. A gente juntou o que dá pra fazer e o que ainda trava.</p><a class="vai" href="oportunidade.html#imoveis-historicos">Ver a oportunidade</a></article>
+  <article class="h4"><h2>R$ 6,9 bilhões aprovados sem nenhuma emenda.</h2><p>É o orçamento de São Luís pra 2027. Dividido por morador, dá R$ 6.358 no ano.</p><a class="vai" href="conta/orcamento-2027/">Abrir a conta</a><p class="fonte">Fontes: Imirante e O Imparcial.</p></article>
+ </div>
+</fieldset>
+
+<section class="quem" id="quem-somos">
+ <h2>Quem somos? Tu. E a gente, que não consegue ficar calada.</h2>
+ <div class="pares">
+  <div class="par"><h3 class="so">Tu viu? A gente apura!</h3><svg class="par-l" viewBox="0 -300 1010 740" aria-hidden="true"><path class="sang" d="M-3000 483.6 1010 -80 912.7 296.7 -3000 846.6V483.6Z"/><path class="fech" d="M-44 68.2 1010 -80 912.7 296.7 -44 431.2V68.2Z"/><path fill="#fff" d="M353.8 -159.7 384.6 -164.1V-96.3C384.6 -87.5 391.6 -81.4 400.4 -82.7C409.1 -83.9 416.2 -92 416.2 -100.7V-168.5L447 -172.8V-109.5C447 -83.7 426.2 -59.9 400.4 -56.3C374.6 -52.6 353.8 -70.6 353.8 -96.4ZM71.3 -120 102.1 -124.3V-56.6C102.1 -47.8 109.2 -41.7 117.9 -43C126.7 -44.2 133.8 -52.3 133.8 -61V-128.8L164.6 -133.1V-69.8C164.6 -44 143.7 -20.2 117.9 -16.6C92.2 -12.9 71.3 -30.9 71.3 -56.7ZM0 -155.8 30.8 -160.1V-114.3L61.6 -118.7V-92.3L30.8 -87.9V-43.9C30.8 -36.6 36.7 -31.6 44 -32.6L64.2 -35.4V-9L35.2 -5C15.8 -2.2 0 -15.8 0 -35.2ZM209.4 -139.4 242.2 -144 258.7 -76.8 259.6 -77 276.1 -148.8 308.9 -153.4 276.3 -38.8 242 -34ZM315.9 -154.4 346.7 -158.7V-48.7L315.9 -44.4ZM316 -209.8 349.5 -214.6 346.6 -182.5 313.2 -177.8Z"/><path fill="#EDFF00" d="M512.6 -256.8C542.5 -261 566.7 -240.2 566.7 -210.3V-205.1C566.7 -180.5 550.4 -157.4 527.9 -147.7V-120.7L497.3 -116.3V-174.3C501.4 -171.3 506.8 -170 512.6 -170.8C525.6 -172.6 536.1 -184.6 536.1 -197.6V-209.2C536.1 -222.2 525.6 -231.2 512.6 -229.4C500.8 -227.7 491 -217.6 489.4 -206.1L458.9 -201.8C462.1 -229 484.9 -252.9 512.6 -256.8ZM503 -104 536.3 -108.6 527.4 -74.1 494.1 -69.4Z"/><path fill="#111" d="M410.4 138.3 452.4 132.4V132.8C474.9 132.1 493.2 145.8 498.7 166.4C507.9 141.4 531 121.4 558 117.6L621.6 108.6V258.6L558 267.6C522.9 272.5 494.4 248 494.4 212.9V190.1C494.4 182.1 495.9 174.2 498.6 166.7L452.4 173.2V282.4L410.4 288.3ZM200.4 317.8 178.8 320.9V394.1L136.8 389.2V176.8L200.4 167.8C235.5 162.9 264 187.4 264 222.5V245.3C264 280.4 235.5 312.9 200.4 317.8ZM63.6 187.1 127.2 178.1V328.1L63.6 337.1C28.5 342 0 317.5 0 282.4V259.6C0 224.5 28.5 192 63.6 187.1ZM273.6 157.6 315.6 151.7V244.1C315.6 256 325.3 264.3 337.2 262.6C349.1 260.9 358.8 249.9 358.8 238V145.6L400.8 139.7V226.1C400.8 261.2 372.3 293.7 337.2 298.6C302.1 303.6 273.6 279.1 273.6 243.9ZM682.6 24.5 734.2 17.2 682.2 193.7 644.1 199.1ZM558 153.6C546.1 155.2 536.4 166.3 536.4 178.2V213C536.4 224.9 546.1 233.2 558 231.6C569.9 229.9 579.6 218.9 579.6 206.9V172.1C579.6 160.2 569.9 151.9 558 153.6ZM200.4 281.8C212.3 280.2 222 269.1 222 257.2V222.4C222 210.5 212.3 202.2 200.4 203.8C188.5 205.5 178.8 216.5 178.8 228.5V263.3C178.8 275.2 188.5 283.5 200.4 281.8ZM63.6 223.1C51.7 224.7 42 235.8 42 247.7V282.5C42 294.4 51.7 302.7 63.6 301.1C75.5 299.4 85.2 288.4 85.2 276.4V241.6C85.2 229.7 75.5 221.4 63.6 223.1ZM677.4 210 664.8 252.6 631.2 257.3 640.5 215.2Z"/><text transform="matrix(1 -0.1405 0 1 0 0)" x="2" y="128" font-size="58" font-weight="700" fill="#111" letter-spacing="-1.4">a gente</text></svg><p>O fato vem com a fonte.</p></div>
+  <div class="par"><h3 class="so">Tu reclama? A gente cobra!</h3><svg class="par-l" viewBox="0 -300 1010 740" aria-hidden="true"><path class="sang" d="M-3000 483.6 1010 -80 912.7 296.7 -3000 846.6V483.6Z"/><path class="fech" d="M-44 68.2 1010 -80 912.7 296.7 -44 431.2V68.2Z"/><path fill="#fff" d="M618.6 -196.9 666.2 -203.6C670 -204.2 673.7 -204.2 677.2 -203.7V-205.2L724.7 -211.8C747.8 -215.1 766.5 -199 766.5 -175.9V-107.7L735.7 -103.4V-173.8C735.7 -181.1 729.8 -186.2 722.5 -185.1L720.3 -184.8C713.5 -183.9 708 -177.6 708 -170.8V-99.5L677.2 -95.2V-165.6C677.2 -172.9 671.2 -177.9 664 -176.9L661.8 -176.6C655 -175.7 649.4 -169.4 649.4 -162.6V-91.3L618.6 -86.9ZM565 -189.4 611.6 -195.9V-86L565 -79.4C539.2 -75.8 518.3 -93.7 518.3 -119.5V-136.2C518.3 -162 539.2 -185.8 565 -189.4ZM820.2 -225.3 866.8 -231.8V-121.8L820.2 -115.3C794.4 -111.7 773.5 -129.6 773.5 -155.3V-172.1C773.5 -197.8 794.4 -221.7 820.2 -225.3ZM329.1 -156.2C354.9 -159.9 375.8 -141.9 375.8 -116.2V-99.5C375.8 -96.8 375.5 -94.1 375.1 -91.4L313.3 -82.8V-68.7L370.3 -76.7C362.4 -60.9 346.9 -48.8 329.1 -46.2C303.4 -42.6 282.5 -60.6 282.5 -86.3V-103.1C282.5 -128.8 303.4 -152.6 329.1 -156.2ZM71.3 -120 102.1 -124.3V-56.6C102.1 -47.8 109.2 -41.7 117.9 -43C126.7 -44.2 133.8 -52.3 133.8 -61V-128.8L164.6 -133.1V-69.8C164.6 -44 143.7 -20.2 117.9 -16.6C92.2 -12.9 71.3 -30.9 71.3 -56.7ZM0 -155.8 30.8 -160.1V-114.3L61.6 -118.7V-92.3L30.8 -87.9V-43.9C30.8 -36.6 36.7 -31.6 44 -32.6L64.2 -35.4V-9L35.2 -5C15.8 -2.2 0 -15.8 0 -35.2ZM429.4 -170.3C452.5 -173.6 471.6 -159.6 475.4 -138.1L444.9 -133.8C443.3 -140.6 437 -145 429.4 -143.9C420.7 -142.7 413.6 -134.6 413.6 -125.9V-100.4C413.6 -91.6 420.7 -85.5 429.4 -86.8C437 -87.8 443.3 -94 444.9 -101.2L475.4 -105.5C471.6 -83 452.5 -63.6 429.4 -60.4C403.7 -56.7 382.8 -74.7 382.8 -100.4V-117.2C382.8 -142.9 403.7 -166.7 429.4 -170.3ZM480.5 -223.3 511.3 -235.5V-71.9L480.5 -67.5ZM209.4 -139.4 240.2 -143.8V-143.5C256.8 -144 270.3 -133.9 274.2 -118.6L240.2 -113.8V-33.8L209.4 -29.4ZM565 -163C556.2 -161.8 549.1 -153.7 549.1 -144.9V-119.4C549.1 -110.7 556.2 -104.6 565 -105.8C573.7 -107 580.8 -115.1 580.8 -123.9V-149.4C580.8 -158.1 573.7 -164.2 565 -163ZM820.2 -198.9C811.4 -197.6 804.3 -189.6 804.3 -180.8V-155.3C804.3 -146.5 811.4 -140.4 820.2 -141.7C828.9 -142.9 836 -151 836 -159.7V-185.2C836 -194 828.9 -200.1 820.2 -198.9ZM329.1 -129.8C320.4 -128.6 313.3 -120.5 313.3 -111.8V-101.2L345 -105.7V-116.2C345 -125 337.9 -131.1 329.1 -129.8Z"/><path fill="#EDFF00" d="M932.4 -315.8C962.2 -320 986.5 -299.2 986.5 -269.3V-264C986.5 -239.5 970.1 -216.4 947.7 -206.7V-179.7L917 -175.3V-233.3C921.2 -230.3 926.5 -228.9 932.4 -229.8C945.3 -231.6 955.9 -243.6 955.9 -256.6V-268.2C955.9 -281.2 945.3 -290.2 932.4 -288.4C920.5 -286.7 910.8 -276.6 909.1 -265.1L878.6 -260.8C881.9 -288 904.7 -311.9 932.4 -315.8ZM922.8 -162.9 956.1 -167.6 947.1 -133.1 913.9 -128.4Z"/><path fill="#111" d="M406.8 138.8 448.8 132.9V133.2C471.3 132.6 489.6 146.3 495.1 167C504.3 141.9 527.4 121.9 554.4 118.1L618 109.2V259.1L554.4 268.1C519.3 273 490.8 248.6 490.8 213.4V190.6C490.8 182.6 492.3 174.7 495 167.2L448.8 173.7V282.9L406.8 288.8ZM333.6 149.1C368.7 144.2 397.2 168.7 397.2 203.8V226.6C397.2 261.7 368.7 294.2 333.6 299.1L270 308.1V95.7L312 79V152.2ZM196.8 168.3C231.9 163.4 260.4 187.9 260.4 223V245.8C260.4 280.9 231.9 313.4 196.8 318.3C161.7 323.3 133.2 298.8 133.2 263.7V240.9C133.2 205.8 161.7 173.3 196.8 168.3ZM63.6 187.1C95 182.6 121.2 201.8 126.3 231.1L84.7 236.9C82.5 227.6 73.9 221.6 63.6 223.1C51.7 224.7 42 235.8 42 247.7V282.5C42 294.4 51.7 302.7 63.6 301.1C73.9 299.6 82.5 291.2 84.7 281.3L126.3 275.4C121.2 306.1 95 332.6 63.6 337.1C28.5 342 0 317.5 0 282.4V259.6C0 224.5 28.5 192 63.6 187.1ZM679 25 730.6 17.7 678.6 194.2 640.5 199.6ZM196.8 204.3C184.9 206 175.2 217.1 175.2 229V263.8C175.2 275.7 184.9 284 196.8 282.3C208.7 280.7 218.4 269.6 218.4 257.7V222.9C218.4 211 208.7 202.7 196.8 204.3ZM333.6 185.1C321.7 186.8 312 197.8 312 209.8V244.6C312 256.5 321.7 264.8 333.6 263.1C345.5 261.4 355.2 250.4 355.2 238.5V203.7C355.2 191.8 345.5 183.4 333.6 185.1ZM554.4 154.1C542.5 155.8 532.8 166.8 532.8 178.7V213.5C532.8 225.4 542.5 233.8 554.4 232.1C566.3 230.4 576 219.4 576 207.4V172.7C576 160.7 566.3 152.4 554.4 154.1ZM673.8 210.5 661.2 253.1 627.6 257.8 636.9 215.7Z"/><text transform="matrix(1 -0.1405 0 1 0 0)" x="2" y="128" font-size="58" font-weight="700" fill="#111" letter-spacing="-1.4">a gente</text></svg><p>E já chega com ideia pra consertar.</p></div>
+  <div class="par"><h3 class="so">Tu criou? A gente conta!</h3><svg class="par-l" viewBox="0 -300 1010 740" aria-hidden="true"><path class="sang" d="M-3000 483.6 1010 -80 912.7 296.7 -3000 846.6V483.6Z"/><path class="fech" d="M-44 68.2 1010 -80 912.7 296.7 -44 431.2V68.2Z"/><path fill="#fff" d="M464.6 -175.3C490.4 -178.9 511.3 -161 511.3 -135.2V-118.5C511.3 -92.7 490.4 -68.9 464.6 -65.3C438.9 -61.7 418 -79.6 418 -105.4V-122.1C418 -147.9 438.9 -171.7 464.6 -175.3ZM518.3 -182.8 549.1 -187.2V-119.4C549.1 -110.7 556.2 -104.6 565 -105.8C573.7 -107 580.8 -115.1 580.8 -123.9V-191.6L611.6 -195.9V-132.6C611.6 -106.8 590.7 -83 565 -79.4C539.2 -75.8 518.3 -93.7 518.3 -119.5ZM71.3 -120 102.1 -124.3V-56.6C102.1 -47.8 109.2 -41.7 117.9 -43C126.7 -44.2 133.8 -52.3 133.8 -61V-128.8L164.6 -133.1V-69.8C164.6 -44 143.7 -20.2 117.9 -16.6C92.2 -12.9 71.3 -30.9 71.3 -56.7ZM0 -155.8 30.8 -160.1V-114.3L61.6 -118.7V-92.3L30.8 -87.9V-43.9C30.8 -36.6 36.7 -31.6 44 -32.6L64.2 -35.4V-9L35.2 -5C15.8 -2.2 0 -15.8 0 -35.2ZM256.1 -146C279.1 -149.2 298.3 -135.2 302.1 -113.7L271.5 -109.4C269.9 -116.3 263.6 -120.7 256.1 -119.6C247.3 -118.4 240.2 -110.3 240.2 -101.5V-76C240.2 -67.3 247.3 -61.2 256.1 -62.4C263.6 -63.5 269.9 -69.6 271.5 -76.9L302.1 -81.2C298.3 -58.7 279.1 -39.2 256.1 -36C230.3 -32.4 209.4 -50.3 209.4 -76.1V-92.8C209.4 -118.5 230.3 -142.4 256.1 -146ZM307.1 -153.2 337.9 -157.5V-157.2C354.5 -157.8 368 -147.6 371.9 -132.3L337.9 -127.6V-47.5L307.1 -43.2ZM380.2 -163.4 411 -167.8V-57.8L380.2 -53.4ZM464.6 -148.9C455.9 -147.7 448.8 -139.6 448.8 -130.8V-105.3C448.8 -96.6 455.9 -90.5 464.6 -91.7C473.4 -92.9 480.5 -101 480.5 -109.8V-135.3C480.5 -144 473.4 -150.1 464.6 -148.9ZM380.3 -218.9 413.7 -223.6 410.9 -191.5 377.4 -186.8Z"/><path fill="#EDFF00" d="M677.2 -280C707 -284.2 731.3 -263.4 731.3 -233.4V-228.2C731.3 -203.6 714.9 -180.6 692.5 -170.8V-143.8L661.9 -139.5V-197.4C666 -194.5 671.3 -193.1 677.2 -193.9C690.1 -195.7 700.7 -207.7 700.7 -220.7V-232.3C700.7 -245.3 690.1 -254.3 677.2 -252.5C665.4 -250.8 655.6 -240.8 653.9 -229.2L623.4 -224.9C626.7 -252.1 649.5 -276.1 677.2 -280ZM667.6 -127.1 700.9 -131.8 691.9 -97.2 658.7 -92.6Z"/><path fill="#111" d="M564 116.7 627.6 107.8V257.8L564 266.7C528.9 271.7 500.4 247.2 500.4 212.1V189.3C500.4 154.2 528.9 121.7 564 116.7ZM196.8 168.3C231.9 163.4 260.4 187.9 260.4 223V245.8C260.4 280.9 231.9 313.4 196.8 318.3C161.7 323.3 133.2 298.8 133.2 263.7V240.9C133.2 205.8 161.7 173.3 196.8 168.3ZM270 158.1 333.6 149.1C368.7 144.2 397.2 168.7 397.2 203.8V290.2L355.2 296.1V200.1C355.2 190.1 347.1 183.2 337.2 184.6L328.8 185.8C319.5 187.1 312 195.7 312 204.9V302.1L270 308.1ZM406.8 76.4 448.8 70.5V132.9L490.8 127V163L448.8 168.9V228.9C448.8 238.9 456.9 245.8 466.8 244.4L494.4 240.5V276.5L454.8 282.1C428.3 285.8 406.8 267.3 406.8 240.8ZM63.6 187.1C95 182.6 121.2 201.8 126.3 231.1L84.7 236.9C82.5 227.6 73.9 221.6 63.6 223.1C51.7 224.7 42 235.8 42 247.7V282.5C42 294.4 51.7 302.7 63.6 301.1C73.9 299.6 82.5 291.2 84.7 281.3L126.3 275.4C121.2 306.1 95 332.6 63.6 337.1C28.5 342 0 317.5 0 282.4V259.6C0 224.5 28.5 192 63.6 187.1ZM688.6 23.6 740.2 16.4 688.2 192.9 650.1 198.2ZM196.8 204.3C184.9 206 175.2 217.1 175.2 229V263.8C175.2 275.7 184.9 284 196.8 282.3C208.7 280.7 218.4 269.6 218.4 257.7V222.9C218.4 211 208.7 202.7 196.8 204.3ZM564 152.7C552.1 154.4 542.4 165.4 542.4 177.4V212.2C542.4 224.1 552.1 232.4 564 230.7C575.9 229.1 585.6 218 585.6 206.1V171.3C585.6 159.4 575.9 151.1 564 152.7ZM683.4 209.2 670.8 251.7 637.2 256.4 646.5 214.3Z"/><text transform="matrix(1 -0.1405 0 1 0 0)" x="2" y="128" font-size="58" font-weight="700" fill="#111" letter-spacing="-1.4">a gente</text></svg><p>Oportunidade também é notícia.</p></div>
+ </div>
+ <div class="fim"><p>Quem criou a ÉGUA! empreende aqui e achou que alguém precisava falar disso.</p><a class="vai" href="institucional.html#linha-editorial">Como a gente trabalha</a></div>
 </section>
 
-<!-- 02 o que tá dando o que falar -->
-<section class="falar" id="falar" aria-labelledby="t-falar">
-  <div class="wrap">
-    <h2 id="t-falar">O que tá dando o que falar?</h2>
-    <ol id="atual"></ol>
-  </div>
+<section class="ler" id="leituras">
+ <h2>Pra ler agora</h2>
+ <ul>
+  <li><a href="materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/"><svg class="mk" viewBox="-82 -441 430 430" aria-hidden="true"><path d="M133 -438.7C200.9 -448.2 256 -400.9 256 -333V-321C256 -265.1 218.8 -212.8 167.8 -190.6V-129.2L98.2 -119.4V-251.1C107.5 -244.4 119.7 -241.2 133 -243.1C162.5 -247.2 186.4 -274.5 186.4 -304V-330.4C186.4 -359.9 162.5 -380.4 133 -376.3C106.2 -372.5 83.9 -349.6 80.2 -323.3L10.9 -313.5C18.3 -375.4 70.1 -429.9 133 -438.7ZM111.3 -91.2 186.9 -101.9 166.6 -23.4 91 -12.8Z" fill="currentColor"/></svg><div><h3>Réveillon de 2027: R$&nbsp;4,4&nbsp;milhões. Bora fazer essa conta?</h3><p>Faz a conta, 17 de dezembro</p></div></a></li>
+  <li><a href="oportunidade.html#manutencao-urbana"><svg class="mk" viewBox="-156 -275 430 430" aria-hidden="true"><path d="M26 -83.7 116 -96.3 66 82.7 2 91.7 26 -83.7Z" fill="currentColor"/></svg><div><h3>E se a rua fosse aberta uma vez só?</h3><p>Oportunidade em manutenção urbana</p></div></a></li>
+  <li><a href="oportunidade.html#economia-criativa"><svg class="mk" viewBox="-156 -275 430 430" aria-hidden="true"><path d="M26 -83.7 116 -96.3 66 82.7 2 91.7 26 -83.7Z" fill="currentColor"/></svg><div><h3>Boi, reggae e bordado podem dar renda o ano inteiro.</h3><p>Oportunidade em economia criativa</p></div></a></li>
+ </ul>
+ <a class="vai" href="materia.html">Ver todas as leituras</a>
 </section>
 
-<!-- 03 comentário da semana -->
-<section class="capa band">
-  <div class="wrap">
-    <div>
-      <span class="kick">Comentário da semana · opinião</span>
-      <h2>E nos outros 341 dias?</h2>
-      <p class="lead">Curioso como São Luís consegue planejar com meses de antecedência a chegada de um trio elétrico, mas o trabalhador continua sem saber a que horas chega o ônibus.</p>
-      <p class="lead" style="margin-top:14px">O Carnaval 2027 vem com 24 dias de programação. A festa movimenta a economia, e quem vende na rua sabe disso melhor que ninguém. A gente só quer fazer a conta que vem depois dela.</p>
-      <p class="por">Por Redação ÉGUA! · <a href="materia/e-nos-outros-341-dias/">Ler o comentário inteiro</a> · <a href="conta/dias-341/">Ver a conta</a></p>
-    </div>
-    <a class="conta341" href="conta/dias-341/" style="text-decoration:none" aria-label="Ver a conta: 365 dias menos 24 de festa dá 341">
-      <span>365 dias − 24 de festa</span>
-      <b>341</b>
-      <span>E essa conta, quem faz?</span>
-    </a>
-  </div>
+<section class="emp" id="empresas">
+ <h2>Tem um negócio na Ilha?</h2>
+ <p>A ÉGUA! também trabalha pra quem empreende, com preço escrito antes de começar.</p>
+ <ul>
+  <li><q>Será que tem procura nesse bairro?</q><h3>Vale a Pena Abrir Aqui?</h3><p>Pra quem vai abrir, mudar de ponto ou lançar um serviço.</p><strong>R$ 397, em 5 dias úteis</strong></li>
+  <li><q>Não sei o que tá errado.</q><h3>Raio-X do teu negócio</h3><p>O que tá espantando cliente no Google, no Insta e no Zap.</p><strong>R$ 147, em 2 dias úteis</strong></li>
+  <li><q>Não tenho tempo de pensar post.</q><h3>Mês Pronto</h3><p>O mês inteiro de posts na tua mão antes do mês começar.</p><strong>A partir de R$ 497 por mês</strong></li>
+ </ul>
+ <a class="btn" href="pra-tua-empresa/">Ver todas as soluções</a>
+ <p class="regra">Conteúdo pago sai sempre identificado. Nenhuma venda compra a nossa opinião.</p>
 </section>
 
-<!-- 04 leituras da ilha -->
-<section class="band" id="leituras" style="padding-top:0">
-  <div class="wrap">
-    <div class="cab"><h2>Leituras da Ilha</h2><p>No Insta a gente provoca. Aqui a gente senta e explica, com dado e fonte. <a href="materia.html">Ver todas →</a></p></div>
-    <div class="leit" id="leit"></div>
-  </div>
-</section>
-
-<!-- 05 tu viu -->
-<section class="tuviu band" id="manda">
-  <div class="wrap">
-    <div>
-      <span class="kick k2">Comunidade</span>
-      <h2>Tu viu? Manda pra gente!</h2>
-      <p class="lead">Tem alguma coisa acontecendo no teu bairro? Uma situação absurda, uma solução inteligente ou um negócio que merece ser conhecido?</p>
-      <p class="lead"><strong>Grava e manda. A gente vai atrás da história.</strong></p>
-      <ol class="passos" style="margin-top:22px">
-        <li><b>Tu manda</b><span>Vídeo vertical de 15 a 30 segundos, com bairro, dia e hora.</span></li>
-        <li><b>A gente apura</b><span>Confere local, data e fatos, e ouve quem entende do assunto.</span></li>
-        <li><b>Vira pauta</b><span>Matéria, conta ou oportunidade. Crédito só se tu quiser.</span></li>
-      </ol>
-    </div>
-    <form class="form-envio" id="mandar" novalidate>
-      <h3>Mandar meu vídeo</h3>
-      <div class="duas">
-        <label class="campo">Bairro<input name="bairro" required autocomplete="address-level3"></label>
-        <label class="campo">Quando aconteceu<input name="data" type="date" required></label>
-      </div>
-      <label class="campo">Categoria
-        <select name="categoria" required>
-          <option value="">Escolhe uma</option>
-          <option>Problema no bairro</option><option>Solução inteligente</option><option>Negócio que merece ser conhecido</option><option>Promessa que não saiu do papel</option><option>Outro assunto</option>
-        </select></label>
-      <label class="campo">O que aconteceu<textarea name="descricao" required placeholder="Conta em poucas linhas: onde, quando, o que tu viu."></textarea></label>
-      <label class="campo"><span>Teu nome <span class="opc">(opcional)</span></span><input name="nome" autocomplete="name"></label>
-      <label class="check"><input type="checkbox" name="anonimo"> Quero ficar anônimo. Meu nome não aparece em lugar nenhum.</label>
-      <label class="check"><input type="checkbox" name="autorizo"> Autorizo a ÉGUA! a publicar meu vídeo depois da apuração. Sem marcar, ele serve só pra apurar.</label>
-      <button class="btn z big" type="button" id="b-mandar">Mandar meu vídeo pelo WhatsApp</button>
-      <p class="mini" style="opacity:1;color:#5f5f5a;margin:0">Abre o WhatsApp da redação com a mensagem pronta. É só anexar o vídeo. Nada é publicado automaticamente: tudo passa por moderação e verificação. Grava só se for seguro.</p>
-    </form>
-  </div>
-</section>
-
-<!-- 06 foi você quem mostrou -->
-<section class="band foivc" id="foi-voce">
-  <div class="wrap">
-    <div class="cab"><div><span class="kick">Comunidade</span><h2 style="margin-top:10px">Foi você quem mostrou</h2></div><p>O que chegou pelo “Tu viu?” e virou apuração. Só entra aqui depois de checado e com autorização de quem mandou.</p></div>
-    <div id="contrib"></div>
-  </div>
-</section>
-
-<div class="faixa" aria-hidden="true"></div>
-<!-- 07 faz a conta -->
-<section class="contab band" id="faz-a-conta">
-  <div class="wrap">
-    <div>
-      <span class="kick">Inteligência</span>
-      <h2 style="margin-top:10px">Faz a conta</h2>
-      <p class="sub">Número solto não diz nada. Aqui todo número vem com a origem, a conta aberta, a fonte e o que é opinião nossa.</p>
-      <p class="aviso"><strong>Regra da casa:</strong> a gente separa fato, estimativa, hipótese e opinião. Sem fonte verificável, não tem número.</p>
-    </div>
-    <div id="conta"></div>
-  </div>
-</section>
-
-<!-- 08 prometeu -->
-<section class="prom band" id="prometeu">
-  <div class="wrap">
-    <div class="cab"><div><span class="kick k2">Memória</span><h2 style="margin-top:10px">Prometeu, tá anotado.</h2></div><p>Promessa pública com data, valor e responsável entra aqui, sempre com a fonte oficial. No prazo, a gente volta lá e conta o que aconteceu. Se cumprir, a gente mostra também.</p></div>
-    <div class="filtros" id="filtros">
-      <label>Categoria<select data-f="categoria"><option value="">Todas</option></select></label>
-      <label>Bairro<select data-f="bairro"><option value="">Todos</option></select></label>
-      <label>Situação<select data-f="situacao"><option value="">Todas</option></select></label>
-    </div>
-    <div id="promessas"></div>
-    <div class="legenda" id="legenda" aria-label="Legenda das situações"></div>
-  </div>
-</section>
-
-<!-- 09 dá negócio -->
-<section class="band" id="da-negocio">
-  <div class="wrap">
-    <div class="cab"><div><span class="kick">Negócios</span><h2 style="margin-top:10px">Rapaz, aqui dá negócio!</h2></div><p>Todo problema da cidade esconde uma pergunta: quem resolve isso, e quanto vale resolver?</p></div>
-    <div class="ops" id="ops"></div>
-    <p class="mini" style="color:var(--mute)">Oportunidades a investigar, não promessa de lucro. Cada uma mostra o que se sabe, o que falta medir e as fontes.</p>
-  </div>
-</section>
-
-<!-- 10 são luís que dá certo -->
-<section class="dacerto band" id="da-certo">
-  <div class="wrap">
-    <div>
-      <span class="kick k2">Reconhecimento</span>
-      <h2 style="margin-top:10px">São Luís que <span>dá certo</span></h2>
-      <p class="lead">A gente cobra porque acredita. E quando alguém faz bem-feito, também faz questão de mostrar.</p>
-      <button class="btn y" type="button" id="b-indica">Conhece alguém que merece aparecer?</button>
-      <p class="regra" style="margin-top:22px">Ninguém paga pra aparecer aqui. Reconhecimento é escolha editorial. Conteúdo pago sai em outro lugar e vem sempre identificado.</p>
-    </div>
-    <div id="dacerto"></div>
-  </div>
-</section>
-
-<!-- 11 canal -->
-<section class="canal band" id="canal">
-  <div class="wrap">
-    <div class="cn-t">
-      <span class="cn-tg">Canal no WhatsApp</span>
-      <h2>A ÉGUA! no teu <span>WhatsApp</span></h2>
-      <p>Uma leitura por dia, direto no zap. Sem grupo, sem corrente, sem spam. Sai quando quiser.</p>
-      <a class="btn z big" style="margin-top:26px" href="#canal" data-canal>Entrar no canal</a>
-    </div>
-    <figure class="cn-f">
-      <div class="cel" aria-hidden="true">
-        <i class="cel-bt b1"></i><i class="cel-bt b2"></i><i class="cel-bt b3"></i>
-        <div class="cel-tela">
-          <div class="cel-st"><b>7:30</b><span class="ilha"></span><span class="ic"><i></i><i></i><i></i><em></em></span></div>
-          <div class="cel-top"><span class="vt">‹</span><img src="img/selo.svg" alt="" width="38" height="38"><div><b>ÉGUA! São Luís</b><small>Canal</small></div><span class="seg">Seguir</span></div>
-          <div class="cel-msgs" id="cel-msgs"></div>
-          <div class="cel-pe"><span>Só a ÉGUA! manda mensagem aqui</span></div>
-        </div>
-      </div>
-      <img class="cn-uca" src="img/seu-uca-pincas.webp" alt="" width="491" height="719" loading="lazy">
-      <figcaption>Exemplo de como chega, com o que saiu no site.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 12 bora trabalhar junto -->
-<section class="band neg" id="com-a-gente">
-  <div class="wrap">
-    <div>
-      <span class="kick">Pra tua empresa</span>
-      <h2>Tem um negócio na Ilha?</h2>
-      <p>A ÉGUA! também trabalha pra quem empreende. Conheça nossas soluções de criatividade, inteligência e divulgação.</p>
-      <a class="btn" href="pra-tua-empresa/">Conhecer soluções</a>
-    </div>
-    <div class="fr" id="frneg">
-      <a class="fr-c fr-studio" href="pra-tua-empresa/studio/"><span class="fr-q">Quero aparecer mais.</span><b>ÉGUA! Studio</b></a>
-      <a class="fr-c fr-inteligencia" href="pra-tua-empresa/inteligencia/"><span class="fr-q">Quero tomar decisões melhores.</span><b>ÉGUA! Inteligência</b></a>
-      <a class="fr-c fr-midia" href="pra-tua-empresa/midia/"><span class="fr-q">Quero divulgar minha empresa.</span><b>ÉGUA! Mídia</b></a>
-      <a class="fr-c fr-conecta" href="pra-tua-empresa/conecta/"><span class="fr-q">Quero novas oportunidades.</span><b>ÉGUA! Conecta</b></a>
-    </div>
-  </div>
-</section>
-
-<!-- 13 saiu no insta -->
-<section class="insta band" id="insta">
-  <div class="wrap">
-    <div class="cab"><h2>Saiu no Insta</h2><p>O que saiu no <a href="https://www.instagram.com/egua.ma/" target="_blank" rel="noopener">@egua.ma</a>, com as artes originais. Clica pra passar o carrossel e ler a legenda.</p></div>
-    <div class="feed" id="feed"></div>
-  </div>
-</section>
-
-<!-- loja -->
-<section class="loja-b" id="loja-uca">
-  <div class="wrap">
-    <div class="t">
-      <span class="tg">UÇÁ — Drop 001 / Da Ilha</span>
-      <h2>A Ilha agora também se veste.</h2>
-      <p>Quem é da Ilha, entende.</p>
-      <a class="btn y" href="loja/">Conhecer a coleção</a>
-    </div>
-    <img src="img/loja/drop-001-rua.webp" alt="Peças do Drop 001 da Loja Uçá" loading="lazy">
-  </div>
-</section>
-
-<!-- 14 manifesto -->
-<section class="manif band" id="quem-somos">
-  <div class="wrap">
-    <div>
-      <h2>Quem diabos é a ÉGUA?</h2>
-      <p>A gente gosta tanto de São Luís que se recusa a achar tudo normal.</p>
-      <p>Uma cidade rica em história, cultura, talentos e oportunidades merece ser discutida com inteligência, bom humor e coragem.</p>
-      <p>Aqui, a gente questiona, faz a conta, reconhece quem faz bem-feito e aproxima quem pode fazer melhor.</p>
-      <p>Porque amar uma cidade também é querer vê-la evoluir.</p>
-    </div>
-    <div>
-      <figure class="mz">
-        <div class="mz-papel" aria-hidden="true"><div class="mz-parede"></div></div>
-        <span class="mz-tg">Seu Uçá</span>
-        <div class="mz-uca" id="ucaM"><img src="img/seu-uca-pincas.webp" alt="Seu Uçá, o caranguejo da ÉGUA!, de pinças cruzadas" loading="lazy" width="491" height="719"></div>
-        <figcaption class="mz-leg">Desconfiado por natureza, como todo bom ludovicense.</figcaption>
-      </figure>
-    </div>
-  </div>
+<section class="etu" id="contato">
+ <h2 class="so">E tu?</h2><svg class="lt" viewBox="0 -539 960 525" style="--w:960" aria-hidden="true"><path d="M106 -264.9C164.5 -273.1 212 -232.3 212 -173.8V-135.8C212 -129.7 211.5 -123.6 210.5 -117.6L70 -97.8V-65.8L199.5 -84C181.6 -48.2 146.5 -20.6 106 -14.9C47.5 -6.7 0 -47.5 0 -106V-144C0 -202.5 47.5 -256.7 106 -264.9ZM476 -316.9 546 -326.7V-172.7C546 -152.8 562.1 -139 582 -141.8C601.9 -144.6 618 -163 618 -182.8V-336.9L688 -346.7V-202.7C688 -144.2 640.5 -90 582 -81.8C523.5 -73.6 476 -114.3 476 -172.9ZM314 -398.1 384 -408V-304L454 -313.8V-253.8L384 -244V-144C384 -127.4 397.4 -115.9 414 -118.2L460 -124.7V-64.7L394 -55.4C349.8 -49.2 314 -80 314 -124.1ZM106 -204.9C86.1 -202.1 70 -183.7 70 -163.8V-139.8L142 -150V-174C142 -193.8 125.9 -207.7 106 -204.9Z" fill="currentColor"/><path class="pt" d="M837 -537.6C904.9 -547.2 960 -499.9 960 -431.9V-419.9C960 -364.1 922.8 -311.7 871.8 -289.5V-228.1L802.2 -218.3V-350C811.5 -343.3 823.7 -340.2 837 -342C866.5 -346.2 890.4 -373.4 890.4 -402.9V-429.3C890.4 -458.8 866.5 -479.4 837 -475.2C810.2 -471.5 787.9 -448.5 784.2 -422.2L714.9 -412.5C722.3 -474.4 774.1 -528.8 837 -537.6ZM815.3 -190.2 890.9 -200.8 870.6 -122.3 795 -111.7Z"/></svg>
+ <form id="f">
+  <label for="msg">O que alguém precisa falar da nossa cidade?</label>
+  <textarea id="msg" rows="2" placeholder="Égua, ..." required></textarea>
+  <button class="btn">Escrever o e-mail</button>
+ </form>
+ <p>Abre o teu e-mail com a mensagem pronta. Ou escreve direto: <a href="mailto:contato@eguama.com.br">contato@eguama.com.br</a></p>
 </section>
 </main>
-
-<footer id="rod"></footer>
-
-<script src="posts.js?v=aea38fb3bd"></script>
-<script src="js/seu-uca.js?v=b7a78d66bf"></script>
+<footer>
+ <a href="#conteudo" aria-label="Voltar ao início"><svg class="logo" role="img" aria-label="ÉGUA!" xmlns="http://www.w3.org/2000/svg" width="1214" height="728" viewBox="0 0 1214 728"><g transform="translate(58.00 596.43) scale(1.0000)"><path fill="#EDFF00" d="M-58 -425.85 1155.75 -596.43 1006.5 -18.45 -58 131.15V-425.85Z"/><path fill="#111111" d="M334 -296.94 440 -311.84V-56.84C440 -17.07 407.77 19.69 368 25.28L254 41.3V-14.7L370 -31V-52L334 -46.94C275.46 -38.71 228 -79.5 228 -138.04V-176.04C228 -234.59 275.46 -288.71 334 -296.94ZM790 -361.03 896 -375.92V-125.92L790 -111.03C731.46 -102.8 684 -143.59 684 -202.13V-240.13C684 -298.67 731.46 -352.8 790 -361.03ZM106 -264.9C164.54 -273.13 212 -232.34 212 -173.79V-135.79C212 -129.66 211.48 -123.57 210.48 -117.58L70 -97.84V-65.84L199.49 -84.04C181.63 -48.2 146.46 -20.58 106 -14.9C47.46 -6.67 0 -47.46 0 -106V-144C0 -202.54 47.46 -256.67 106 -264.9ZM456 -314.09 526 -323.92V-169.92C526 -150.04 542.12 -136.19 562 -138.98C581.88 -141.78 598 -160.16 598 -180.04V-334.04L668 -343.88V-199.88C668 -141.34 620.54 -87.21 562 -78.98C503.46 -70.76 456 -111.54 456 -170.09ZM997.75 -516.22 1083.75 -528.31 996.94 -234.11 933.44 -225.19ZM86.86 -388.21 172.86 -400.29 140.84 -291.79 63.14 -280.87ZM334 -236.94C314.12 -234.15 298 -215.76 298 -195.88V-137.88C298 -118 314.12 -104.15 334 -106.94C353.88 -109.73 370 -128.12 370 -148V-206C370 -225.88 353.88 -239.73 334 -236.94ZM790 -301.03C770.12 -298.23 754 -279.85 754 -259.97V-201.97C754 -182.08 770.12 -168.23 790 -171.03C809.88 -173.82 826 -192.2 826 -212.09V-270.09C826 -289.97 809.88 -303.82 790 -301.03ZM988.93 -206.99 968 -136.04 912 -128.17 927.51 -198.35ZM106 -204.9C86.12 -202.1 70 -183.72 70 -163.84V-139.84L142 -149.96V-173.96C142 -193.84 125.88 -207.69 106 -204.9Z"/></g></svg></a>
+ <ul><li><a href="https://www.instagram.com/egua.ma/">Instagram</a></li><li><a href="institucional.html#linha-editorial">Linha editorial</a></li><li><a href="institucional.html#correcoes">Correções</a></li><li><a href="institucional.html#privacidade">Privacidade</a></li></ul>
+ <p>ÉGUA!, mídia independente de São Luís do Maranhão.</p>
+</footer>
 <script>
-/* Seu Uçá no banner: entra de lado, levanta a sobrancelha, pergunta, faz a conta da Câmara. Repete de tempos em tempos. */
-(() => {
-  const el = document.getElementById('uca'); if(!el || !window.SeuUca) return;
-  globalThis.SEU_UCA_CONTA = 38852616;
-  el.innerHTML = '';
-  const largo = matchMedia('(min-width: 821px)').matches;
-  const uca = SeuUca.mount(el, { viewBox: largo ? '-600 -880 1040 940' : '-570 -880 950 940', label: 'Seu Uçá, o caranguejo da ÉGUA!, fazendo a conta' });
-  uca.svg.setAttribute('preserveAspectRatio', 'xMaxYMax meet');
-  const FALA = 'Éééégua… tu já viu quanto custou isso aqui?';
-  const cena = () => uca.play('sobrancelha', () => uca.say(FALA, () => uca.play('calculadora', () => uca.play('respiracao'))));
-  uca.play('entrada_saida');
-  setTimeout(() => { cena(); setInterval(cena, 16000); }, 2300);
-})();
-</script>
-<script>
-/* Seu Uçá no manifesto: entra quando a seção aparece, cruza as pinças e solta uma. */
-(() => {
-  const el = document.getElementById('ucaM'); if(!el || !window.SeuUca) return;
-  let uca = null;
-  const FALA = 'Égua… tu acha isso normal?';
-  const cena = () => uca.play('sobrancelha', () => uca.say(FALA, () => uca.play('cruzar', () => uca.play('respiracao'))));
-  new IntersectionObserver((es, io) => {
-    if(!es.some(e => e.isIntersecting)) return; io.disconnect();
-    el.innerHTML = '';
-    uca = SeuUca.mount(el, { viewBox: '-570 -880 860 900', label: 'Seu Uçá, o caranguejo da ÉGUA!, desconfiado' });
-    uca.svg.setAttribute('preserveAspectRatio', 'xMidYMax meet');
-    uca.play('cruzar', () => { cena(); setInterval(cena, 15000); });
-  }, { threshold: .35 }).observe(el);
-})();
-</script>
-<script src="site.js?v=919720c504"></script>
-<script>
-(async () => {
-const {esc, itens, cfg, data, enviar, $, $$} = EGUA;
-const c = await cfg();
-
-/* canal do WhatsApp */
-$$('[data-canal]').forEach(a => {
-  if(c.canal_whatsapp_url){ a.href = c.canal_whatsapp_url; a.target = '_blank'; a.rel = 'noopener'; }
-  else if(a.closest('#canal')) a.addEventListener('click', e => { e.preventDefault(); EGUA.aviso('O canal entra no ar no lançamento.'); });
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const texto = document.getElementById('msg').value.trim();
+  if (!texto) return;
+  location.href = 'mailto:contato@eguama.com.br?subject=' + encodeURIComponent('Égua, alguém precisa falar disso') + '&body=' + encodeURIComponent(texto);
 });
-
-
-/* Banner "A conta do dia": usa a primeira conta de data/contas.json que tiver o campo banner */
-itens('contas').then(l => {
-  const x = l.find(c => c.banner); if(!x) return; const b = x.banner, d = $('#dia');
-  d.querySelector('.tg').textContent = b.etiqueta;
-  d.querySelector('.k').textContent = b.chapeu;
-  d.querySelector('.n').innerHTML = `${esc(b.numero)}<small>${esc(b.complemento)}</small>`;
-  d.querySelector('.s').textContent = b.resumo;
-  d.querySelector('.fx').textContent = b.fontes;
-  d.querySelectorAll('a[href^="conta/"]').forEach(a => a.href = 'conta/' + x.slug + '/');
-  const u = $('#uca'); if(u) u.href = 'conta/' + x.slug + '/';
-  if(b.visor) globalThis.SEU_UCA_CONTA = b.visor;
-});
-/* canal: o celular mostra a conta e a leitura mais recentes do site */
-Promise.all([itens('contas'), itens('materias')]).then(([cs, ms]) => {
-  const el = $('#cel-msgs'); if(!el) return;
-  const c = cs.find(x => x.banner), m = ms.find(x => x.status === 'publicada' && x.slug !== (c && c.slug));
-  let h = '';
-  if(c){ const b = c.banner; h += `<div class="bal"><div class="bal-arte"><span>${esc(b.etiqueta)}</span><b>${esc(b.numero)}</b><small>${esc(b.complemento)}</small></div><p>${esc(b.resumo)}</p><a>eguama.com.br/conta/${esc(c.slug)}</a><time>07:30</time></div>`; }
-  if(m) h += `<div class="bal"><p><b>${esc(m.titulo)}</b><br>${esc(m.linha_fina || '')}</p><a>eguama.com.br/materia/${esc(m.slug)}</a><time>12:10</time></div>`;
-  el.innerHTML = h;
-});
-/* 02 assuntos */
-itens('atualidades').then(l => {
-  $('#atual').innerHTML = l.map(x => `<li><a href="${esc(x.link)}"><small>${esc(x.categoria)}</small><span>${esc(x.titulo)}</span></a></li>`).join('');
-});
-
-/* 04 leituras */
-itens('materias').then(l => {
-  const pub = l.filter(x => x.status === 'publicada').slice(0, 3);
-  $('#leit').innerHTML = pub.map(x => `<a href="materia/${esc(x.slug)}/"><article>
-    <div class="f">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="720" height="480">` : `<div class="f-tipo"><span>${esc(x.editoria)}</span><b>${esc(x.titulo)}</b></div>`}</div>
-    <span class="kick">${esc(x.categoria)}</span><h3>${esc(x.titulo)}</h3><p>${esc(x.linha_fina)}</p>
-    <span class="cred">${x.status === 'em-apuracao' ? '<span class="etq">Em apuração</span> ' : ''}${esc(x.foto_credito)}</span></article></a>`).join('');
-});
-
-/* 05 envio do vídeo */
-$('#b-mandar').onclick = () => {
-  const f = $('#mandar');
-  if(!f.reportValidity()) return;
-  const v = Object.fromEntries(new FormData(f));
-  const dt = v.data ? v.data.split('-').reverse().join('/') : '';
-  const credito = v.anonimo ? 'Anônimo. Não publicar meu nome.' : (v.nome ? `Pode me creditar como ${v.nome}.` : 'Sem crédito.');
-  const msg = `Égua! Tenho um vídeo pra ÉGUA!\n\nBairro: ${v.bairro}\nQuando: ${dt}\nCategoria: ${v.categoria}\nO que aconteceu: ${v.descricao}\n\nCrédito: ${credito}\nUso do vídeo: ${v.autorizo ? 'Autorizo publicar depois da apuração.' : 'Só pra apuração. Não publicar o vídeo.'}\n\n(Vou anexar o vídeo aqui na conversa.)`;
-  enviar('redacao', msg);
-};
-
-/* 06 foi você quem mostrou */
-const SIT = {'recebido':'Recebido','em-apuracao':'Em apuração','confirmado':'Confirmado','nao-confirmado':'Não confirmado'};
-itens('contribuicoes').then(l => {
-  const ok = l.filter(x => x.publicar === true);
-  $('#contrib').innerHTML = ok.length ? `<div class="grid">${ok.map(x => `<article class="contrib">
-      <div class="vid">${x.video ? `<video src="${esc(x.video)}" controls preload="none" playsinline></video>` : 'vídeo'}</div>
-      <span class="etq ${x.situacao==='confirmado'?'y':''}">${esc(SIT[x.situacao] || x.situacao)}</span>
-      <b>${esc(x.descricao)}</b>
-      <span class="meta">${esc(x.bairro)} · ${data(x.data)} · ${esc(x.categoria)}</span>
-      <span class="meta">Crédito: ${esc(x.credito || 'anônimo')}</span>
-      ${x.atualizacao ? `<span>${esc(x.atualizacao)}</span>` : ''}</article>`).join('')}</div>`
-  : `<div class="modelo">
-      <div class="vid">Aqui entra o vídeo vertical de quem mandou</div>
-      <div>
-        <p style="margin:0 0 14px"><span class="etq y">Ainda vazio</span> As primeiras colaborações entram depois do lançamento. Cada uma vai aparecer assim:</p>
-        <dl><dt>Bairro</dt><dd>onde aconteceu</dd><dt>Data</dt><dd>quando aconteceu</dd><dt>Categoria</dt><dd>problema, solução, negócio ou promessa</dd><dt>Descrição</dt><dd>o que o vídeo mostra, em poucas linhas</dd><dt>Crédito</dt><dd>o nome de quem mandou, se autorizou, ou “anônimo”</dd><dt>Apuração</dt><dd>recebido, em apuração, confirmado ou não confirmado</dd><dt>Atualização</dt><dd>o que mudou depois que a gente mostrou</dd></dl>
-        <a class="btn z" href="#mandar" style="margin-top:18px">Mandar meu vídeo</a>
-      </div></div>`;
-});
-
-/* 07 faz a conta */
-itens('contas').then(([x]) => {
-  if(!x) return;
-  const max = Math.max(...x.grafico.map(g => g.valor));
-  const COR = {Fato:'y', Estimativa:'', 'Hipótese':'', 'Opinião':'r'};
-  $('#conta').innerHTML = `<dl class="ficha">
-      <div><dt>O número</dt><dd class="n">${esc(x.numero)} ${esc(x.unidade)}</dd></div>
-      <div><dt>A conta</dt><dd>${esc(x.conta)}</dd></div>
-      <div><dt>A origem</dt><dd>${esc(x.origem)}</dd></div>
-      <div><dt>A opinião</dt><dd>${esc(x.interpretacao)}</dd></div>
-    </dl>
-    <div class="barras" role="img" aria-label="${x.grafico.map(g => `${g.rotulo}: ${g.texto||g.valor}`).join('; ')}">
-      ${x.grafico.map((g,i) => `<div class="barra"><span>${esc(g.rotulo)} <b>${esc(g.texto||g.valor)}</b></span><i class="${i?'y':''}" style="width:${(g.valor/max*100).toFixed(1)}%"></i></div>`).join('')}
-    </div>
-    <ul class="tipos">${x.classificacao.map(t => `<li><span class="etq ${COR[t.tipo]||''}">${esc(t.tipo)}</span><span>${esc(t.texto)}</span></li>`).join('')}</ul>
-    <p style="margin:22px 0 0"><a class="mais" href="conta/${esc(x.slug)}/">Ver a conta completa, a fonte e as soluções →</a></p>`;
-});
-
-/* 08 prometeu */
-const ST = {'Anunciado':'an0','Em andamento':'an','Atrasado':'at','Entregue':'ok','Suspenso':'su','Sem informação atualizada':'si'};
-$('#legenda').innerHTML = Object.entries(ST).map(([k,v]) => `<span class="st ${v}">${k}</span>`).join('');
-itens('compromissos').then(l => {
-  const sel = k => $(`[data-f="${k}"]`);
-  const opts = (k, vals, ordem) => sel(k).insertAdjacentHTML('beforeend', (ordem ? vals : [...new Set(vals.filter(Boolean))].sort()).map(v => `<option>${esc(v)}</option>`).join(''));
-  opts('categoria', l.map(x => x.categoria)); opts('bairro', l.map(x => x.bairro)); opts('situacao', Object.keys(ST), true);
-  const pinta = () => {
-    const f = Object.fromEntries($$('#filtros select').map(s => [s.dataset.f, s.value]));
-    const r = l.filter(x => Object.entries(f).every(([k,v]) => !v || x[k] === v));
-    $('#promessas').innerHTML = !l.length
-      ? `<div class="vazio"><b>A lista começa no lançamento.</b><p>Cada promessa só entra com fonte oficial: quem prometeu, quando, quanto e até quando. Nada de exemplo inventado aqui.</p><a class="btn y" href="contato.html#pauta">Sabe de uma promessa com data? Manda</a></div>`
-      : !r.length ? `<div class="vazio"><b>Nenhuma promessa com esse filtro.</b><p>Tenta outra combinação.</p></div>`
-      : `<div class="scroll"><table class="tab"><thead><tr><th>Compromisso</th><th>Órgão</th><th>Anúncio</th><th>Valor previsto</th><th>Prazo original</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>${r.map(x => `<tr>
-          <td data-l="Compromisso">${esc(x.compromisso)}${x.historico?.length ? `<details><summary>Histórico</summary><ul>${x.historico.map(h => `<li>${data(h.data)}: ${esc(h.texto)}</li>`).join('')}</ul></details>` : ''}</td>
-          <td data-l="Órgão">${esc(x.orgao)}</td><td data-l="Anúncio">${data(x.data_anuncio)}</td><td data-l="Valor previsto">${esc(x.valor || 'não informado')}</td><td data-l="Prazo original">${data(x.prazo)}</td>
-          <td data-l="Situação"><span class="st ${ST[x.situacao]||'si'}">${esc(x.situacao)}</span><br><small>atualizado em ${data(x.atualizado_em)}</small></td>
-          <td data-l="Fonte">${x.fonte?.url ? `<a href="${esc(x.fonte.url)}" target="_blank" rel="noopener">${esc(x.fonte.nome || 'fonte oficial')}</a>` : 'sem fonte, não publica'}</td></tr>`).join('')}</tbody></table></div>`;
-  };
-  $$('#filtros select').forEach(s => s.onchange = pinta); pinta();
-});
-
-/* 09 dá negócio */
-itens('oportunidades').then(l => {
-  $('#ops').innerHTML = l.map(x => `<a href="oportunidade.html#${esc(x.slug)}"><h3>${esc(x.titulo)}</h3><p>${esc(x.chamada)}</p><span class="mais">Entender essa oportunidade →</span></a>`).join('');
-});
-
-/* 10 o maranhão que dá certo */
-itens('dacerto').then(l => {
-  $('#dacerto').innerHTML = l.length ? `<div class="dc-l${l.length > 1 ? ' dc-mais' : ''}">${l.map(x => `<a class="dc-c" href="${esc(x.link || '#')}">
-    ${x.imagem ? `<span class="dc-img"><img src="${esc(x.imagem)}" alt="" loading="lazy" width="1080" height="1350"></span>` : ''}
-    <span class="dc-tx"><span class="dc-tg">${x.edicao ? 'Nº ' + esc(x.edicao) + ' · ' : ''}${esc(x.bairro || '')}</span><b>${esc(x.titulo)}</b><span class="dc-r">${esc(x.resumo || '')}</span><span class="dc-ler">Ler a história →</span></span></a>`).join('')}</div>`
-  : `<div class="vazio"><b>A primeira história entra quando a gente apurar.</b><p>Pode ser a tua indicação: um negócio, um projeto, um servidor, uma escola. Gente que resolve.</p></div>`;
-});
-$('#b-indica').onclick = () => enviar('redacao', 'Égua! Conheço alguém que merece aparecer no "São Luís que dá certo".\n\nQuem é:\nO que faz de bem-feito:\nOnde (bairro/cidade):\nComo falar com a pessoa:\n');
-
-/* 12 serviços */
-
-
-/* 13 insta */
-const box = p => `<button class="tilebox" data-id="${p.id}" aria-label="Abrir post: ${esc(p.titulo)}">${EGUA_TILE(p)}</button>`;
-const pintaFeed = () => { $('#feed').innerHTML = EGUA_FEED().slice(0, 8).map(box).join(''); };
-pintaFeed();
-/* posts que chegam sozinhos do Instagram (tools/instagram.py); os que já estão no posts.js não repetem */
-itens('instagram').then(l => {
-  const norm = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 80);
-  const tem = new Set(EGUA_POSTS.map(p => norm(p.legenda)));
-  const urls = new Set(EGUA_POSTS.map(p => p.url).filter(Boolean));
-  const novos = l.filter(x => !urls.has(x.permalink) && !tem.has(norm(x.legenda))).map(x => ({
-    id: 'ig-' + x.id, tipo: 'carrossel', quadro: 'Instagram', data: x.data, url: x.permalink, imgs: x.imgs,
-    titulo: (x.legenda || '').split('\n')[0].slice(0, 90) || 'Post do @egua.ma', legenda: x.legenda || '' }));
-  if(!novos.length) return;
-  EGUA_POSTS.push(...novos);
-  window.EGUA_ORDEM = EGUA_POSTS.slice().sort((a, b) => String(b.data || '').localeCompare(String(a.data || ''))).map(p => p.id);
-  pintaFeed();
-}).catch(() => {});
-document.addEventListener('click', e => { const b = e.target.closest('.tilebox'); if(b) EGUA_ABRIR(b.dataset.id); });
-window.EGUA_POST_EXTRA = (leg, p) => {
-  const url = p.url || c.instagram_url;
-  const d = document.createElement('div'); d.className = 'post-acoes';
-  d.innerHTML = `${p.materia ? `<a class="sh" href="materia/${esc(p.materia)}/">Ler a matéria completa</a>` : ''}<a class="sh" href="${esc(url)}" target="_blank" rel="noopener">${p.url ? 'Ver no Instagram' : 'Ver perfil no Instagram'}</a><div></div>`;
-  EGUA.compartilhar(d.lastChild, 'index.html#insta', p.titulo);
-  leg.appendChild(d);
-};
-
-/* volta pra âncora depois que os blocos carregam */
-if(location.hash){ setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 400); }
-})();
 </script>
 </body>
 </html>
