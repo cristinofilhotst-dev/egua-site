@@ -155,9 +155,9 @@ form.addEventListener('submit',e=>{e.preventDefault();const ruim=Object.keys(REG
  r.innerHTML='<h2>Falta só enviar.</h2><p>Teu e-mail deve abrir com o texto pronto. Não abriu? <a>Tenta de novo</a> ou copia daqui e manda pra contato@eguama.com.br:</p><p class="copia"></p>';r.querySelector('a').href=link;r.querySelector('.copia').textContent=linhas;r.querySelector('.copia').style.whiteSpace='pre-line';location.href=link;r.focus()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-bairro]');if(a&&form.hidden===false)campo('bairro').value=a.dataset.bairro});
 /* rotas: #inicio, #pauta-<id>, #bairro-<id>, #conecta-<id> */
-const TIT={promessas:'Prometeu, tá anotado',explorar:'Explorar São Luís',pautas:'Pautas',bairros:'Meu Bairro',conecta:'Conecta',participar:'Mandar uma pauta',videos:'Vídeos',loja:'Loja','quem-somos':'Quem somos',correcoes:'Correções',privacidade:'Privacidade',anuncie:'Anuncie'};
+const TIT={promessas:'Prometeu, tá anotado',explorar:'Explorar São Luís',pautas:'Pautas',bairros:'Meu Bairro',conecta:'Conecta',participar:'Mandar uma pauta',videos:'Égua TV',empresa:'Pra tua empresa',loja:'Loja','quem-somos':'Quem somos',correcoes:'Correções',privacidade:'Privacidade',anuncie:'Anuncie'};
 const rolagem={};let atual=null;
-function rota(primeira){let h=location.hash.slice(1);h={mandar:'participar',canal:'videos','faz-a-conta':'pauta-orcamento-2027',conheca:'quem-somos'}[h]||h;if(h==='conteudo')return;const[,g,id]=h.match(/^(pauta|bairro|conecta|explorar)-(.+)$/)||[];let v='inicio',t='',o;
+function rota(primeira){let h=location.hash.slice(1);h={mandar:'participar',canal:'videos','faz-a-conta':'pauta-orcamento-2027',conheca:'quem-somos'}[h]||h;const frente=(h.match(/^empresa-(studio|inteligencia|midia|conecta)$/)||[])[1]||'studio';if(h.startsWith('empresa-'))h='empresa';if(h==='conteudo')return;const[,g,id]=h.match(/^(pauta|bairro|conecta|explorar)-(.+)$/)||[];let v='inicio',t='',o;
  if(g==='pauta'&&(o=pauta(id))){v='pauta';abrePauta(o);t=o.titulo}
  else if(g==='bairro'&&(o=lugar(id))){v='bairro';abreBairro(o);t=o.nome}
  else if(g==='explorar'&&(o=lugar(id))){v='explorar';t='Explorar São Luís'}
@@ -168,6 +168,7 @@ function rota(primeira){let h=location.hash.slice(1);h={mandar:'participar',cana
  document.title=t?t+' | ÉGUA!':'ÉGUA! São Luís além das manchetes';
  const dona={pauta:'pautas',bairro:'bairros'}[v]||v;$$('.topo nav a,.barra a').forEach(a=>a.getAttribute('href')==='#'+dona?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='conecta'){filtro($('#f-conecta'),'Tô procurando',[['Tudo','qualquer coisa boa'],['Vaga','vaga'],['Curso','curso'],['Evento','evento']],conecta);conecta('Tudo')}
+ if(v==='empresa'){filtro($('#f-empresa'),'Eu quero',Object.entries(FRENTES).map(([k,f])=>[k,f.quero]),servicos);$('#s-f-empresa').value=frente;servicos(frente);$('#quero-raio').href=escrever('Quero o Raio-X do meu negócio','Meu nome:\nMeu negócio:\n@ do Insta:\n')}
  if(v==='promessas'){filtro($('#f-promessas'),'Me mostra',[['tudo','tudo que tem data'],['nao','o que passou do prazo'],['vem','o que ainda dá tempo'],['ok','o que já entregaram'],['Saúde','saúde'],['Educação','escola e creche'],['Obras','obra'],['Esporte','esporte']],promessas);promessas('tudo')}
  if(v==='pautas'){filtro($('#f-pautas'),'Me mostra',[['Todas','todas as pautas'],...SERIES.filter(x=>PAUTAS.some(p=>p.serie===x)).map(x=>[x,x])],pautas);pautas('Todas')}
  atual=h||'inicio';
