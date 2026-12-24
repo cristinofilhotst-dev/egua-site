@@ -1,15 +1,27 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-24',HORA='13h33'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-24',HORA='16h41'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
-const EDICAO={manchete:'food-park-joao-de-deus',notas:['natal-abre-fecha','alerta-natal']};
+const EDICAO={manchete:'rota-cuxa-jucara',notas:['alerta-natal','virada-praia-grande']};
 /* Fiscaliza: certo é o que tem fonte lida, falta é o que ninguém respondeu, volta é o dia em que a gente confere de novo (sem data, não aparece). */
 const FISCALIZA=[
 {pauta:'greve-semiurbano',titulo:'Os ônibus voltaram. E o subsídio atrasado, sai quando?',certo:'A greve acabou em 24/12, depois que as empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',falta:'O que o Governo do Estado diz sobre os R$ 9,2 milhões de subsídio que as empresas cobram. A Justiça deu 48 horas pra ele explicar.',volta:'2026-12-26',fonte:['O Imparcial, 24/12, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/']},
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
+{id:'rota-cuxa-jucara',tema:'Cultura',data:'2026-12-24',hora:'14h',lugar:'Maracanã e Cajupari',bairros:['maracana','cajupari'],
+ titulo:'Tem uma rota do cuxá e da juçara na zona rural. Quando abre?',
+ fina:'A Prefeitura e o Sebrae testaram o passeio com agentes de turismo. Falta dizer data, preço e como marcar.',
+ pontos:[['Onde','Maracanã, da juçara, e Cajupari, do cuxá'],['O que tem','Juçaral, trilha, horta de vinagreira, criação de peixe, mel e comida feita na hora'],['Falta','Data de abertura, preço e contato pra marcar']],
+ texto:[['fato','O teste foi num sábado, 12 de dezembro, com agentes, guias e imprensa. A Prefeitura publicou o balanço hoje.'],['fato','Mauro Sérgio Sousa, de Cajupari, contou ao Sebrae que quer viver só da própria chácara.'],['proposta','Abrir com agenda pública, preço na tela e telefone das próprias comunidades, pra o dinheiro do passeio ficar lá.']],
+ fontes:[['Prefeitura de São Luís, 24/12/2026, 14h','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3994/prefeitura-de-sao-luis-realizou-famtour-e-press-trip-rota-rural-cuxa-com-jucara-nas-comunidades-das-areas-rurais-maracana-e-cajupari'],['Agência Sebrae, 14/12/2026','https://ma.agenciasebrae.com.br/cultura-empreendedora/comunidades-rurais-de-sao-luis-transformam-sabores-e-tradicoes-em-novo-roteiro-turistico/']],pergunta:'Tu faria esse passeio?'},
+{id:'virada-praia-grande',tema:'Cultura',data:'2026-12-18',hora:'12h27',vale:'2027-01-01',lugar:'Praia Grande',bairros:['centro'],
+ titulo:'A Virada da Prefeitura é na Praia Grande, de graça',
+ fina:'São três dias de show, de 30 de dezembro a 1º de janeiro, na Cidade da Alegria.',
+ pontos:[['Quarta, 30','Theuzinho e Thiago Aquino'],['Quinta, 31','Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e fogos'],['Sexta, 1º','Jegue Folia e Bicho Terra'],['Falta','Horário dos shows e plano de ônibus e trânsito']],
+ texto:[['fato','A gente procurou e ainda não achou o horário dos shows nem o esquema de ônibus pra madrugada.'],['p','Quanto custa a festa: <a href="/materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/">a gente já fez essa conta</a>.']],
+ fontes:[['Imirante, 18/12/2026, 12h27','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro']],pergunta:'Como tu volta pra casa depois dos fogos?'},
 {id:'food-park-joao-de-deus',tema:'Obras',data:'2026-12-23',hora:'8h30',lugar:'João de Deus',bairros:['joao-de-deus'],
  titulo:'João de Deus ganhou praça e espaço pra sete bancas de comida',
  fina:'A Prefeitura entregou o Food Park Panelas que Brilham no dia 22, no antigo retorno da Forquilha.',
@@ -89,6 +101,7 @@ const GENTE=[
 ];
 /* Bairros que ganharam história agora */
 Object.assign(HIST,{
+ 'cajupari':{tema:'cultura',fala:'O cuxá do Cajupari pode virar passeio.',texto:'A comunidade planta vinagreira, cria peixe e faz mel. Entrou numa rota de turismo com o Maracanã, testada em dezembro e ainda sem data pra abrir.',pauta:'rota-cuxa-jucara',fonte:['Prefeitura de São Luís, 24/12/2026','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3994/prefeitura-de-sao-luis-realizou-famtour-e-press-trip-rota-rural-cuxa-com-jucara-nas-comunidades-das-areas-rurais-maracana-e-cajupari'],pede:'Quem faz o melhor cuxá daí?'},
  'lira':{tema:'cuidado',fala:'Moradores do Lira receberam o título da casa.',texto:'A Prefeitura entregou 160 títulos de propriedade em 18 de dezembro, no Lira e no Codozinho.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'A tua casa já tem título?'},
  'codozinho':{tema:'cuidado',fala:'O Codozinho entrou na primeira leva de títulos.',texto:'São 160 títulos de propriedade da Prefeitura, divididos com o Lira. Foi em 18 de dezembro.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'Quantos anos tu esperou?'},
  'turu':{tema:'cuidado',fala:'O posto do Turu ficou 178 dias em obra.',texto:'O Centro de Saúde Djalma Marques reabriu em 27 de outubro. A reforma custou R$ 2,6 milhões.',fonte:['Jorge Aragão, 27/10/2026','https://blogdojorgearagao.com/2026/10/27/esmenia-entrega-mais-um-centro-de-saude-reformado-em-sao-luis/'],pede:'Como tá o atendimento?'},
