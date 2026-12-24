@@ -1,28 +1,40 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-23',HORA='17h17'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-24',HORA='13h33'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
-const EDICAO={manchete:'natal-abre-fecha',notas:['terminais-prazo','maranhense-2027']};
+const EDICAO={manchete:'food-park-joao-de-deus',notas:['natal-abre-fecha','alerta-natal']};
 /* Fiscaliza: certo é o que tem fonte lida, falta é o que ninguém respondeu, volta é o dia em que a gente confere de novo (sem data, não aparece). */
 const FISCALIZA=[
-{pauta:'greve-semiurbano',titulo:'Ônibus em São Luís: quando o serviço volta ao normal?',certo:'Sete empresas pararam na manhã de 23/12, com cerca de 85 linhas afetadas. Os rodoviários cobram o adiantamento de dezembro, que vencia no dia 20.',falta:'O dia da volta. E o que o Governo do Estado diz sobre os R$ 10 milhões de subsídio que as empresas cobram.',volta:'2026-12-24',fonte:['O Imparcial, 23/12, 8h51','https://oimparcial.com.br/transito/2026/12/paralisacao-de-onibus-afeta-cerca-de-85-linhas-na-grande-sao-luis/']},
-{pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',certo:'A entrega passou de 25/11/2026 pra 25/05/2027.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
+{pauta:'greve-semiurbano',titulo:'Os ônibus voltaram. E o subsídio atrasado, sai quando?',certo:'A greve acabou em 24/12, depois que as empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',falta:'O que o Governo do Estado diz sobre os R$ 9,2 milhões de subsídio que as empresas cobram. A Justiça deu 48 horas pra ele explicar.',volta:'2026-12-26',fonte:['O Imparcial, 24/12, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/']},
+{pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
-{id:'natal-abre-fecha',tema:'Serviço',data:'2026-12-23',hora:'14h13',vale:'2026-12-24',lugar:'São Luís',bairros:[],
- titulo:'Véspera de Natal: banco só até as 11h, shopping até as 18h',
- fina:'Na sexta, dia 25, banco e loja não abrem. Quem deixou pra última hora tem a quinta.',
+{id:'food-park-joao-de-deus',tema:'Obras',data:'2026-12-23',hora:'8h30',lugar:'João de Deus',bairros:['joao-de-deus'],
+ titulo:'João de Deus ganhou praça e espaço pra sete bancas de comida',
+ fina:'A Prefeitura entregou o Food Park Panelas que Brilham no dia 22, no antigo retorno da Forquilha.',
+ pontos:[['Custou','R$ 570.591,14'],['Tem','Sete espaços de alimentação, parquinho, aparelhos de ginástica e banheiros'],['Levou','Menos de três meses, segundo a Prefeitura']],
+ texto:[['fato','Os comerciantes trabalham naquele ponto há quase três décadas. Maria Francisca Pereira diz que está lá há 28 anos.'],['fato','A Prefeitura informou que o bairro tem mais duas obras em andamento: a ampliação do posto de saúde e a creche de tempo integral.'],['p','A creche foi prometida pra fevereiro de 2027. A gente está acompanhando.']],
+ fontes:[['Prefeitura de São Luís, 23/12/2026, 8h30','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3992/prefeitura-de-sao-luis-entrega-food-park-panelas-que-brilham-e-nova-praca-no-bairro-joao-de-deus']],pergunta:'Qual panela tu recomenda?'},
+{id:'alerta-natal',tema:'Serviço',data:'2026-12-23',hora:'14h18',vale:'2026-12-25',lugar:'São Luís',bairros:[],
+ titulo:'Natal com alerta de chuva forte e vento em São Luís',
+ fina:'O aviso do Inmet é amarelo, o mais baixo da escala, e vale por toda a sexta, dia 25.',
+ pontos:[['Quando','Sexta, 25/12, o dia todo'],['Chuva','De 20 a 30 mm por hora, ou até 50 mm no dia'],['Vento','De 40 a 60 km/h'],['Precisou','Defesa Civil 199, Bombeiros 193']],
+ texto:[['fato','O alerta cobre os 217 municípios do Maranhão. É previsão: pode chover menos do que isso.'],['fato','O Inmet pede pra não se abrigar debaixo de árvore e não estacionar perto de torre e placa.']],
+ fontes:[['O Imparcial, 23/12/2026, 14h18','https://oimparcial.com.br/cidades/2026/12/inmet-alerta-tempestade-maranhao-natal/']],pergunta:'Tua rua alaga quando chove?'},
+{id:'natal-abre-fecha',tema:'Serviço',data:'2026-12-23',hora:'14h13',vale:'2026-12-25',lugar:'São Luís',bairros:[],
+ titulo:'Natal: loja e banco fecham, praça de alimentação abre',
+ fina:'No dia 25, das 12h às 22h, no São Luís Shopping e no Rio Anil. No dia 24, os dois fecham às 18h.',
  pontos:[['Bancos, dia 24','Das 9h às 11h'],['São Luís Shopping e Rio Anil, dia 24','Das 9h às 18h'],['Equatorial, dia 24','Das 8h às 12h']],
  texto:[['fato','No dia 25, as praças de alimentação do São Luís Shopping e do Rio Anil abrem das 12h às 22h. As lojas ficam fechadas.'],['fato','Os bancos também não atendem em 31 de dezembro e 1º de janeiro. A volta é na segunda, 4 de janeiro. O Pix funciona todo dia.'],['fato','Conta de consumo que vence em 25 de dezembro, 31 de dezembro ou 1º de janeiro pode ser paga no dia útil seguinte, sem acréscimo. Imposto tem que ser pago antes.'],['p','A unidade da Equatorial no Rio Anil Shopping atende das 10h às 14h no dia 24.']],
  fontes:[['O Imparcial, 23/12/2026, 14h13','https://oimparcial.com.br/sao-luis/cidades/2026/12/o-que-abre-e-fecha-natal-ano-novo-sao-luis/']],pergunta:'Achou porta fechada?'},
-{id:'greve-semiurbano',tema:'Transporte',data:'2026-12-23',vale:'2026-12-23',lugar:'Grande Ilha',bairros:['cidade-operaria','cidade-olimpica','jardim-sao-cristovao','sao-raimundo'],
- titulo:'Greve de ônibus: 85 linhas da Grande Ilha amanheceram afetadas',
- fina:'Sete empresas do semiurbano pararam. Na manhã desta quarta, só 30% dessa frota estava na rua.',
- pontos:[['Afetado','Transpremium, Marina, Zurick, Pelé, Tapajós, Taguatur e Inovare'],['Rodando','As linhas urbanas da capital'],['Até quando','Sem data pra acabar']],
- texto:[['fato','O sindicato dos rodoviários diz que as empresas não pagaram o adiantamento de dezembro, que vencia no dia 20.'],['fato','O sindicato das empresas diz que o Governo do Estado atrasou o subsídio de outubro e novembro.'],['p','Na terça, a Marina já tinha tirado cerca de 60 ônibus da rua, com efeito na Cidade Operária, na Cidade Olímpica, no Jardim São Cristóvão e no São Raimundo.']],
- fontes:[['Gilberto Léda, 23/12/2026','https://gilbertoleda.com.br/2026/12/23/greve-de-rodoviarios-afeta-85-linhas-e-deixa-70-da-frota-semiurbana-parada-na-grande-sao-luis'],['Diário do Transporte, 23/12/2026','https://diariodotransporte.com.br/2026/12/23/greve-de-onibus-na-grande-sao-luis-ma-paralisa-veiculos-de-sete-empresas-nesta-quarta-feira-23/'],['Imirante, 22/12/2026','https://m.imirante.com/noticias/sao-luis/2026/12/22/greve-60-onibus-marina-luis-nesta-terca']],
- pergunta:'Tua linha passou hoje?'},
+{id:'greve-semiurbano',tema:'Transporte',data:'2026-12-24',hora:'11h33',vale:'2026-12-25',lugar:'Grande Ilha',bairros:['cidade-operaria','cidade-olimpica','jardim-sao-cristovao','sao-raimundo'],
+ titulo:'A greve de ônibus acabou na véspera de Natal',
+ fina:'As sete empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',
+ pontos:[['Parou','Na terça, 22, a Marina. Na quarta, 23, mais seis empresas'],['No pior momento','85 linhas afetadas e 30% da frota semiurbana na rua'],['Voltou','Na quinta, 24 de dezembro']],
+ texto:[['fato','O adiantamento de dezembro devia ter saído no dia 20. É o que diz a convenção coletiva.'],['fato','As empresas dizem que o Governo do Estado deve R$ 9,2 milhões de subsídio, de outubro e novembro. Também pedem reajuste do subsídio da Prefeitura.'],['fato','A Justiça do Trabalho deu 48 horas, em 23 de dezembro, pra o Governo explicar os repasses. Ainda não achamos a resposta.'],['p','Os rodoviários seguem pedindo a escala 5 por 2 e jornada menor.'],['proposta','Publicar todo mês, no mesmo lugar, quanto cada governo deve e quanto pagou às empresas de ônibus.']],
+ fontes:[['O Imparcial, 24/12/2026, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/'],['Imirante, 24/12/2026','https://imirante.com/noticias/sao-luis/2026/12/24/greve-parcial-onibus-chega-fim-apos-pagamento-rodoviarios-nesta-vespera-natal'],['Jornal Pequeno, 24/12/2026','https://jornalpequeno.com.br/2026/12/24/rodoviarios-encerram-paralisacao-apos-pagamento-de-atrasados-na-grande-sao-luis/'],['Imirante, 23/12/2026','https://imirante.com/noticias/sao-luis/2026/12/23/ipolitica-justica-determina-circulacao-80-frota-semiurbana-48-horas-estado-explicar']],
+ pergunta:'Tua linha voltou?'},
 {id:'terminais-prazo',tema:'Obras',data:'2026-12-22',hora:'16h55',lugar:'Cohab e Praia Grande',bairros:['cohab','centro'],
  titulo:'Terminais: a Justiça deu 30 dias pros consertos urgentes',
  fina:'O Tribunal de Contas vistoriou quatro dos cinco terminais. O da Cohab é o que mais preocupa.',
@@ -51,7 +63,7 @@ const NOTICIAS=[
 ];
 /* Promessa com data. ordem: quando a obra foi autorizada. prazo: o dia prometido, ou a ordem mais o prazo em dias.
    entregue: só com notícia da entrega. checado: última vez que a gente procurou. */
-const PM='Prefeitura',GV='Governo do Estado',CK='2026-12-23';
+const PM='Prefeitura',GV='Governo do Estado',CK='2026-12-24';
 const PROMESSAS=[
 {id:'litoranea',nome:'Nova Litorânea',lugar:'Olho d’Água',bairro:'olho-d-agua',orgao:GV,tema:'Obras',ordem:'2025-06-04',prazo:'2026-12-12',valor:'mais de R$ 300 milhões',pauta:'nova-litoranea',rot:'Anunciada',estado:'Adiada, sem data nova',fala:'A Nova Litorânea foi adiada. Sem data nova.',fonte:['Marco Aurélio D’Eça, 01/12/2026','https://www.marcoaureliodeca.com.br/2026/12/01/brandao-adia-inauguracao-de-novo-trecho-da-litoranea']},
 {id:'praca-angelim',nome:'Praça e food park',lugar:'Angelim',bairro:'angelim',orgao:PM,tema:'Obras',ordem:'2026-09-23',prazo:'2026-12-22',dias:90,valor:'R$ 595 mil',fala:'A praça do Angelim era pra 22 de dezembro.',fonte:['O Maranhense','https://omaranhense.com/prefeitura-de-sao-luis-construira-praca-e-food-park-no-bairro-angelim/']},
@@ -77,6 +89,8 @@ const GENTE=[
 ];
 /* Bairros que ganharam história agora */
 Object.assign(HIST,{
+ 'lira':{tema:'cuidado',fala:'Moradores do Lira receberam o título da casa.',texto:'A Prefeitura entregou 160 títulos de propriedade em 18 de dezembro, no Lira e no Codozinho.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'A tua casa já tem título?'},
+ 'codozinho':{tema:'cuidado',fala:'O Codozinho entrou na primeira leva de títulos.',texto:'São 160 títulos de propriedade da Prefeitura, divididos com o Lira. Foi em 18 de dezembro.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'Quantos anos tu esperou?'},
  'turu':{tema:'cuidado',fala:'O posto do Turu ficou 178 dias em obra.',texto:'O Centro de Saúde Djalma Marques reabriu em 27 de outubro. A reforma custou R$ 2,6 milhões.',fonte:['Jorge Aragão, 27/10/2026','https://blogdojorgearagao.com/2026/10/27/esmenia-entrega-mais-um-centro-de-saude-reformado-em-sao-luis/'],pede:'Como tá o atendimento?'},
  'sao-raimundo':{tema:'cuidado',fala:'Um posto pra 17,5 mil pessoas.',texto:'O Centro de Saúde São Raimundo, no Itaqui-Bacanga, reabriu em 22 de julho, depois de 194 dias de obra.',fonte:['O Quarto Poder, 22/07/2026','https://oquartopoder.com/centro-de-saude-sao-raimundo-e-entregue-totalmente-requalificado-em-sao-luis/'],pede:'Tem médico todo dia?'},
  'ipem-sao-cristovao':{tema:'cuidado',fala:'O posto do Ipem São Cristóvão reabriu.',texto:'A Prefeitura entregou o Centro de Saúde em 11 de fevereiro de 2026.',fonte:['Prefeitura de São Luís','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3506/prefeitura-de-sao-luis-entrega-centro-de-saude-ipem-sao-cristovao/'],pede:'O que melhorou?'},
