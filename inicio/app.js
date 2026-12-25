@@ -36,12 +36,14 @@ const NOT=[...NOTICIAS].sort((a,b)=>b.data.localeCompare(a.data));
 const usa=[EDICAO.manchete,...EDICAO.notas].map(acha).filter(serve);for(const n of NOT)if(usa.length<3&&serve(n)&&!usa.includes(n))usa.push(n);
 const [m,...ns]=usa.slice(0,3),dh=d=>`${d.slice(8)}/${d.slice(5,7)}`,de=n=>`<p class="meta"><time datetime="${n.data}">${dh(n.data)}${n.hora?`, ${n.hora}`:''}</time>, ${lig([n.fontes[0][0].split(',')[0],n.fontes[0][1]])}</p>`;
 $('#v-inicio .ed-hora').innerHTML=`Atualizado em <time datetime="${ATUALIZADO}T${HORA.replace('h',':').padStart(5,'0')}">${dh(ATUALIZADO)}, às ${HORA}</time>`;
-$('#manchete').innerHTML=`<h2><a href="#pauta-${m.id}">${ex(m.titulo)}</a></h2><p class="ed-f">${m.fina}</p>${de(m)}`;
+$('#manchete').innerHTML=`<h2><a href="#pauta-${m.id}">${ex(m.titulo)}</a></h2>${de(m)}`;
 $('#notas').innerHTML=ns.map(n=>`<li><h2><a href="#pauta-${n.id}">${ex(n.titulo)}</a></h2>${de(n)}</li>`).join('');
 $('#fis').innerHTML=FISCALIZA.map(f=>`<article class="fz"><h3><a href="#pauta-${f.pauta}">${ex(f.titulo)}</a></h3><dl><div class="certo"><dt>Confirmado</dt><dd>${f.certo}</dd></div><div class="resta"><dt>Falta responder</dt><dd>${f.falta}</dd></div></dl><p class="meta">${f.volta>=hoje()?`<b>A gente volta em <time datetime="${f.volta}">${dh(f.volta)}${f.volta.slice(0,4)!==hoje().slice(0,4)?'/'+f.volta.slice(0,4):''}</time></b> `:''}Fonte: ${lig(f.fonte)}</p></article>`).join('');
+$('#olho-b').innerHTML=[...PR].sort((a,b)=>sit(a).o-sit(b).o).map(p=>`<i class="${sit(p).k}"></i>`).join('');$('#olho-n').textContent=`${venc} de ${PR.length} obras já passaram do prazo`;
+$('#olho-f').innerHTML=FISCALIZA.map(f=>`<li><h3><a href="#pauta-${f.pauta}">${ex(f.curto||f.titulo)}</a></h3>${f.volta>=hoje()?`<p>A gente volta em ${dh(f.volta)}${f.volta.slice(0,4)!==hoje().slice(0,4)?'/'+f.volta.slice(0,4):''}</p>`:''}</li>`).join('');
 $('#prometeu-n').textContent=`${PR.length} obras com data. ${venc} já passaram do prazo.`;
 $('#prometeu').innerHTML=PR.filter(p=>sit(p).k==='nao').slice(0,3).concat(PR.filter(p=>sit(p).k==='vem').slice(0,2),PR.filter(p=>sit(p).k==='ok').slice(0,1)).map(p=>promessa(p)).join('');
-$('#gente').innerHTML=GENTE.map(g=>`<li><h3>${ex(g.nome)}</h3><p class="onde"><a href="#bairro-${g.bairro}">${g.lugar}</a></p><p>${g.texto}</p><p class="meta">Fonte: ${lig(g.fonte)}</p></li>`).join('')+`<li class="falta-g"><h3>E tu, conhece quem?</h3><p>Costureira, mestre, professora, vizinho que resolve. Diz o nome e por que a cidade precisa conhecer.</p><a class="bt" href="#participar">Indicar alguém</a></li>`;
+$('#gente').innerHTML=GENTE.map(g=>`<li><details class="gt"><summary><h3>${ex(g.nome)}</h3><span class="onde">${g.lugar}</span></summary><p>${g.texto}</p><p class="meta"><a href="#bairro-${g.bairro}">Ver o bairro</a>. Fonte: ${lig(g.fonte)}</p></details></li>`).join('')+`<li class="falta-g"><h3>E tu, conhece quem?</h3><a class="bt" href="#participar">Indicar alguém</a></li>`;
 $$('.atual').forEach(e=>e.textContent=`Conferido em ${porExtenso(ATUALIZADO)}, às ${HORA}. Toda notícia leva a fonte.`)}
 /* promessa acende o bairro no mapa e na página dele */
 for(const p of PR){const o=lugar(p.bairro);if(o&&!o.h&&p.fala)o.h={tema:'obra',fala:p.fala,texto:`${p.nome}, ${p.orgao}${p.valor?', '+p.valor:''}. ${sit(p).t}.${sit(p).k==='nao'&&!p.estado?' Não achamos notícia da entrega.':''}${p.nota?' '+p.nota:''}`,fonte:p.fonte,pauta:p.pauta,pede:p.entregue?'Ficou boa?':'Como tá a obra hoje?'}}
@@ -49,7 +51,7 @@ function promessas(t){$('#l-promessas').innerHTML=PR.filter(p=>t==='tudo'||(/^(o
 /* bairros: busca e nomes correndo como frase */
 const grandes=LUGARES.filter(o=>!o.c&&(o.h||o.q>9000)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
 const corre=l=>l.map(o=>`<a href="#bairro-${o.id}">${ex(o.nome)}</a>`).join(', ');
-$('#nomes-home').innerHTML=corre(LUGARES.filter(o=>o.h&&o.q))+`. Outros ${LUGARES.filter(o=>!o.c&&!o.h).length} lugares de São Luís ainda não têm história aqui. O teu é um deles? <a href="#participar">Conta a primeira</a>.`;
+{const novos=[...new Set([...NOT.flatMap(n=>n.bairros),...PR.map(p=>p.bairro)])].map(lugar).filter(o=>o&&!o.c).slice(0,9);$('#nomes-home').innerHTML=corre(novos)+'.'}
 $('#nomes-todos').innerHTML=corre(grandes)+'. Teu bairro não apareceu? Escreve o nome ali em cima.';
 $('#nota-n').textContent=`São ${mil(LUGARES.length)} nomes: aproxima pra ver os menores.`;
 $('#lista-bairros').innerHTML=[...new Set(LUGARES.map(o=>o.nome))].sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">`).join('');
@@ -73,7 +75,7 @@ const vigentes=ordem.filter(o=>aberta(o)&&!o.demo&&o.onde&&o.link);$('#conecta-h
 function filtro(cx,rotulo,ops,f){const id='s-'+cx.id;cx.innerHTML=`<label for="${id}">${rotulo}</label> <select id="${id}">${ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;cx.querySelector('select').onchange=e=>f(e.target.value)}
 function conecta(t){$('#l-conecta').innerHTML=vigentes.filter(o=>t==='Tudo'||o.tipo===t).map(o=>op(o,'h2')).join('')||'<p>Nada aberto assim hoje. Só entra o que tem prazo, local e link de quem abriu.</p>'}
 /* pautas */
-const item=p=>`<li${p.foto?'':' class="sf"'}><a href="#pauta-${p.id}">${imagem(p,'(min-width:900px) 24vw, 40vw')}<div><h2>${ex(p.titulo)}</h2><p>${p.fina}</p>${meta(p)}</div></a></li>`;
+const item=p=>`<li${p.foto?'':' class="sf"'}><a href="#pauta-${p.id}">${imagem(p,'(min-width:900px) 24vw, 40vw')}<div><h2>${ex(p.titulo)}</h2>${meta(p)}</div></a></li>`;
 const puxa=p=>`<article class="puxa${p.foto?'':' sf'}"><a href="#pauta-${p.id}">${imagem(p,'(min-width:900px) 60vw, 100vw')}<div><h2>${ex(p.titulo)}</h2><p>${p.fina}</p>${meta(p)}</div></a></article>`;
 const nada=(t,b)=>`<div class="vazio-est"><p>${t}</p><a class="bt" href="#participar" ${b?`data-bairro="${b}"`:''}>Sugerir a primeira</a></div>`;
 const TODAS=[...NOT.map(n=>pauta(n.id)),...PAUTAS.filter(p=>!p.noticia)].sort((a,b)=>b.data.localeCompare(a.data));
@@ -99,7 +101,7 @@ function acompanha(a){const T=d=>Date.parse(d),L=1160,x=d=>+(20+(T(d)-T(a.comeco
 <div class="acomp-h"><div><h3>O que a gente vai perguntar</h3><ul class="perg">${a.perguntas.map(q=>`<li>${q}</li>`).join('')}</ul></div><div><h3>O que já saiu</h3><ol class="diario">${a.diario.map(([d,t,k])=>`<li><time datetime="${d}">${diaMes(d)}</time><p>${t}${k?` <span>${lig(k)}</span>`:''}</p></li>`).join('')}</ol></div></div></section>`}
 function abrePauta(p){const f=p.acompanha?'':p.foto;$('#v-pauta').innerHTML=`<a class="volta" href="#pautas">Todas as pautas</a><h1 tabindex="-1">${p.titulo}</h1><p class="fina">${p.fina}</p><p class="meta"><b>${p.serie}</b><span>Redação ÉGUA!</span><time datetime="${p.data}">${porExtenso(p.data)}</time><span>${p.lugar}</span></p>${p.pontos?`<dl class="pts">${p.pontos.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
 ${f?`<figure class="foto">${foto(p.foto,'100vw').replace('loading="lazy" ','')}<figcaption class="cr">${p.legenda||'Desenho ilustrativo. O tracejado é o que falta.'}</figcaption></figure>`:''}
-${p.acompanha?acompanha(p.acompanha):''}<div class="corpo-m">${p.texto.map(bloco).join('')}</div>
+${p.acompanha?acompanha(p.acompanha):''}${(()=>{const v=p.pontos||p.texto.length<3?0:p.texto[0][0]==='h'?2:1,a=p.pontos||p.texto.length>2;return a?`${v?`<div class="corpo-m">${p.texto.slice(0,v).map(bloco).join('')}</div>`:''}<details class="ler"><summary>Ler a história toda</summary><div class="corpo-m">${p.texto.slice(v).map(bloco).join('')}</div></details>`:`<div class="corpo-m">${p.texto.map(bloco).join('')}</div>`})()}
 <div class="apoio"><div id="fontes"><h2>Fontes</h2><ul>${p.fontes.map(k=>`<li>${lig(k)}</li>`).join('')}</ul></div>${p.metodo?`<div><h2>Como a gente fez a conta</h2><p>${p.metodo}</p></div>`:''}<div><h2>Correções</h2><p>Nenhuma até agora. <a href="#correcoes">Achou um erro?</a></p></div></div>
 <div class="agir"><h2>${p.acao[0]}</h2><a class="bt" href="${p.acao[2]}" ${p.lugar!=='São Luís'?`data-bairro="${p.lugar}"`:''}>${p.acao[1]}</a></div>`}
 /* bairro: todo nome da ilha tem a sua página */
@@ -125,7 +127,7 @@ $('.ctl').onclick=e=>{const c=e.target.dataset.cam;if(c)({mais:()=>toda.zoom(1.6
 function abreCena(o){toda??=Ilha($('#ilha-toda'),{movel:true,aoEscolher:escolhe,quadro:(W,H)=>({l:8,r:W-8,t:8,b:H-8})});if(o)escolhe(o)}
 /* abertura: três fotos que andam de lado; o que falta em cada uma, em tracejado, abre a história */
 const cap=$('#abre'),cenas=$$('.cena-r'),abas=$$('#abas [data-i]'),pausa=$('#pausa'),TEMPO=7000;
-new IntersectionObserver(([e])=>document.body.classList.toggle('desceu',!e.isIntersecting),{rootMargin:'-90px 0px 0px'}).observe($('.abre-t'));
+
 let vez=0,andando=!matchMedia('(prefers-reduced-motion:reduce)').matches,relogio=null;
 const contando=()=>cap.classList.contains('contando');
 const conto=(v,foco)=>{const c=cenas[vez],b=c.querySelector('.falta-b');cap.classList.toggle('contando',v);b.setAttribute('aria-expanded',v);
@@ -155,9 +157,9 @@ form.addEventListener('submit',e=>{e.preventDefault();const ruim=Object.keys(REG
  r.innerHTML='<h2>Falta só enviar.</h2><p>Teu e-mail deve abrir com o texto pronto. Não abriu? <a>Tenta de novo</a> ou copia daqui e manda pra contato@eguama.com.br:</p><p class="copia"></p>';r.querySelector('a').href=link;r.querySelector('.copia').textContent=linhas;r.querySelector('.copia').style.whiteSpace='pre-line';location.href=link;r.focus()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-bairro]');if(a&&form.hidden===false)campo('bairro').value=a.dataset.bairro});
 /* rotas: #inicio, #pauta-<id>, #bairro-<id>, #conecta-<id> */
-const TIT={promessas:'Prometeu, tá anotado',explorar:'Explorar São Luís',pautas:'Pautas',bairros:'Meu Bairro',conecta:'Conecta',participar:'Mandar uma pauta',videos:'Égua TV',empresa:'Pra tua empresa',loja:'Loja','quem-somos':'Quem somos',correcoes:'Correções',privacidade:'Privacidade',anuncie:'Anuncie'};
+const TIT={'de-olho':'De olho',promessas:'Prometeu, tá anotado',explorar:'Explorar São Luís',pautas:'Pautas',bairros:'Meu Bairro',conecta:'Conecta',participar:'Mandar uma pauta',videos:'Égua TV',empresa:'Pra tua empresa',loja:'Loja','quem-somos':'Quem somos',correcoes:'Correções',privacidade:'Privacidade',anuncie:'Anuncie'};
 const rolagem={};let atual=null;
-function rota(primeira){let h=location.hash.slice(1);h={mandar:'participar',canal:'videos','faz-a-conta':'pauta-orcamento-2027',conheca:'quem-somos'}[h]||h;const frente=(h.match(/^empresa-(studio|inteligencia|midia|conecta)$/)||[])[1]||'studio';if(h.startsWith('empresa-'))h='empresa';if(h==='conteudo')return;const[,g,id]=h.match(/^(pauta|bairro|conecta|explorar)-(.+)$/)||[];let v='inicio',t='',o;
+function rota(primeira){let h=location.hash.slice(1);h={mandar:'participar',canal:'videos',fiscaliza:'de-olho','faz-a-conta':'pauta-orcamento-2027',conheca:'quem-somos'}[h]||h;const frente=(h.match(/^empresa-(studio|inteligencia|midia|conecta)$/)||[])[1]||'studio';if(h.startsWith('empresa-'))h='empresa';if(h==='conteudo')return;const[,g,id]=h.match(/^(pauta|bairro|conecta|explorar)-(.+)$/)||[];let v='inicio',t='',o;
  if(g==='pauta'&&(o=pauta(id))){v='pauta';abrePauta(o);t=o.titulo}
  else if(g==='bairro'&&(o=lugar(id))){v='bairro';abreBairro(o);t=o.nome}
  else if(g==='explorar'&&(o=lugar(id))){v='explorar';t='Explorar São Luís'}
