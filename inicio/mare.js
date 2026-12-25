@@ -1,5 +1,5 @@
 /* Tábua de marés da Marinha, estação São Luís (Maranhão), hora local. Cada linha: dia, hora, altura em metros.
-   2026: conferida em dois sites que publicam a tábua da Marinha. 2027: PDF da Marinha. Acaba em 31/01/2027: antes disso, somar o mês seguinte. */
+   2026 e 2027: PDF da Marinha de cada ano, conferidos em 25/12/2026. Acaba em 31/01/2027: antes disso, somar o mês seguinte. */
 const MARE=`2026-12-25 0132 .11 0744 5.85 1353 .47 1957 6.10
 2026-12-26 0217 .07 0831 5.85 1440 .47 2046 6.04
 2026-12-27 0304 .13 0919 5.79 1523 .54 2136 5.89
@@ -37,4 +37,4 @@ const MARE=`2026-12-25 0132 .11 0744 5.85 1353 .47 1957 6.10
 2027-01-28 0501 .80 1108 5.43 1721 .97 2342 5.22
 2027-01-29 0549 1.19 1159 5.17 1817 1.28
 2027-01-30 0038 4.91 0644 1.56 1255 4.93 1927 1.53
-2027-01-31 0144 4.68 0753 1.84 1401 4.79 2047 1.62`,MARE_FONTE=["Marinha, tábua de São Luís","https://www.marinha.mil.br/chm/tabuas-de-mare-2027"];
+2027-01-31 0144 4.68 0753 1.84 1401 4.79 2047 1.62`,MARE_FONTE={2026:"https://www.marinha.mil.br/chm/tabuas-de-mare-6",2027:"https://www.marinha.mil.br/chm/tabuas-de-mare-2027"};

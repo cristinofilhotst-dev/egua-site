@@ -12,7 +12,7 @@ function mare(){const d=agora(),t=+d,h=d.getUTCHours(),i=pts.findIndex(p=>p[0]>t
  cais.style.setProperty('--n',n.toFixed(2));cais.style.setProperty('--x',prox[1]);cais.classList.toggle('noite',h>=18||h<6);cais.classList.toggle('sobe',prox[1]-n>1.9);
  $('#mare-c').textContent=diz;$('#cheia-t').textContent=`Enche até aqui às ${hm(prox[0])}`;
  cais.setAttribute('aria-label',`Desenho do cais com os casarões do Centro. ${diz}: ${metros(n)} metros às ${hm(t)}.`);
- nota.innerHTML=`<b>${hm(t)}, ${metros(n)} m.</b> ${seca?`Seca às ${hm(seca[0])}`:''}${prox&&prox!==seca?`${seca?', cheia':'Cheia'} às ${hm(prox[0])}`:''}. <a href="${MARE_FONTE[1]}">${MARE_FONTE[0]}</a>`}
+ nota.innerHTML=`<b>${hm(t)}, ${metros(n)} m.</b> ${seca?`Seca às ${hm(seca[0])}`:''}${prox&&prox!==seca?`${seca?', cheia':'Cheia'} às ${hm(prox[0])}`:''}. <a href="${MARE_FONTE[d.getUTCFullYear()]}">Marinha, tábua de ${d.getUTCFullYear()}</a>`}
 function dia(){const d=agora(),k=d.toISOString().slice(0,10),h=d.getUTCHours(),l=HOJE.filter(x=>x.de<=k&&k<=x.ate&&!(x.some&&k===x.ate&&h>=x.some));
  $('#bloco-dia').hidden=!l.length;$('.edicao').classList.toggle('so',!l.length);
  $('#hoje').innerHTML=l.map(x=>`<details class="dl"><summary><span>${x.nome}</span><b>${x.diz}</b></summary><div><p>${x.mais}</p><p class="meta">${x.pauta?`<a href="#pauta-${x.pauta}">Abrir a notícia</a>. `:''}Fonte: <a href="${x.fonte[1]}">${x.fonte[0]}</a></p></div></details>`).join('')}
