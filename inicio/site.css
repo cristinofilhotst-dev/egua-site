@@ -338,3 +338,29 @@ body:not(.na-capa) .pe-logo svg{width:170px}
 /* chamada do Placar: botão apoiado na linha do Fiscaliza */
 .ed-cab .bt{--f:var(--amarelo);--t:var(--preto);--h:var(--azul);--th:#fff;min-height:44px;padding:8px 26px 8px 16px;font-size:16px;align-self:flex-end;margin:-22px 0 -12px}
 @media(max-width:379px){.ed-cab .bt{font-size:15px;padding:8px 20px 8px 10px}.ed-fis .ed-cab{column-gap:10px}}@media(min-width:900px){.ed-cab{min-height:47px}}
+
+/* a cidade agora: casarões, cais e a água na altura da maré desta hora */
+.agora{padding-top:14px}.ag-c{padding:0 var(--m);display:flex;align-items:baseline;justify-content:space-between;gap:2px 18px}#v-inicio .ag-c h1{font-size:clamp(38px,4.4vw,68px);letter-spacing:-.055em;line-height:1;font-weight:800}.ag-c p{font-size:clamp(17px,1.5vw,22px);font-weight:600}
+.cais{--u:13px;--b:26px;--c:124px;position:relative;height:calc(var(--c) + var(--u)*6.7 + var(--b));margin-top:12px;overflow:hidden}
+.casas{position:absolute;inset:0 0 auto;height:var(--c);background:url(img/casas.svg) 50% 100%/auto 100% repeat-x}.noite .casas{background-image:url(img/casas-noite.svg)}
+.muro{position:absolute;inset:var(--c) 0 0;border-top:6px solid var(--preto)}
+.agua{position:absolute;inset:auto 0 0;height:calc(var(--b) + var(--u)*var(--n));background:var(--azul);border-top:3px solid var(--preto);transition:height 1.6s cubic-bezier(.16,1,.3,1)}
+.agua img{position:absolute;right:22%;bottom:calc(100% - 9px);width:62px}
+.cheia{display:none;position:absolute;inset:auto 0 calc(var(--b) + var(--u)*var(--x));border-top:3px dashed var(--preto)}.sobe .cheia{display:block}.cheia span{position:absolute;left:var(--m);top:5px;font-size:13px;font-weight:650;line-height:1.2}
+.mare-c{position:absolute;left:var(--m);bottom:14px;z-index:1}.mare-c span{display:inline-block;background:var(--amarelo);font-weight:800;font-size:clamp(20px,2vw,30px);letter-spacing:-.04em;line-height:1;padding:.5em .95em .55em .6em;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}
+.mare-n{padding:9px var(--m) 0;font-size:14px;line-height:1.4;color:var(--cinza)}.mare-n b{color:var(--preto)}
+@media(min-width:900px){.cais{--u:21px;--b:44px;--c:196px}.agua img{width:104px;right:26%}.cheia span{font-size:15px}.mare-c{bottom:22px}}
+#v-inicio .edicao{padding-top:14px;padding-bottom:64px;gap:44px}
+.dl{border-bottom:1px solid var(--fio)}.dl:first-child{border-top:4px solid var(--preto)}.dl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;min-height:50px;padding:12px 30px 12px 0;position:relative}.dl summary::-webkit-details-marker{display:none}.dl summary::after{content:"+";position:absolute;right:2px;top:7px;font-size:26px;font-weight:500;line-height:1.2}.dl[open] summary::after{content:"\2212"}
+.dl summary span{font-size:16px;color:var(--cinza);font-weight:600}.dl summary b{font-size:19px;letter-spacing:-.03em;line-height:1.16;font-weight:750}.dl>div{padding:0 0 18px 102px;font-size:16px;line-height:1.4}.dl .meta{margin-top:6px}
+#v-inicio .edicao .dl .meta a{text-decoration:underline}#v-inicio .ed-hoje #manchete h2{margin-top:18px}#v-inicio .ed-hoje #notas{margin-top:28px;padding-top:20px;border-top:1px solid var(--fio)}
+.olho{margin:0 var(--m) 76px}#v-inicio .olho .ed-cab h2{font-size:clamp(28px,2.4vw,38px)}.olho-g{display:grid;gap:30px;padding:24px 0 14px}.olho-n{text-decoration:none;display:block}.olho-n b{display:block;font-size:clamp(28px,3vw,46px);letter-spacing:-.05em;line-height:1;font-weight:800;margin-top:14px;max-width:11em;text-wrap:balance}
+.barras-o{display:flex;gap:5px;height:54px}.barras-o i{flex:1;box-sizing:border-box;border:3px solid var(--preto);transform:skewX(-9deg)}.barras-o .nao{background:var(--amarelo)}.barras-o .vem{border-style:dashed;border-width:2px}.barras-o .ok{background:var(--preto)}
+#olho-f{display:grid;gap:20px;align-content:start}#v-inicio #olho-f h3{font-size:clamp(22px,1.9vw,30px);letter-spacing:-.04em;line-height:1.08}#olho-f a{text-decoration:none}#olho-f p{font-size:15px;color:var(--cinza);margin-top:4px}
+.olho-p .ed-fis{margin-top:34px}.olho-p .fz h3{font-size:clamp(25px,2vw,33px);letter-spacing:-.045em;line-height:1.04;font-weight:800}.olho-p .ed-cab h2{font-size:clamp(25px,2vw,32px);font-weight:800;letter-spacing:-.045em}.olho-p a{text-decoration:none}.olho-p .meta a{text-decoration:underline}
+.gt summary{list-style:none;cursor:pointer;position:relative;padding-right:34px;min-height:48px}.gt summary::-webkit-details-marker{display:none}.gt summary::after{content:"+";position:absolute;right:4px;top:-4px;font-size:30px;font-weight:500;line-height:1.2}.gt[open] summary::after{content:"\2212"}.gt summary .onde{font-weight:600;color:var(--cinza)}.gt p{margin-top:10px}
+.ler{margin-top:26px;border-top:4px solid var(--preto)}.ler>summary{cursor:pointer;list-style:none;font-weight:750;font-size:22px;letter-spacing:-.03em;padding:14px 40px 14px 0;position:relative;max-width:62ch}.ler>summary::-webkit-details-marker{display:none}.ler>summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:32px;font-weight:500;line-height:1.1}.ler[open]>summary::after{content:"\2212"}
+@media(min-width:900px){#v-inicio .edicao{grid-template-columns:5fr 7fr;grid-template-areas:"d h";grid-template-rows:auto;gap:6%;padding-top:22px}.ed-dia{grid-area:d}#v-inicio .edicao.so{grid-template-columns:1fr;grid-template-areas:"h"}.olho-g{grid-template-columns:7fr 5fr;gap:7%}.olho{margin-bottom:104px}.olho-p .fz-g{display:grid}}
+@media(min-width:900px) and (max-width:1360px){.topo nav a[href="#quem-somos"]{display:none}}
+@media(min-width:900px) and (max-width:1120px){.topo nav a[href="#conecta"]{display:none}}
+@media(prefers-reduced-motion:reduce){.agua{transition:none}}
