@@ -1,19 +1,20 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-25',HORA='12h02'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-25',HORA='15h55'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
-const EDICAO={manchete:'rota-cuxa-jucara',notas:['food-park-joao-de-deus','virada-praia-grande']};
+const EDICAO={manchete:'lancha-alcantara',notas:['rota-cuxa-jucara','virada-praia-grande']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
    Foto só com uso liberado, com autor, data de quando foi feita e licença. Assunto daqui não repete em manchete nem notas. */
 const DESTAQUES=[
 {pauta:'camara-folha',de:'2026-12-25',ate:'2026-12-31',aba:'Câmara',titulo:'Em 2018, a Câmara prometeu abrir a folha. Em 2026, admitiu falhas',linha:'Em outubro, o portal mostrava 1.072 registros. O banco, 3.419 nomes. Estar na lista não prova irregularidade.',data:'21/12',fonte:['O Imparcial','https://oimparcial.com.br/sao-luis/politica/2026/12/camara-de-sao-luis-reconhece-falhas-e-anuncia-revisao-da-folha-apos-cobranca-judicial/'],foto:'camara',l:1280,a:854,alt:'Plenário da Câmara de São Luís cheio, com a mesa ao fundo e o brasão da cidade no centro.',cred:'Plenário em 02/02/2026. <a href="https://www.mpma.mp.br/mpma-participa-da-abertura-do-ano-legislativo-na-camara-de-vereadores/">Foto: Leonardo Mendonça/Câmara Municipal</a>'},
-{pauta:'greve-semiurbano',de:'2026-12-25',ate:'2026-12-31',aba:'Ônibus',titulo:'Os ônibus voltaram. E os R$\u00a09,2 milhões que as empresas cobram?',linha:'A Justiça deu 48 horas pro Governo do Estado explicar o subsídio atrasado. A gente ainda não achou a resposta.',data:'24/12',fonte:['O Imparcial','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/'],foto:'onibus',l:1150,a:740,alt:'Ônibus branco encostado na plataforma do Terminal da Praia Grande, com gente na fila.',cred:'Terminal da Praia Grande, foto de arquivo. <a href="https://agenciabrasil.ebc.com.br/geral/noticia/2026-03/apos-quatro-dias-greve-de-rodoviarios-de-sao-luis-chega-ao-fim">Foto: Honório Moreira/Prefeitura, via Agência Brasil</a>'},
+{pauta:'subsidio-onibus',de:'2026-12-25',ate:'2027-01-05',aba:'Ônibus',titulo:'A Justiça segurou o dinheiro a mais pros ônibus. A passagem fica em R$\u00a04,20',linha:'A Prefeitura ia pagar R$\u00a02,15 por passageiro. Segue em R$\u00a01,35, até a perícia dizer quanto é justo.',data:'25/12',fonte:['O Imparcial','https://oimparcial.com.br/noticias/2026/12/tjma-suspende-aumento-de-subsidio-ao-transporte-coletivo-e-mantem-tarifa-em-r-420-em-sao-luis/'],foto:'onibus',l:1150,a:740,alt:'Ônibus branco encostado na plataforma do Terminal da Praia Grande, com gente na fila.',cred:'Terminal da Praia Grande, foto de arquivo. <a href="https://agenciabrasil.ebc.com.br/geral/noticia/2026-03/apos-quatro-dias-greve-de-rodoviarios-de-sao-luis-chega-ao-fim">Foto: Honório Moreira/Prefeitura, via Agência Brasil</a>'},
 {pauta:'preto-real',de:'2026-12-25',ate:'2027-02-19',aba:'Preto Real',titulo:'Crianças e jovens do Cajueiro viraram reis e rainhas. Vai ver de graça',linha:'A exposição fica no Calhau até 19 de fevereiro, de segunda a sexta, das 8h às 15h.',data:'20/12',fonte:['Agência Brasil','https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/exposicao-fotografica-em-sao-luis-faz-homenagem-aos-imperios-africanos'],foto:'preto-real',l:1440,a:800,alt:'Parede vermelha com retratos grandes de crianças e jovens negros usando colares, joias e tecidos de reinos africanos.',cred:'Exposição Preto Real, 16/12/2026. <a href="https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/exposicao-fotografica-em-sao-luis-faz-homenagem-aos-imperios-africanos">Foto: MPMA/Divulgação, via Agência Brasil</a>'}
 ];
 /* A cidade no dia. Cada linha aparece de 'de' até 'ate' e some depois da hora 'some'. diz: até 6 palavras; mais: o que abre no toque. */
 const HOJE=[
-{de:'2026-12-25',ate:'2026-12-25',nome:'Chuva',diz:'Pode vir forte',mais:'O aviso do Inmet é amarelo e vale até o fim da sexta. Precisou, Defesa Civil 199 ou Bombeiros 193.',pauta:'alerta-natal',fonte:['O Imparcial, 23/12','https://oimparcial.com.br/cidades/2026/12/inmet-alerta-tempestade-maranhao-natal/']},
+{de:'2026-12-25',ate:'2026-12-25',nome:'Chuva',diz:'Pode vir forte',mais:'O aviso do Inmet é amarelo e vale até o fim da sexta. Precisou, Defesa Civil 199 ou Bombeiros 193.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/cidades/2026/12/inmet-alertas-fim-de-semana-maranhao/']},
+{de:'2026-12-26',ate:'2026-12-27',nome:'Chuva',diz:'Sem aviso pra capital',mais:'O Inmet deixou São Luís fora dos avisos de tempestade de sábado e domingo. Não quer dizer que não chove.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/cidades/2026/12/inmet-alertas-fim-de-semana-maranhao/']},
 {de:'2026-12-25',ate:'2026-12-25',some:22,nome:'Comércio',diz:'Só praça de alimentação',mais:'No Shopping da Ilha e no São Luís Shopping, das 12h às 22h. No Rio Anil, abre às 12h e pode fechar às 20h. Loja, banco, Mateus e Assaí não abrem.',fonte:['O Imparcial, 24/12','https://oimparcial.com.br/noticias/2026/12/vespera-de-natal-tem-horario-reduzido-em-shoppings-e-bancos-de-sao-luis/']},
 {de:'2026-12-25',ate:'2026-12-25',some:19,nome:'Missa',diz:'Na Sé, às 17h30',mais:'No Centro também tem no Carmo, às 17h, e nos Remédios, às 18h. No Monte Castelo, às 17h30. No Cohatrac, às 18h.',fonte:['O Imparcial, 24/12','https://oimparcial.com.br/sao-luis/cidades/2026/12/missas-natal-sao-luis/']},
 {de:'2026-12-25',ate:'2026-12-26',some:21,nome:'Sábado',diz:'Cantata na Sé, às 19h',mais:'De graça. É a cantata de Natal da Catedral, no Centro.',fonte:['O Imparcial, agenda','https://oimparcial.com.br/entretenimento-e-cultura/2026/12/agenda-cultural-confira-a-programacao-do-fim-de-semana-24-a-27-de-dezembro-na-grande-ilha/']},
@@ -28,6 +29,18 @@ const FISCALIZA=[
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',curto:'O elevado da Forquilha sai em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
+{id:'lancha-alcantara',tema:'Transporte',data:'2026-12-24',hora:'14h49',lugar:'Praia Grande',bairros:['centro'],
+ titulo:'Alcântara espera uma lancha. O Estado diz que não tem os R$\u00a012 milhões',
+ fina:'A compra foi autorizada em setembro. A lancha segue parada no porto de São Luís.',
+ pontos:[['Lancha','Maria Filipa, da Internacional Marítima'],['Custa','Quase R$ 12 milhões'],['Multa','Pode chegar a R$ 3 milhões'],['Falta','O dia em que a compra sai']],
+ texto:[['fato','O Ministério Público foi à Justiça no começo de 2026 cobrar melhoria na travessia, que sai do Cais da Praia Grande. A Justiça mandou bloquear o valor da lancha nas contas do Estado.'],['fato','A Secretaria de Planejamento respondeu, em dezembro, que pagar agora comprometeria salário, saúde e educação.'],['proposta','Publicar um calendário da compra e, até lá, a vistoria de cada barco que faz a travessia, num cartaz no cais.']],
+ fontes:[['O Imparcial, 24/12/2026, 14h49','https://oimparcial.com.br/alcantara/cidades/2026/12/governo-alega-dificuldades-para-concluir-compra-de-embarcacao-da-travessia-sao-luis-alcantara/'],['Agência Razão, 23/12/2026','https://www.agenciarazao.com.br/noticia/6460/noticias/governo-do-ma-alega-falta-de-recursos-para-comprar-embarcacao-que-faria-travessia-entre-sao-luis-e-alcantara.html']],pergunta:'Tu faz essa travessia? Como foi a última?'},
+{id:'subsidio-onibus',tema:'Transporte',data:'2026-12-25',hora:'13h24',lugar:'São Luís',bairros:[],
+ titulo:'A Justiça segurou o dinheiro a mais pros ônibus. A passagem fica em R$\u00a04,20',
+ fina:'O presidente do Tribunal de Justiça suspendeu, na noite de 24 de dezembro, o aumento do subsídio que a Prefeitura paga.',
+ pontos:[['A Prefeitura paga','R$ 1,35 por passageiro equivalente'],['Ia pagar','R$ 1,78 e, depois, R$ 2,15'],['Custaria','R$ 41,1 milhões a mais por ano, segundo a Prefeitura'],['Falta','A segunda perícia, que vai analisar as contas dos contratos']],
+ texto:[['fato','O aumento tinha sido mandado pela Justiça em 18 de dezembro. O desembargador Ricardo Duailibe entendeu que o valor só deve mudar depois da perícia nas contas.'],['fato','A decisão é provisória. As obras do terminal da Cohab continuam obrigatórias.'],['p','Este é o subsídio da Prefeitura. O atraso de R$ 9,2 milhões que as empresas cobram é do Governo do Estado, e <a href="#pauta-greve-semiurbano">é outra conta</a>.'],['proposta','Publicar a perícia inteira, com o custo de cada linha, antes de mudar qualquer valor.']],
+ fontes:[['O Imparcial, 25/12/2026, 13h24','https://oimparcial.com.br/noticias/2026/12/tjma-suspende-aumento-de-subsidio-ao-transporte-coletivo-e-mantem-tarifa-em-r-420-em-sao-luis/'],['Jornal Pequeno, 25/12/2026','https://jornalpequeno.com.br/2026/12/25/tjma-suspende-aumento-do-subsidio-aos-onibus-de-sao-luis/']],pergunta:'O teu ônibus vale R$\u00a04,20?'},
 {id:'camara-folha',tema:'Câmara',data:'2026-12-21',lugar:'São Luís',bairros:[],
  titulo:'Em 2018, a Câmara prometeu abrir a folha. Em 2026, admitiu falhas',
  fina:'A nota da Mesa Diretora saiu no dia 21. Promete revisar os vínculos, um por um, sem dar prazo.',
@@ -52,12 +65,6 @@ const NOTICIAS=[
  pontos:[['Custou','R$ 570.591,14'],['Tem','Sete espaços de alimentação, parquinho, aparelhos de ginástica e banheiros'],['Levou','Menos de três meses, segundo a Prefeitura']],
  texto:[['fato','Os comerciantes trabalham naquele ponto há quase três décadas. Maria Francisca Pereira diz que está lá há 28 anos.'],['fato','A Prefeitura informou que o bairro tem mais duas obras em andamento: a ampliação do posto de saúde e a creche de tempo integral.'],['p','A creche foi prometida pra fevereiro de 2027. A gente está acompanhando.']],
  fontes:[['Prefeitura de São Luís, 23/12/2026, 8h30','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3992/prefeitura-de-sao-luis-entrega-food-park-panelas-que-brilham-e-nova-praca-no-bairro-joao-de-deus']],pergunta:'Qual panela tu recomenda?'},
-{id:'alerta-natal',tema:'Serviço',data:'2026-12-23',hora:'14h18',vale:'2026-12-25',lugar:'São Luís',bairros:[],
- titulo:'Natal com alerta de chuva forte e vento em São Luís',
- fina:'O aviso do Inmet é amarelo, o mais baixo da escala, e vale por toda a sexta, dia 25.',
- pontos:[['Quando','Sexta, 25/12, o dia todo'],['Chuva','De 20 a 30 mm por hora, ou até 50 mm no dia'],['Vento','De 40 a 60 km/h'],['Precisou','Defesa Civil 199, Bombeiros 193']],
- texto:[['fato','O alerta cobre os 217 municípios do Maranhão. É previsão: pode chover menos do que isso.'],['fato','O Inmet pede pra não se abrigar debaixo de árvore e não estacionar perto de torre e placa.']],
- fontes:[['O Imparcial, 23/12/2026, 14h18','https://oimparcial.com.br/cidades/2026/12/inmet-alerta-tempestade-maranhao-natal/']],pergunta:'Tua rua alaga quando chove?'},
 {id:'preto-real',tema:'Cultura',data:'2026-12-20',hora:'13h16',lugar:'Cajueiro e Calhau',bairros:['cajueiro','calhau'],
  titulo:'Crianças e jovens do Cajueiro viraram reis e rainhas. Vai ver de graça',
  fina:'A exposição Preto Real tem 18 retratos de gente da zona rural vestida como a realeza de impérios africanos.',
@@ -74,8 +81,8 @@ const NOTICIAS=[
 {id:'terminais-prazo',tema:'Obras',data:'2026-12-22',hora:'16h55',lugar:'Cohab e Praia Grande',bairros:['cohab','centro'],
  titulo:'Terminais: a Justiça deu 30 dias pros consertos urgentes',
  fina:'O Tribunal de Contas vistoriou quatro dos cinco terminais. O da Cohab é o que mais preocupa.',
- texto:[['fato','A decisão é de 18 de dezembro, e o prazo conta de quando a Prefeitura for notificada. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Segundo o Tribunal, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
- fontes:[['Imirante, 22/12/2026','https://imirante.com/noticias/sao-luis/2026/12/22/ipolitica-tce-aponta-riscos-terminais-onibus-luis']],pergunta:'Como está o teu terminal?'},
+ texto:[['fato','A decisão é de 18 de dezembro, e o prazo conta de quando a Prefeitura for notificada. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Em 24 de dezembro, a Prefeitura pediu pra suspender os prazos do terminal da Cohab. O Tribunal de Justiça negou.'],['fato','Segundo o Tribunal de Contas, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
+ fontes:[['Imirante, 22/12/2026','https://imirante.com/noticias/sao-luis/2026/12/22/ipolitica-tce-aponta-riscos-terminais-onibus-luis'],['Jornal Pequeno, 25/12/2026','https://jornalpequeno.com.br/2026/12/25/tjma-suspende-aumento-do-subsidio-aos-onibus-de-sao-luis/']],pergunta:'Como está o teu terminal?'},
 {id:'escola-modelo',tema:'Educação',data:'2026-12-17',lugar:'Centro',bairros:['centro'],
  titulo:'A Escola Modelo reabriu na Praça Antônio Lobo',
  fina:'O Governo entregou a reforma do Benedito Leite, com 166 estudantes em tempo integral.',
@@ -90,12 +97,7 @@ const NOTICIAS=[
  titulo:'Maranhense começa em 9 de janeiro, com 18 jogos em São Luís',
  fina:'São nove no Castelão e nove no Nhozinho Santos na primeira fase.',
  texto:[['fato','Moto e Maranhão jogam em 23 de janeiro, no Nhozinho Santos. Maranhão e Sampaio, em 31 de janeiro, no Castelão. Sampaio e Moto, em 14 de fevereiro, no Castelão.'],['p','A tabela ainda pode mudar. Confere antes de sair de casa.']],
- fontes:[['Imirante, 19/12/2026','https://m.imirante.com/esporte/sao-luis/2026/12/19/onde-bola-vai-rolar-confira-raio-x-estadios-maranhense-2027']],pergunta:'Vai pro estádio?'},
-{id:'asfalto-morada-do-sol',tema:'Obras',data:'2026-11-30',lugar:'Morada do Sol',bairros:['morada-do-sol'],
- titulo:'Morada do Sol: 25 ruas com drenagem e asfalto',
- fina:'São 2.858 metros entregues pela Prefeitura em 30 de novembro.',
- texto:[['fato','A entrega faz parte do Asfalto Novo, que prevê 11 quilômetros no bairro.'],['p','Janeiro abre o tempo de chuva. É aí que a drenagem mostra se deu conta.']],
- fontes:[['Hora Extra, 01/12/2026','https://horaextra.slz.br/2026/12/01/zona-rural-prefeitura-de-sao-luis-entrega-obras-de-drenagem-e-pavimentacao-na-morada-do-sol/']],pergunta:'Tua rua entrou?'}
+ fontes:[['Imirante, 19/12/2026','https://m.imirante.com/esporte/sao-luis/2026/12/19/onde-bola-vai-rolar-confira-raio-x-estadios-maranhense-2027']],pergunta:'Vai pro estádio?'}
 ];
 /* Promessa com data. ordem: quando a obra foi autorizada. prazo: o dia prometido, ou a ordem mais o prazo em dias.
    entregue: só com notícia da entrega. checado: última vez que a gente procurou. */
@@ -125,6 +127,7 @@ const GENTE=[
 ];
 /* Bairros que ganharam história agora */
 Object.assign(HIST,{
+ 'morada-do-sol':{tema:'obra',fala:'25 ruas com drenagem e asfalto.',texto:'São 2.858 metros entregues pela Prefeitura em 30 de novembro. O Asfalto Novo prevê 11 quilômetros no bairro.',fonte:['Hora Extra, 01/12/2026','https://horaextra.slz.br/2026/12/01/zona-rural-prefeitura-de-sao-luis-entrega-obras-de-drenagem-e-pavimentacao-na-morada-do-sol/'],pede:'Tua rua entrou?'},
  'cajupari':{tema:'cultura',fala:'O cuxá do Cajupari pode virar passeio.',texto:'A comunidade planta vinagreira, cria peixe e faz mel. Entrou numa rota de turismo com o Maracanã, testada em dezembro e ainda sem data pra abrir.',pauta:'rota-cuxa-jucara',fonte:['Prefeitura de São Luís, 24/12/2026','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3994/prefeitura-de-sao-luis-realizou-famtour-e-press-trip-rota-rural-cuxa-com-jucara-nas-comunidades-das-areas-rurais-maracana-e-cajupari'],pede:'Quem faz o melhor cuxá daí?'},
  'lira':{tema:'cuidado',fala:'Moradores do Lira receberam o título da casa.',texto:'A Prefeitura entregou 160 títulos de propriedade em 18 de dezembro, no Lira e no Codozinho.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'A tua casa já tem título?'},
  'codozinho':{tema:'cuidado',fala:'O Codozinho entrou na primeira leva de títulos.',texto:'São 160 títulos de propriedade da Prefeitura, divididos com o Lira. Foi em 18 de dezembro.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'Quantos anos tu esperou?'},
