@@ -102,7 +102,7 @@ def main():
     urls += empresa() + [f'{DOM}/esporte/', f'{DOM}/tv/']
     hoje = datetime.date.today().isoformat()
     fixas = ['materia.html', 'oportunidade.html', 'servico.html', 'contato.html', 'institucional.html', 'busca.html']
-    import gerar_loja  # gera /loja/ e grava loja/urls.txt
+    # /loja/ é página própria desde 25/12/2026; gerar_loja.py (loja antiga) não roda mais aqui
     loja = (RAIZ / 'loja/urls.txt').read_text().split()
     todas = urls + [f'{DOM}/{p}' for p in fixas] + loja
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{hoje}</lastmod></url>\n' for u in todas) + '</urlset>\n'
