@@ -9,7 +9,7 @@ function mare(){const d=agora(),t=+d,h=d.getUTCHours(),i=pts.findIndex(p=>p[0]>t
  const[a,b]=[pts[i-1],pts[i]],f=(t-a[0])/(b[0]-a[0]),n=a[1]+(b[1]-a[1])*(1-Math.cos(Math.PI*f))/2,sobe=b[1]>a[1],perto=Math.min(t-a[0],b[0]-t)<18e5,topo=perto?(b[0]-t<t-a[0]?sobe:!sobe):null;
  const prox=sobe?b:pts[i+1]||b,seca=sobe?pts[i+1]:b;
  const diz=perto?(topo?'Maré cheia':'Maré seca'):sobe?'A maré tá enchendo':'A maré tá secando';
- cais.style.setProperty('--n',n.toFixed(2));cais.style.setProperty('--x',prox[1]);cais.classList.toggle('noite',h>=18||h<6);cais.classList.toggle('sobe',prox[1]-n>1.1);
+ cais.style.setProperty('--n',n.toFixed(2));cais.style.setProperty('--x',prox[1]);cais.classList.toggle('noite',h>=18||h<6);cais.classList.toggle('sobe',prox[1]-n>1.9);
  $('#mare-c').textContent=diz;$('#cheia-t').textContent=`Enche até aqui às ${hm(prox[0])}`;
  cais.setAttribute('aria-label',`Desenho do cais com os casarões do Centro. ${diz}: ${metros(n)} metros às ${hm(t)}.`);
  nota.innerHTML=`<b>${hm(t)}, ${metros(n)} m.</b> ${seca?`Seca às ${hm(seca[0])}`:''}${prox&&prox!==seca?`${seca?', cheia':'Cheia'} às ${hm(prox[0])}`:''}. <a href="${MARE_FONTE[1]}">${MARE_FONTE[0]}</a>`}
