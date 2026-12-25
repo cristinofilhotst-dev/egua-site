@@ -13,6 +13,9 @@ Preço, estoque e status são lidos na hora pelo navegador: não precisa gerar d
 import html, json, shutil, sys
 from pathlib import Path
 
+if '--loja-antiga' not in sys.argv:
+    sys.exit('Loja antiga (Drop 001): rodar isto passa por cima da vitrine nova de /loja/. Para rodar assim mesmo: --loja-antiga')
+
 RAIZ = Path(__file__).resolve().parent.parent
 DOM = 'https://eguama.com.br'
 L = json.loads((RAIZ / 'data/loja.json').read_text())
