@@ -1,9 +1,9 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-25',HORA='15h51'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-26',HORA='7h00'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
-const EDICAO={manchete:'lancha-alcantara',notas:['rota-cuxa-jucara','virada-praia-grande']};
+const EDICAO={manchete:'aldir-blanc',notas:['lancha-alcantara','virada-praia-grande']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
    Foto só com uso liberado, com autor, data de quando foi feita e licença. Assunto daqui não repete em manchete nem notas. */
 const DESTAQUES=[
@@ -13,22 +13,25 @@ const DESTAQUES=[
 ];
 /* A cidade no dia. Cada linha aparece de 'de' até 'ate' e some depois da hora 'some'. diz: até 6 palavras; mais: o que abre no toque. */
 const HOJE=[
-{de:'2026-12-25',ate:'2026-12-25',nome:'Chuva',diz:'Pode vir forte',mais:'O aviso do Inmet é amarelo e vale até o fim da sexta. Precisou, Defesa Civil 199 ou Bombeiros 193.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/cidades/2026/12/inmet-alertas-fim-de-semana-maranhao/']},
 {de:'2026-12-26',ate:'2026-12-27',nome:'Chuva',diz:'Sem aviso pra capital',mais:'O Inmet deixou São Luís fora dos avisos de tempestade de sábado e domingo. Não quer dizer que não chove.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/cidades/2026/12/inmet-alertas-fim-de-semana-maranhao/']},
-{de:'2026-12-25',ate:'2026-12-25',some:22,nome:'Comércio',diz:'Só praça de alimentação',mais:'No Shopping da Ilha e no São Luís Shopping, das 12h às 22h. No Rio Anil, abre às 12h e pode fechar às 20h. Loja, banco, Mateus e Assaí não abrem.',fonte:['O Imparcial, 24/12','https://oimparcial.com.br/noticias/2026/12/vespera-de-natal-tem-horario-reduzido-em-shoppings-e-bancos-de-sao-luis/']},
-{de:'2026-12-25',ate:'2026-12-25',some:19,nome:'Missa',diz:'Na Sé, às 17h30',mais:'No Centro também tem no Carmo, às 17h, e nos Remédios, às 18h. No Monte Castelo, às 17h30. No Cohatrac, às 18h.',fonte:['O Imparcial, 24/12','https://oimparcial.com.br/sao-luis/cidades/2026/12/missas-natal-sao-luis/']},
-{de:'2026-12-25',ate:'2026-12-26',some:21,nome:'Sábado',diz:'Cantata na Sé, às 19h',mais:'De graça. É a cantata de Natal da Catedral, no Centro.',fonte:['O Imparcial, agenda','https://oimparcial.com.br/entretenimento-e-cultura/2026/12/agenda-cultural-confira-a-programacao-do-fim-de-semana-24-a-27-de-dezembro-na-grande-ilha/']},
+{de:'2026-12-26',ate:'2026-12-26',some:21,nome:'Hoje',diz:'Cantata na Sé, às 19h',mais:'De graça, no Centro. Quem canta e faz o Auto de Natal são crianças e adolescentes.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/noticias/2026/12/cantata-natalina-da-igreja-da-se-tera-auto-de-natal-com-participacao-de-criancas-e-adolescentes-em-sao-luis/']},
 {de:'2026-12-27',ate:'2026-12-27',some:21,nome:'Música',diz:'Coral na Pedro II, às 19h',mais:'Em frente à Prefeitura. Depois, às 19h40, tem Histórias no Balão, com Cris Sereia.',fonte:['O Imparcial, agenda','https://oimparcial.com.br/entretenimento-e-cultura/2026/12/agenda-cultural-confira-a-programacao-do-fim-de-semana-24-a-27-de-dezembro-na-grande-ilha/']},
-{de:'2026-12-30',ate:'2027-01-01',nome:'Virada',diz:'Show na Praia Grande, de graça',mais:'Quarta, Theuzinho e Thiago Aquino. Quinta, Rey Vaqueiro, Márcia Fellipe e fogos. Sexta, Jegue Folia e Bicho Terra.',pauta:'virada-praia-grande',fonte:['Imirante, 18/12','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro']},
+{de:'2026-12-30',ate:'2027-01-01',nome:'Virada',diz:'Show na Praia Grande, de graça',mais:'Portões às 17h na quarta e na quinta. Quarta, Theuzinho e Thiago Aquino. Quinta, Rey Vaqueiro, Márcia Fellipe e fogos. Sexta, Jegue Folia e Bicho Terra.',pauta:'virada-praia-grande',fonte:['Imirante, 18/12','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro']},
 {de:'2026-12-31',ate:'2027-01-01',nome:'Banco',diz:'Fechado até segunda, 4',mais:'O Pix funciona todo dia. Conta de consumo que vence no feriado pode ser paga no dia útil seguinte.',fonte:['O Imparcial, 23/12','https://oimparcial.com.br/sao-luis/cidades/2026/12/o-que-abre-e-fecha-natal-ano-novo-sao-luis/']},
 {de:'2026-12-25',ate:'2027-01-10',nome:'Centro',diz:'Luzes acesas às 18h',mais:'Vai até meia-noite. Praças Benedito Leite e João Lisboa, Largo do Carmo, ruas de Nazaré e do Egito. Todo dia, até 10 de janeiro.',fonte:['Prefeitura, 23/12','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3990/natal-de-sao-luis-reune-decoracao-tematica-projecoes-e-apresentacoes-no-centro-historico-de-sao-luis']}
 ];
 /* Fiscaliza: certo é o que tem fonte lida, falta é o que ninguém respondeu, volta é o dia em que a gente confere de novo (sem data, não aparece). */
 const FISCALIZA=[
-{pauta:'greve-semiurbano',titulo:'Os ônibus voltaram. E o subsídio atrasado, sai quando?',curto:'E o subsídio dos ônibus?',certo:'A greve acabou em 24/12, depois que as empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',falta:'O que o Governo do Estado diz sobre os R$ 9,2 milhões de subsídio que as empresas cobram. A Justiça deu 48 horas pra ele explicar.',volta:'2026-12-26',fonte:['O Imparcial, 24/12, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/']},
+{pauta:'greve-semiurbano',titulo:'Os ônibus voltaram. E o subsídio atrasado, sai quando?',curto:'E o subsídio dos ônibus?',certo:'A greve acabou em 24/12, depois que as empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',falta:'O que o Governo do Estado diz sobre os R$ 9,2 milhões de subsídio que as empresas cobram. A Justiça deu 48 horas, em 23/12, pra ele explicar. Procuramos de novo em 26/12 e não achamos a resposta.',volta:'2026-12-28',fonte:['O Imparcial, 24/12, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/']},
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',curto:'O elevado da Forquilha sai em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
+{id:'aldir-blanc',tema:'Cultura',data:'2026-12-25',hora:'15h55',lugar:'São Luís',bairros:[],
+ titulo:'Artistas esperam o dinheiro do edital. A Prefeitura promete pra janeiro',
+ fina:'São 705 projetos aprovados na Lei Aldir Blanc. Pouco mais de 40% já foram mandados pra pagamento.',
+ pontos:[['Aprovados','705 projetos, em quatro editais'],['Já no caminho','Mais de 60% do valor, segundo a Prefeitura'],['Prazo','Primeira quinzena de janeiro de 2027'],['Falta','O valor total e a data de cada pagamento']],
+ texto:[['fato','O dinheiro passa por três secretarias da Prefeitura antes de sair. Pra Thaís Lima, vice-presidente do Conselho Municipal de Cultura, é aí que emperra.'],['fato','A Secretaria de Cultura respondeu que os pagamentos estão andando e que conversa com o Conselho.'],['fato','Os artistas tinham marcado um protesto pra quarta, 23. A greve dos ônibus adiou, e ainda não tem outra data.'],['proposta','Pôr na internet a lista dos 705 projetos, com a situação de cada pagamento.']],
+ fontes:[['O Imparcial, 25/12/2026, 15h55','https://oimparcial.com.br/noticias/2026/12/atraso-nos-repasses-da-lei-aldir-blanc-gera-revolta-entre-artistas-e-produtores-culturais-de-sao-luis/']],pergunta:'O teu projeto já recebeu?'},
 {id:'lancha-alcantara',tema:'Transporte',data:'2026-12-24',hora:'14h49',lugar:'Praia Grande',bairros:['centro'],
  titulo:'Alcântara espera uma lancha. O Estado diz que não tem os R$\u00a012 milhões',
  fina:'A compra foi autorizada em setembro. A lancha segue parada no porto de São Luís.',
@@ -56,9 +59,9 @@ const NOTICIAS=[
 {id:'virada-praia-grande',tema:'Cultura',data:'2026-12-18',hora:'12h27',vale:'2027-01-01',lugar:'Praia Grande',bairros:['centro'],
  titulo:'A Virada da Prefeitura é na Praia Grande, de graça',
  fina:'São três dias de show, de 30 de dezembro a 1º de janeiro, na Cidade da Alegria.',
- pontos:[['Quarta, 30','Theuzinho e Thiago Aquino'],['Quinta, 31','Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e fogos'],['Sexta, 1º','Jegue Folia e Bicho Terra'],['Falta','Horário dos shows e plano de ônibus e trânsito']],
- texto:[['fato','A gente procurou e ainda não achou o horário dos shows nem o esquema de ônibus pra madrugada.'],['p','Quanto custa a festa: <a href="/materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/">a gente já fez essa conta</a>.']],
- fontes:[['Imirante, 18/12/2026, 12h27','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro']],pergunta:'Como tu volta pra casa depois dos fogos?'},
+ pontos:[['Quarta, 30','Theuzinho e Thiago Aquino'],['Quinta, 31','Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e fogos'],['Sexta, 1º','Jegue Folia e Bicho Terra'],['Portões','Abrem às 17h na quarta e na quinta'],['Falta','Hora de cada show e plano de ônibus e trânsito']],
+ texto:[['fato','A gente procurou e ainda não achou a hora de cada show nem o esquema de ônibus pra madrugada.'],['p','Quanto custa a festa: <a href="/materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/">a gente já fez essa conta</a>.']],
+ fontes:[['Imirante, 18/12/2026, 12h27','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro'],['NC News, 24/12/2026','https://ncnews.com.br/2026/12/24/reveillon-2027-maranhao-festas-gratuitas/']],pergunta:'Como tu volta pra casa depois dos fogos?'},
 {id:'food-park-joao-de-deus',tema:'Obras',data:'2026-12-23',hora:'8h30',lugar:'João de Deus',bairros:['joao-de-deus'],
  titulo:'João de Deus ganhou praça e espaço pra sete bancas de comida',
  fina:'A Prefeitura entregou o Food Park Panelas que Brilham no dia 22, no antigo retorno da Forquilha.',
@@ -88,11 +91,6 @@ const NOTICIAS=[
  fina:'O Governo entregou a reforma do Benedito Leite, com 166 estudantes em tempo integral.',
  texto:[['fato','A obra começou em junho de 2025. Reforçou as marquises, recuperou a cobertura e refez o auditório. O prédio é tombado pelo Iphan.'],['p','A notícia da entrega não informa quanto custou.']],
  fontes:[['Gilberto Léda, 17/12/2026','https://gilbertoleda.com.br/2026/12/17/brandao-entrega-obras-de-requalificacao-da-centenaria-escola-modelo-benedito-leite-em-sao-luis']],pergunta:'Tu estudou lá?'},
-{id:'saude-vila-esperanca',tema:'Saúde',data:'2026-12-10',lugar:'Vila Esperança',bairros:['vila-esperanca'],
- titulo:'Vila Esperança tem posto reformado, com ultrassom e dentista',
- fina:'A Prefeitura diz que terminou a reforma de todas as unidades de saúde da zona rural.',
- texto:[['fato','O Centro de Saúde Thales Ribeiro Gonçalves reabriu em 10 de dezembro, com aparelho de ultrassom e duas cadeiras de dentista.'],['p','Prédio pronto é metade. A outra metade é ter médico, remédio e vaga. Isso só quem usa pode dizer.']],
- fontes:[['O Imparcial, dezembro de 2026','https://oimparcial.com.br/sao-luis/cidadania/2026/12/prefeitura-de-sao-luis-conclui-revitalizacao-das-unidades-de-saude-da-zona-rural-com-entrega-de-centro-na-vila-esperanca/']],pergunta:'Já conseguiu atendimento lá?'},
 {id:'maranhense-2027',tema:'Esporte',data:'2026-12-19',hora:'9h54',lugar:'São Luís',bairros:[],
  titulo:'Maranhense começa em 9 de janeiro, com 18 jogos em São Luís',
  fina:'São nove no Castelão e nove no Nhozinho Santos na primeira fase.',
@@ -127,6 +125,7 @@ const GENTE=[
 ];
 /* Bairros que ganharam história agora */
 Object.assign(HIST,{
+ 'vila-esperanca':{tema:'cuidado',fala:'O posto reabriu com ultrassom e dentista.',texto:'O Centro de Saúde Thales Ribeiro Gonçalves voltou em 10 de dezembro, depois de reforma da Prefeitura.',fonte:['O Imparcial, dezembro de 2026','https://oimparcial.com.br/sao-luis/cidadania/2026/12/prefeitura-de-sao-luis-conclui-revitalizacao-das-unidades-de-saude-da-zona-rural-com-entrega-de-centro-na-vila-esperanca/'],pede:'Já conseguiu atendimento lá?'},
  'morada-do-sol':{tema:'obra',fala:'25 ruas com drenagem e asfalto.',texto:'São 2.858 metros entregues pela Prefeitura em 30 de novembro. O Asfalto Novo prevê 11 quilômetros no bairro.',fonte:['Hora Extra, 01/12/2026','https://horaextra.slz.br/2026/12/01/zona-rural-prefeitura-de-sao-luis-entrega-obras-de-drenagem-e-pavimentacao-na-morada-do-sol/'],pede:'Tua rua entrou?'},
  'cajupari':{tema:'cultura',fala:'O cuxá do Cajupari pode virar passeio.',texto:'A comunidade planta vinagreira, cria peixe e faz mel. Entrou numa rota de turismo com o Maracanã, testada em dezembro e ainda sem data pra abrir.',pauta:'rota-cuxa-jucara',fonte:['Prefeitura de São Luís, 24/12/2026','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3994/prefeitura-de-sao-luis-realizou-famtour-e-press-trip-rota-rural-cuxa-com-jucara-nas-comunidades-das-areas-rurais-maracana-e-cajupari'],pede:'Quem faz o melhor cuxá daí?'},
  'lira':{tema:'cuidado',fala:'Moradores do Lira receberam o título da casa.',texto:'A Prefeitura entregou 160 títulos de propriedade em 18 de dezembro, no Lira e no Codozinho.',fonte:['Hora Extra, 19/12/2026','https://horaextra.slz.br/2026/12/19/seguranca-juridica-moradores-dos-bairros-lira-e-codozinho-em-sao-luis-recebem-titulos-de-propriedade/'],pede:'A tua casa já tem título?'},
