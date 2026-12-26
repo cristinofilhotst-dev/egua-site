@@ -1,7 +1,7 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-26',HORA='20h25'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-26',HORA='20h26'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
 const EDICAO={manchete:'virada-praia-grande',notas:['mpox','aldir-blanc']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
@@ -30,7 +30,7 @@ const NOTICIAS=[
 {id:'agua-alto-sao-francisco',tema:'Falta de água',data:'2026-12-26',hora:'20h25',lugar:'Alto São Francisco, Coroadinho',bairros:['alto-sao-francisco','coroadinho'],
  titulo:'O carro-pipa chegou ao Alto São Francisco. E a bomba do poço, quando volta?',
  fina:'A comunidade, no Coroadinho, está sem água por um problema na bomba. A ÉGUA! escreveu pra Caema e espera a data do conserto.',
- pontos:[['O que parou','A bomba do poço que abastece a comunidade, segundo a TV Coroadinho'],['Há quanto tempo','Os relatos que a ÉGUA! recebeu vão de quase 20 dias a quase um mês'],['Quem sofre','Mais de 200 pessoas, com idosos e crianças com necessidades especiais, no relato que a ÉGUA! recebeu'],['O que chegou','Um carro-pipa, atribuído ao vereador Nato Júnior'],['A Caema','Procurada pela ÉGUA! em 26/12, às 20h12 e às 20h15. Ainda sem resposta']],
+ pontos:[['O que parou','A bomba do poço que abastece a comunidade, segundo a TV Coroadinho'],['Há quanto tempo','Mais de 20 dias, no relato que a ÉGUA! recebeu'],['Quem sofre','Mais de 200 pessoas, com idosos e crianças com necessidades especiais, no relato que a ÉGUA! recebeu'],['O que chegou','Um carro-pipa, atribuído ao vereador Nato Júnior'],['A Caema','Procurada pela ÉGUA! em 26/12, às 20h12 e às 20h15. Ainda sem resposta']],
  texto:[['fato','A TV Coroadinho publicou neste sábado, 26, <a href="https://www.instagram.com/reel/Dha4fAXK8Uf/">o vídeo do caminhão</a>. Homens, mulheres e crianças enchem balde, bacia e garrafão em caixas azuis, na rua. O post diz que o vereador Nato Júnior mandou o carro-pipa pra amenizar a situação, enquanto os moradores esperam a solução definitiva da Caema.'],
  ['p','Água na porta é ajuda de verdade pra quem está de torneira seca. Só que balde acaba, e a bomba continua sendo o problema.'],
  ['p','Por que a bomba não foi consertada? Horas antes, <a href="https://www.instagram.com/reel/DhalJwMKRyZ/">a TV Coroadinho publicou</a> que recebeu informações sobre “supostos atrasos” no pagamento de empresas terceirizadas da Caema, o que estaria dificultando a manutenção. É uma informação não confirmada: a gente procurou outra fonte e não achou. A página cobrou uma posição oficial da Caema.'],
