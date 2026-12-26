@@ -26,3 +26,10 @@ function dia(){const d=agora(),k=d.toISOString().slice(0,10),h=d.getUTCHours(),l
  $('#bloco-dia').hidden=!l.length;$('.edicao').classList.toggle('so',!l.length);
  $('#hoje').innerHTML=l.map(x=>`<details class="dl"><summary><span>${x.nome}</span><b>${x.diz}</b></summary><div><p>${x.mais}</p><p class="meta">${x.pauta?`<a href="#pauta-${x.pauta}">Abrir a notícia</a>. `:''}Fonte: <a href="${x.fonte[1]}">${x.fonte[0]}</a></p></div></details>`).join('')}
 capa();mare();dia();setInterval(mare,6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mare()})})();
+/* quem deixou a página aberta recebe a edição nova ao voltar; não mexe com quem está escrevendo */
+(()=>{const V=t=>(t.match(/noticias\.js\?v=(\w+)/)||[])[1],minha=V(document.documentElement.innerHTML);let ult=Date.now();
+async function nova(){if(document.hidden||Date.now()-ult<6e4)return;ult=Date.now();
+ try{const v=V(await(await fetch(location.pathname,{cache:'reload'})).text());if(!v||v===minha)return;
+  if([...document.querySelectorAll('input,textarea')].some(c=>!['checkbox','radio','hidden','button','submit'].includes(c.type)&&c.value!==c.defaultValue))return;
+  location.reload()}catch(e){}}
+document.addEventListener('visibilitychange',nova);addEventListener('pageshow',e=>{if(e.persisted)nova()})})();
