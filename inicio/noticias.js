@@ -1,9 +1,9 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-26',HORA='7h46'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-26',HORA='15h47'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
-const EDICAO={manchete:'aldir-blanc',notas:['lancha-alcantara','virada-praia-grande']};
+const EDICAO={manchete:'virada-praia-grande',notas:['mpox','aldir-blanc']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
    Foto só com uso liberado, com autor, data de quando foi feita e licença. Assunto daqui não repete em manchete nem notas. */
 const DESTAQUES=[
@@ -16,7 +16,7 @@ const HOJE=[
 {de:'2026-12-26',ate:'2026-12-27',nome:'Chuva',diz:'Sem aviso pra capital',mais:'O Inmet deixou São Luís fora dos avisos de tempestade de sábado e domingo. Não quer dizer que não chove.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/cidades/2026/12/inmet-alertas-fim-de-semana-maranhao/']},
 {de:'2026-12-26',ate:'2026-12-26',some:21,nome:'Hoje',diz:'Cantata na Sé, às 19h',mais:'De graça, no Centro. Quem canta e faz o Auto de Natal são crianças e adolescentes.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/noticias/2026/12/cantata-natalina-da-igreja-da-se-tera-auto-de-natal-com-participacao-de-criancas-e-adolescentes-em-sao-luis/']},
 {de:'2026-12-27',ate:'2026-12-27',some:21,nome:'Música',diz:'Coral na Pedro II, às 19h',mais:'Em frente à Prefeitura. Depois, às 19h40, tem Histórias no Balão, com Cris Sereia.',fonte:['O Imparcial, agenda','https://oimparcial.com.br/entretenimento-e-cultura/2026/12/agenda-cultural-confira-a-programacao-do-fim-de-semana-24-a-27-de-dezembro-na-grande-ilha/']},
-{de:'2026-12-30',ate:'2027-01-01',nome:'Virada',diz:'Show na Praia Grande, de graça',mais:'Portões às 17h na quarta e na quinta. Quarta, Theuzinho e Thiago Aquino. Quinta, Rey Vaqueiro, Márcia Fellipe e fogos. Sexta, Jegue Folia e Bicho Terra.',pauta:'virada-praia-grande',fonte:['Imirante, 18/12','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro']},
+{de:'2026-12-29',ate:'2026-12-31',nome:'Virada',diz:'Show na Praia Grande, de graça',mais:'Quarta, Theuzinho, Thiago Aquino, Erick Andrade e Paulinha Barbosa. Quinta, Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e fogos. Depois da meia-noite, Jegue Folia e Bicho Terra.',pauta:'virada-praia-grande',fonte:['Prefeitura, 26/12','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3995/virada-sao-luis-2027-tera-dois-dias-de-shows-queima-de-fogos-e-primeiro-grito-de-carnaval-na-cidade-da-alegria']},
 {de:'2026-12-31',ate:'2027-01-01',nome:'Banco',diz:'Fechado até segunda, 4',mais:'O Pix funciona todo dia. Conta de consumo que vence no feriado pode ser paga no dia útil seguinte.',fonte:['O Imparcial, 23/12','https://oimparcial.com.br/sao-luis/cidades/2026/12/o-que-abre-e-fecha-natal-ano-novo-sao-luis/']},
 {de:'2026-12-25',ate:'2027-01-10',nome:'Centro',diz:'Luzes acesas às 18h',mais:'Vai até meia-noite. Praças Benedito Leite e João Lisboa, Largo do Carmo, ruas de Nazaré e do Egito. Todo dia, até 10 de janeiro.',fonte:['Prefeitura, 23/12','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3990/natal-de-sao-luis-reune-decoracao-tematica-projecoes-e-apresentacoes-no-centro-historico-de-sao-luis']}
 ];
@@ -26,6 +26,12 @@ const FISCALIZA=[
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',curto:'O elevado da Forquilha sai em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
+{id:'mpox',tema:'Saúde',data:'2026-12-26',hora:'9h22',lugar:'São Luís',bairros:[],
+ titulo:'Mpox: 44 dos 65 casos do Maranhão são em São Luís',
+ fina:'As notificações subiram 35% em cinco dias, segundo a Secretaria de Estado da Saúde.',
+ pontos:[['Confirmados','65 no Estado, 44 na capital'],['Em investigação','80 no Estado'],['Sinais','Ferida ou bolha na pele, febre, dor no corpo e íngua'],['Apareceu','Procura uma unidade de saúde e evita contato de pele']],
+ texto:[['fato','O Estado recebeu 500 frascos de vacina em 19 de dezembro, que dão pra até 2,5 mil doses. Vai primeiro pra quem está na lista de prioridade. Tem mais remessa prevista pra janeiro.'],['p','A gente ainda não achou em que postos de São Luís a vacina está.'],['proposta','Publicar a lista dos postos com vacina e dizer quem já pode tomar.']],
+ fontes:[['O Imparcial, 26/12/2026, 9h22','https://oimparcial.com.br/saude/2026/12/mpox-maranhao-notificacoes/'],['Jornal Pequeno, 26/12/2026','https://jornalpequeno.com.br/2026/12/26/sao-luis-concentra-677-dos-casos-de-mpox-no-maranhao/']],pergunta:'Achou a vacina em algum posto?'},
 {id:'aldir-blanc',tema:'Cultura',data:'2026-12-25',hora:'15h55',lugar:'São Luís',bairros:[],
  titulo:'Artistas esperam o dinheiro do edital. A Prefeitura promete pra janeiro',
  fina:'São 705 projetos aprovados na Lei Aldir Blanc. Pouco mais de 40% já foram mandados pra pagamento.',
@@ -56,12 +62,12 @@ const NOTICIAS=[
  pontos:[['Onde','Maracanã, da juçara, e Cajupari, do cuxá'],['O que tem','Juçaral, trilha, horta de vinagreira, criação de peixe, mel e comida feita na hora'],['Falta','Data de abertura, preço e contato pra marcar']],
  texto:[['fato','O teste foi num sábado, 12 de dezembro, com agentes, guias e imprensa. A Prefeitura publicou o balanço hoje.'],['fato','Mauro Sérgio Sousa, de Cajupari, contou ao Sebrae que quer viver só da própria chácara.'],['proposta','Abrir com agenda pública, preço na tela e telefone das próprias comunidades, pra o dinheiro do passeio ficar lá.']],
  fontes:[['Prefeitura de São Luís, 24/12/2026, 14h','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3994/prefeitura-de-sao-luis-realizou-famtour-e-press-trip-rota-rural-cuxa-com-jucara-nas-comunidades-das-areas-rurais-maracana-e-cajupari'],['Agência Sebrae, 14/12/2026','https://ma.agenciasebrae.com.br/cultura-empreendedora/comunidades-rurais-de-sao-luis-transformam-sabores-e-tradicoes-em-novo-roteiro-turistico/']],pergunta:'Tu faria esse passeio?'},
-{id:'virada-praia-grande',tema:'Cultura',data:'2026-12-18',hora:'12h27',vale:'2027-01-01',lugar:'Praia Grande',bairros:['centro'],
- titulo:'A Virada da Prefeitura é na Praia Grande, de graça',
- fina:'São três dias de show, de 30 de dezembro a 1º de janeiro, na Cidade da Alegria.',
- pontos:[['Quarta, 30','Theuzinho e Thiago Aquino'],['Quinta, 31','Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e fogos'],['Sexta, 1º','Jegue Folia e Bicho Terra'],['Portões','Abrem às 17h na quarta e na quinta'],['Falta','Hora de cada show e plano de ônibus e trânsito']],
- texto:[['fato','A gente procurou e ainda não achou a hora de cada show nem o esquema de ônibus pra madrugada.'],['p','Quanto custa a festa: <a href="/materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/">a gente já fez essa conta</a>.']],
- fontes:[['Imirante, 18/12/2026, 12h27','https://imirante.com/entretenimento/sao-luis/2026/12/18/virada-ano-sl-shows-rey-vaqueiro'],['NC News, 24/12/2026','https://ncnews.com.br/2026/12/24/reveillon-2027-maranhao-festas-gratuitas/']],pergunta:'Como tu volta pra casa depois dos fogos?'},
+{id:'virada-praia-grande',tema:'Cultura',data:'2026-12-26',hora:'10h54',vale:'2027-01-01',lugar:'Praia Grande',bairros:['centro'],
+ titulo:'A Virada na Praia Grande é de graça e já emenda no Carnaval',
+ fina:'São duas noites, 30 e 31 de dezembro, na Cidade da Alegria. Depois da meia-noite, o Jegue Folia e o Bicho Terra puxam o Carnaval.',
+ pontos:[['Quarta, 30','Theuzinho, Thiago Aquino, Erick Andrade e Paulinha Barbosa'],['Quinta, 31','Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon, Argumento e fogos'],['Portões','Às 17h, segundo o NC News. A Prefeitura não informou a hora'],['Falta','Hora de cada show, bloqueio de rua e ônibus pra madrugada']],
+ texto:[['fato','A Prefeitura informou que vai ter Guarda Municipal, polícia, bombeiros, posto de saúde com ambulância e um espaço pra acolher criança perdida.'],['p','Quanto custa a festa: <a href="/materia/reveillon-de-2027-r-4-4-milhoes-bora-fazer-essa-conta/">a gente já fez essa conta</a>.']],
+ fontes:[['Prefeitura de São Luís, 26/12/2026, 10h54','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3995/virada-sao-luis-2027-tera-dois-dias-de-shows-queima-de-fogos-e-primeiro-grito-de-carnaval-na-cidade-da-alegria'],['NC News, 24/12/2026','https://ncnews.com.br/2026/12/24/reveillon-2027-maranhao-festas-gratuitas/']],pergunta:'Como tu volta pra casa depois dos fogos?',correcao:'Em 26/12: a gente tinha escrito três dias de festa. São dois, e o Carnaval é na madrugada do dia 1º.'},
 {id:'food-park-joao-de-deus',tema:'Obras',data:'2026-12-23',hora:'8h30',lugar:'João de Deus',bairros:['joao-de-deus'],
  titulo:'João de Deus ganhou praça e espaço pra sete bancas de comida',
  fina:'A Prefeitura entregou o Food Park Panelas que Brilham no dia 22, no antigo retorno da Forquilha.',
@@ -86,11 +92,6 @@ const NOTICIAS=[
  fina:'O Tribunal de Contas vistoriou quatro dos cinco terminais. O da Cohab é o que mais preocupa.',
  texto:[['fato','A decisão é de 18 de dezembro, e o prazo conta de quando a Prefeitura for notificada. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Em 24 de dezembro, a Prefeitura pediu pra suspender os prazos do terminal da Cohab. O Tribunal de Justiça negou.'],['fato','Segundo o Tribunal de Contas, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
  fontes:[['Imirante, 22/12/2026','https://imirante.com/noticias/sao-luis/2026/12/22/ipolitica-tce-aponta-riscos-terminais-onibus-luis'],['Jornal Pequeno, 25/12/2026','https://jornalpequeno.com.br/2026/12/25/tjma-suspende-aumento-do-subsidio-aos-onibus-de-sao-luis/']],pergunta:'Como está o teu terminal?'},
-{id:'escola-modelo',tema:'Educação',data:'2026-12-17',lugar:'Centro',bairros:['centro'],
- titulo:'A Escola Modelo reabriu na Praça Antônio Lobo',
- fina:'O Governo entregou a reforma do Benedito Leite, com 166 estudantes em tempo integral.',
- texto:[['fato','A obra começou em junho de 2025. Reforçou as marquises, recuperou a cobertura e refez o auditório. O prédio é tombado pelo Iphan.'],['p','A notícia da entrega não informa quanto custou.']],
- fontes:[['Gilberto Léda, 17/12/2026','https://gilbertoleda.com.br/2026/12/17/brandao-entrega-obras-de-requalificacao-da-centenaria-escola-modelo-benedito-leite-em-sao-luis']],pergunta:'Tu estudou lá?'},
 {id:'maranhense-2027',tema:'Esporte',data:'2026-12-19',hora:'9h54',lugar:'São Luís',bairros:[],
  titulo:'Maranhense começa em 9 de janeiro, com 18 jogos em São Luís',
  fina:'São nove no Castelão e nove no Nhozinho Santos na primeira fase.',
