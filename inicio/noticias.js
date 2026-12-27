@@ -1,9 +1,9 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-26',HORA='20h26'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-27',HORA='7h00'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
-const EDICAO={manchete:'virada-praia-grande',notas:['mpox','aldir-blanc']};
+const EDICAO={manchete:'salario-prefeita-stf',notas:['equatorial-divida','virada-praia-grande']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
    Foto só com uso liberado, com autor, data de quando foi feita e licença. Assunto daqui não repete em manchete nem notas. */
 const DESTAQUES=[
@@ -15,7 +15,7 @@ const DESTAQUES=[
 /* A cidade no dia. Cada linha aparece de 'de' até 'ate' e some depois da hora 'some'. diz: até 6 palavras; mais: o que abre no toque. */
 const HOJE=[
 {de:'2026-12-26',ate:'2026-12-27',nome:'Chuva',diz:'Sem aviso pra capital',mais:'O Inmet deixou São Luís fora dos avisos de tempestade de sábado e domingo. Não quer dizer que não chove.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/cidades/2026/12/inmet-alertas-fim-de-semana-maranhao/']},
-{de:'2026-12-26',ate:'2026-12-26',some:21,nome:'Hoje',diz:'Cantata na Sé, às 19h',mais:'De graça, no Centro. Quem canta e faz o Auto de Natal são crianças e adolescentes.',fonte:['O Imparcial, 25/12','https://oimparcial.com.br/noticias/2026/12/cantata-natalina-da-igreja-da-se-tera-auto-de-natal-com-participacao-de-criancas-e-adolescentes-em-sao-luis/']},
+{de:'2026-12-27',ate:'2026-12-27',some:18,nome:'Futebol',diz:'IAPE e Olímpia, às 16h',mais:'Final da Supercopa Maranhense, no Nhozinho Santos. Arquibancada a R$ 10, cadeira a R$ 20, com meia pra estudante e idoso. Tem bilheteria no estádio.',fonte:['Imirante, 23/12','https://m.imirante.com/esporte/sao-luis/2026/12/23/supercopa-maranhense-ingressos-iape-x-olimpia-venda']},
 {de:'2026-12-27',ate:'2026-12-27',some:21,nome:'Música',diz:'Coral na Pedro II, às 19h',mais:'Em frente à Prefeitura. Depois, às 19h40, tem Histórias no Balão, com Cris Sereia.',fonte:['O Imparcial, agenda','https://oimparcial.com.br/entretenimento-e-cultura/2026/12/agenda-cultural-confira-a-programacao-do-fim-de-semana-24-a-27-de-dezembro-na-grande-ilha/']},
 {de:'2026-12-29',ate:'2026-12-31',nome:'Virada',diz:'Show na Praia Grande, de graça',mais:'Quarta, Theuzinho, Thiago Aquino, Erick Andrade e Paulinha Barbosa. Quinta, Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e fogos. Depois da meia-noite, Jegue Folia e Bicho Terra.',pauta:'virada-praia-grande',fonte:['Prefeitura, 26/12','https://www.saoluis.ma.gov.br/portal/noticias/0/3/3995/virada-sao-luis-2027-tera-dois-dias-de-shows-queima-de-fogos-e-primeiro-grito-de-carnaval-na-cidade-da-alegria']},
 {de:'2026-12-31',ate:'2027-01-01',nome:'Banco',diz:'Fechado até segunda, 4',mais:'O Pix funciona todo dia. Conta de consumo que vence no feriado pode ser paga no dia útil seguinte.',fonte:['O Imparcial, 23/12','https://oimparcial.com.br/sao-luis/cidades/2026/12/o-que-abre-e-fecha-natal-ano-novo-sao-luis/']},
@@ -23,10 +23,22 @@ const HOJE=[
 ];
 /* Fiscaliza: certo é o que tem fonte lida, falta é o que ninguém respondeu, volta é o dia em que a gente confere de novo (sem data, não aparece). */
 const FISCALIZA=[
-{pauta:'greve-semiurbano',titulo:'Os ônibus voltaram. E o subsídio atrasado, sai quando?',curto:'E o subsídio dos ônibus?',certo:'A greve acabou em 24/12, depois que as empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',falta:'O que o Governo do Estado diz sobre os R$ 9,2 milhões de subsídio que as empresas cobram. A Justiça deu 48 horas, em 23/12, pra ele explicar. Procuramos de novo em 26/12 e não achamos a resposta.',volta:'2026-12-28',fonte:['O Imparcial, 24/12, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/']},
+{pauta:'greve-semiurbano',titulo:'Os ônibus voltaram. E o subsídio atrasado, sai quando?',curto:'E o subsídio dos ônibus?',certo:'A greve acabou em 24/12, depois que as empresas pagaram o adiantamento atrasado. Segundo o sindicato dos rodoviários, a frota voltou inteira.',falta:'O que o Governo do Estado diz sobre os R$ 9,2 milhões de subsídio que as empresas cobram. A Justiça deu 48 horas, em 23/12, pra ele explicar. Procuramos de novo em 27/12 e não achamos a resposta.',volta:'2026-12-28',fonte:['O Imparcial, 24/12, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/']},
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',curto:'O elevado da Forquilha sai em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
+{id:'salario-prefeita-stf',tema:'Prefeitura',data:'2026-12-26',hora:'14h10',lugar:'São Luís',bairros:[],
+ titulo:'STF derruba a lei que subia o salário de prefeito pra R$\u00a038 mil',
+ fina:'O valor de referência era R$ 25 mil. Quem pediu a derrubada foi o próprio Município.',
+ pontos:[['Antes da lei','R$ 25 mil'],['Com a lei','R$ 38 mil, 52% a mais'],['Quem decidiu','O ministro Nunes Marques, sozinho, em 23 de dezembro'],['Falta','Quanto foi pago de fato e o que muda no teto dos servidores']],
+ texto:[['fato','A Câmara aprovou o aumento em 2024, mas o veto só foi derrubado em 2025, já com outra legislatura. Pra o ministro, salário de prefeito tem que ser definido na legislatura anterior.'],['fato','A decisão reformou a do Tribunal de Justiça do Maranhão, que tinha mantido a lei.'],['fato','O ministro não analisou o custo pro orçamento nem se o valor era justo. Derrubou pelo jeito como a lei foi feita.'],['p','As reportagens que a gente leu não trazem fala da Prefeitura nem da Câmara depois da decisão.'],['proposta','Votar o salário da próxima gestão antes da eleição, com o custo publicado e uma audiência aberta.']],
+ fontes:[['O Imparcial, 26/12/2026, 14h10','https://oimparcial.com.br/justica/2026/12/stf-derruba-reajuste-de-52-no-salario-da-prefeita-de-sao-luis/'],['Jornal Pequeno, 26/12/2026','https://jornalpequeno.com.br/2026/12/26/nunes-marques-anula-aumento-salarial-da-prefeita-de-sao-luis/']],pergunta:'Quanto tu acha justo pagar pra quem governa a cidade?'},
+{id:'equatorial-divida',tema:'Serviço',data:'2026-12-26',hora:'10h20',vale:'2026-12-31',lugar:'São Luís',bairros:[],
+ titulo:'Conta de luz atrasada: dá pra negociar sem encargos até quinta, 31',
+ fina:'A Equatorial tira 100% dos encargos e parcela em até 36 vezes no atendimento presencial.',
+ pontos:[['Quem pode','Casa e área rural, com pelo menos uma conta vencida há mais de 180 dias'],['Tarifa Social','Basta uma conta vencida há mais de 90 dias'],['Parcelas','Até 24 vezes no cartão, ou até 36, com entrada, no presencial'],['Onde','Agências, <a href="https://www.equatorialenergia.com.br">site da Equatorial</a> ou WhatsApp (98) 2055-0116']],
+ texto:[['p','Antes de assinar, pede o valor total por escrito e confere se a parcela cabe junto com a conta do mês.'],['proposta','Deixar essa condição aberta o ano inteiro pra quem está na Tarifa Social.']],
+ fontes:[['O Imparcial, 26/12/2026, 10h20','https://oimparcial.com.br/oportunidade/2026/12/segue-ate-31-de-dezembro-condicoes-especiais-para-negociacao-de-debitos-da-equatorial-maranhao/']],pergunta:'Conseguiu negociar?'},
 {id:'agua-alto-sao-francisco',tema:'Falta de água',data:'2026-12-26',hora:'20h25',lugar:'Alto São Francisco, Coroadinho',bairros:['alto-sao-francisco','coroadinho'],
  titulo:'O carro-pipa chegou ao Alto São Francisco. E a bomba do poço, quando volta?',
  fina:'A comunidade, no Coroadinho, está sem água por um problema na bomba. A ÉGUA! escreveu pra Caema e espera a data do conserto.',
@@ -98,17 +110,7 @@ const NOTICIAS=[
  pontos:[['Parou','Na terça, 22, a Marina. Na quarta, 23, mais seis empresas'],['No pior momento','85 linhas afetadas e 30% da frota semiurbana na rua'],['Voltou','Na quinta, 24 de dezembro']],
  texto:[['fato','O adiantamento de dezembro devia ter saído no dia 20. É o que diz a convenção coletiva.'],['fato','As empresas dizem que o Governo do Estado deve R$ 9,2 milhões de subsídio, de outubro e novembro. Também pedem reajuste do subsídio da Prefeitura.'],['fato','A Justiça do Trabalho deu 48 horas, em 23 de dezembro, pra o Governo explicar os repasses. Ainda não achamos a resposta.'],['p','Os rodoviários seguem pedindo a escala 5 por 2 e jornada menor.'],['proposta','Publicar todo mês, no mesmo lugar, quanto cada governo deve e quanto pagou às empresas de ônibus.']],
  fontes:[['O Imparcial, 24/12/2026, 11h33','https://oimparcial.com.br/noticias/2026/12/rodoviarios-encerram-greve-e-onibus-voltam-a-circular-normalmente-na-grande-sao-luis/'],['Imirante, 24/12/2026','https://imirante.com/noticias/sao-luis/2026/12/24/greve-parcial-onibus-chega-fim-apos-pagamento-rodoviarios-nesta-vespera-natal'],['Jornal Pequeno, 24/12/2026','https://jornalpequeno.com.br/2026/12/24/rodoviarios-encerram-paralisacao-apos-pagamento-de-atrasados-na-grande-sao-luis/'],['Imirante, 23/12/2026','https://imirante.com/noticias/sao-luis/2026/12/23/ipolitica-justica-determina-circulacao-80-frota-semiurbana-48-horas-estado-explicar']],
- pergunta:'Tua linha voltou?'},
-{id:'terminais-prazo',tema:'Obras',data:'2026-12-22',hora:'16h55',lugar:'Cohab e Praia Grande',bairros:['cohab','centro'],
- titulo:'Terminais: a Justiça deu 30 dias pros consertos urgentes',
- fina:'O Tribunal de Contas vistoriou quatro dos cinco terminais. O da Cohab é o que mais preocupa.',
- texto:[['fato','A decisão é de 18 de dezembro, e o prazo conta de quando a Prefeitura for notificada. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Em 24 de dezembro, a Prefeitura pediu pra suspender os prazos do terminal da Cohab. O Tribunal de Justiça negou.'],['fato','Segundo o Tribunal de Contas, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
- fontes:[['Imirante, 22/12/2026','https://imirante.com/noticias/sao-luis/2026/12/22/ipolitica-tce-aponta-riscos-terminais-onibus-luis'],['Jornal Pequeno, 25/12/2026','https://jornalpequeno.com.br/2026/12/25/tjma-suspende-aumento-do-subsidio-aos-onibus-de-sao-luis/']],pergunta:'Como está o teu terminal?'},
-{id:'maranhense-2027',tema:'Esporte',data:'2026-12-19',hora:'9h54',lugar:'São Luís',bairros:[],
- titulo:'Maranhense começa em 9 de janeiro, com 18 jogos em São Luís',
- fina:'São nove no Castelão e nove no Nhozinho Santos na primeira fase.',
- texto:[['fato','Moto e Maranhão jogam em 23 de janeiro, no Nhozinho Santos. Maranhão e Sampaio, em 31 de janeiro, no Castelão. Sampaio e Moto, em 14 de fevereiro, no Castelão.'],['p','A tabela ainda pode mudar. Confere antes de sair de casa.']],
- fontes:[['Imirante, 19/12/2026','https://m.imirante.com/esporte/sao-luis/2026/12/19/onde-bola-vai-rolar-confira-raio-x-estadios-maranhense-2027']],pergunta:'Vai pro estádio?'}
+ pergunta:'Tua linha voltou?'}
 ];
 /* Promessa com data. ordem: quando a obra foi autorizada. prazo: o dia prometido, ou a ordem mais o prazo em dias.
    entregue: só com notícia da entrega. checado: última vez que a gente procurou. */
