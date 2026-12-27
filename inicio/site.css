@@ -56,7 +56,7 @@ footer{background:var(--preto);color:#fff;padding:48px var(--m) 110px;display:gr
 #v-pauta h1{font-size:clamp(36px,5.6vw,76px);margin:8px 0 16px;max-width:15em}
 #v-pauta .fina{font-size:clamp(20px,2vw,26px);line-height:1.35;max-width:34em}
 #v-pauta .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
-.foto{margin:28px 0}.foto :is(img,.pedaco){width:100%;aspect-ratio:4/3;max-height:640px;object-fit:cover}
+.foto{margin:28px 0}.foto :is(img,.pedaco){width:100%;aspect-ratio:4/3;max-height:640px;object-fit:cover}.abre-app{margin:30px 0 34px}
 .corpo-m{max-width:43rem;font-size:19px;line-height:1.58;margin-top:30px}.corpo-m>*+*{margin-top:22px}.corpo-m h2{font-size:30px;margin-top:40px}
 .tipo b{display:block;width:fit-content;font-size:16px;font-weight:750;margin-bottom:6px}.tipo.fato b{color:var(--azul)}.tipo.opiniao p,.tipo.proposta p{font-size:clamp(23px,2.1vw,30px);line-height:1.22;letter-spacing:-.025em;font-weight:650}.tipo.proposta b{background:var(--amarelo);padding:2px 18px 2px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .tipo.relato p+p{margin-top:12px}.tipo.relato small{font-size:15px;color:var(--cinza)}
