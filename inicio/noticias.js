@@ -1,7 +1,7 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-27',HORA='10h00'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-27',HORA='9h32'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
 const EDICAO={manchete:'virada-praia-grande',notas:['mpox','aldir-blanc']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
@@ -28,7 +28,7 @@ const FISCALIZA=[
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',curto:'O elevado da Forquilha sai em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
-{id:'egua-resolve',tema:'Tecnologia social',data:'2026-12-27',hora:'10h',lugar:'São Luís',bairros:[],
+{id:'egua-resolve',tema:'Tecnologia social',data:'2026-12-27',hora:'9h32',lugar:'São Luís',bairros:[],
  titulo:'Todo bairro precisa de uma central de chamados. A ÉGUA! fez uma',
  fina:'No ÉGUA! Resolve, o morador dispara o problema da rua direto pro órgão responsável, acompanha os dias e chama os vereadores mais votados no bairro. É de graça e não pede cadastro.',
  pontos:[['O que é','Um app social da ÉGUA!, feito pra São Luís'],['Quanto custa','Nada. E não tem cadastro'],['Pra que serve','12 tipos de problema, da água à escola'],['Quem responde','O órgão responsável, pelo canal oficial dele'],['Quem apoia','Os vereadores, com contato na mão']],
