@@ -365,3 +365,4 @@ body:not(.na-capa) .pe-logo svg{width:170px}
 @media(min-width:900px){#v-inicio .edicao{grid-template-columns:7fr 5fr;grid-template-areas:"h d";grid-template-rows:auto;gap:6%;padding-top:22px}.ed-dia{grid-area:d}#v-inicio .edicao.so{grid-template-columns:1fr;grid-template-areas:"h"}.olho-g{grid-template-columns:7fr 5fr;gap:7%}.olho{margin-bottom:104px}.olho-p .fz-g{display:grid}}
 @media(min-width:900px) and (max-width:1360px){.topo nav a[href="#quem-somos"]{display:none}}
 @media(min-width:900px) and (max-width:1120px){.topo nav a[href="#conecta"]{display:none}}
+.res-t{font-size:clamp(19px,1.6vw,24px);line-height:1.35;max-width:32em;padding-top:20px;text-wrap:balance}

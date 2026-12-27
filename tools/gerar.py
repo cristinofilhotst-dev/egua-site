@@ -99,7 +99,7 @@ def main():
     for c in contas:
         img = capa.get(c['slug'], f'{DOM}/img/og.png')
         urls.append(pagina('conta.html', 'conta', c['slug'], 'Faz a conta: ' + c['titulo'], c.get('conta', ''), img))
-    urls += empresa() + [f'{DOM}/esporte/', f'{DOM}/tv/']
+    urls += empresa() + [f'{DOM}/esporte/', f'{DOM}/tv/', f'{DOM}/resolve/']
     hoje = datetime.date.today().isoformat()
     fixas = ['materia.html', 'oportunidade.html', 'servico.html', 'contato.html', 'institucional.html', 'busca.html']
     # /loja/ é página própria desde 25/12/2026; gerar_loja.py (loja antiga) não roda mais aqui
