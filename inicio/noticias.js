@@ -1,13 +1,13 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-27',HORA='9h00'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-27',HORA='10h00'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
 const EDICAO={manchete:'virada-praia-grande',notas:['mpox','aldir-blanc']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
    Foto só com uso liberado, com autor, data de quando foi feita e licença. Assunto daqui não repete em manchete nem notas. */
 const DESTAQUES=[
-{pauta:'egua-resolve',de:'2026-12-27',ate:'2027-01-03',aba:'App',titulo:'Reclamar no grupo não tapa buraco. A ÉGUA! fez um app pra isso',linha:'O ÉGUA! Resolve leva a tua reclamação direto pro órgão certo e conta os dias contigo.',data:'27/12',fonte:['ÉGUA! Resolve','/resolve/'],foto:'resolve',l:1600,a:1000,alt:'Seu Uçá anota numa prancheta, atrás de um celular com a tela Buraco na rua. Uma gota, um cone e um raio se ligam ao celular por linhas azuis.',cred:'O ÉGUA! Resolve é um produto da própria ÉGUA!. Desenho: ÉGUA!'},
+{pauta:'egua-resolve',de:'2026-12-27',ate:'2027-01-03',aba:'App',titulo:'Todo bairro precisa de uma central de chamados. A ÉGUA! fez uma',linha:'Escolhe o problema, dispara pro órgão responsável e chama os vereadores mais votados no teu bairro. De graça, no celular.',data:'27/12',fonte:['ÉGUA! Resolve','/resolve/'],foto:'resolve',l:1600,a:1000,alt:'Seu Uçá anota numa prancheta, atrás de um celular com a tela Buraco na rua. Uma gota, um cone e um raio se ligam ao celular por linhas azuis.',cred:'O ÉGUA! Resolve é um produto da própria ÉGUA!. Desenho: ÉGUA!'},
 {pauta:'agua-alto-sao-francisco',de:'2026-12-26',ate:'2026-12-31',aba:'Água',titulo:'O carro-pipa chegou ao Alto São Francisco. E a bomba do poço, quando volta?',linha:'No Coroadinho, teve gente enchendo balde na rua. A ÉGUA! perguntou à Caema que dia a água volta.',data:'26/12',fonte:['TV Coroadinho','https://www.instagram.com/reel/Dha4fAXK8Uf/'],foto:'coroadinho',l:960,a:611,alt:'Homem de camiseta preta fala ao microfone diante de uma sala cheia, vista por trás das cadeiras.',cred:'Audiência no Coroadinho em 10/11/2026. A água foi um dos temas. <a href="https://www.mpma.mp.br/sao-luis-promotoria-distrital-realiza-audiencia-publica-no-bairro-coroadinho/">Foto: MPMA/Divulgação</a>'},
 {pauta:'camara-folha',de:'2026-12-25',ate:'2026-12-31',aba:'Câmara',titulo:'Em 2018, a Câmara prometeu abrir a folha. Em 2026, admitiu falhas',linha:'Em outubro, o portal mostrava 1.072 registros. O banco, 3.419 nomes. Estar na lista não prova irregularidade.',data:'21/12',fonte:['O Imparcial','https://oimparcial.com.br/sao-luis/politica/2026/12/camara-de-sao-luis-reconhece-falhas-e-anuncia-revisao-da-folha-apos-cobranca-judicial/'],foto:'camara',l:1280,a:854,alt:'Plenário da Câmara de São Luís cheio, com a mesa ao fundo e o brasão da cidade no centro.',cred:'Plenário em 02/02/2026. <a href="https://www.mpma.mp.br/mpma-participa-da-abertura-do-ano-legislativo-na-camara-de-vereadores/">Foto: Leonardo Mendonça/Câmara Municipal</a>'},
 {pauta:'subsidio-onibus',de:'2026-12-25',ate:'2027-01-05',aba:'Ônibus',titulo:'A Justiça segurou o dinheiro a mais pros ônibus. A passagem fica em R$\u00a04,20',linha:'A Prefeitura ia pagar R$\u00a02,15 por passageiro. Segue em R$\u00a01,35, até a perícia dizer quanto é justo.',data:'25/12',fonte:['O Imparcial','https://oimparcial.com.br/noticias/2026/12/tjma-suspende-aumento-de-subsidio-ao-transporte-coletivo-e-mantem-tarifa-em-r-420-em-sao-luis/'],foto:'onibus',l:1150,a:740,alt:'Ônibus branco encostado na plataforma do Terminal da Praia Grande, com gente na fila.',cred:'Terminal da Praia Grande, foto de arquivo. <a href="https://agenciabrasil.ebc.com.br/geral/noticia/2026-03/apos-quatro-dias-greve-de-rodoviarios-de-sao-luis-chega-ao-fim">Foto: Honório Moreira/Prefeitura, via Agência Brasil</a>'},
@@ -28,31 +28,37 @@ const FISCALIZA=[
 {pauta:'elevado-da-forquilha',titulo:'Forquilha: o elevado sai mesmo em maio?',curto:'O elevado da Forquilha sai em maio?',certo:'O prazo é 25/05/2027. Era 25/11/2026. Em 22/12, a <a href="https://www.saoluis.ma.gov.br/portal/noticias/0/3/3991/prefeitura-de-sao-luis-avanca-com-obras-de-construcao-do-elevado-da-forquilha">Prefeitura informou</a> que concretava a laje de baixo do vão central.',falta:'O motivo do atraso e quanto da obra está pronto.',volta:'2027-01-25',fonte:['Imirante, 18/11/2026','https://imirante.com/noticias/sao-luis/2026/11/18/ipolitica-obra-construcao-elevado-forquilha-entrega-adiada']}
 ];
 const NOTICIAS=[
-{id:'egua-resolve',tema:'Tecnologia social',data:'2026-12-27',hora:'9h',lugar:'São Luís',bairros:[],
- titulo:'Reclamar no grupo não tapa buraco. A ÉGUA! fez um app pra isso',
- fina:'O ÉGUA! Resolve leva a reclamação do morador direto pro órgão responsável e ajuda a acompanhar até o fim. É de graça e não pede cadastro.',
- pontos:[['O que é','Um app social da ÉGUA!, feito pra São Luís'],['Quanto custa','Nada. E não tem cadastro'],['Pra que serve','12 tipos de problema, de falta de água a escola'],['Quem dispara','Tu, do teu celular'],['Onde abre','No navegador, sem passar por loja']],
+{id:'egua-resolve',tema:'Tecnologia social',data:'2026-12-27',hora:'10h',lugar:'São Luís',bairros:[],
+ titulo:'Todo bairro precisa de uma central de chamados. A ÉGUA! fez uma',
+ fina:'No ÉGUA! Resolve, o morador dispara o problema da rua direto pro órgão responsável, acompanha os dias e chama os vereadores mais votados no bairro. É de graça e não pede cadastro.',
+ pontos:[['O que é','Um app social da ÉGUA!, feito pra São Luís'],['Quanto custa','Nada. E não tem cadastro'],['Pra que serve','12 tipos de problema, da água à escola'],['Quem responde','O órgão responsável, pelo canal oficial dele'],['Quem apoia','Os vereadores, com contato na mão']],
  botao:['Abrir o ÉGUA! Resolve','/resolve/'],capa:['resolve',1600,1000,'Seu Uçá anota numa prancheta, atrás de um celular com a tela Buraco na rua.','Desenho: ÉGUA!'],
- texto:[['p','Todo grupo de rua tem uma foto de buraco. Tem também a da lâmpada queimada, a do lixo na esquina e a do esgoto na porta. Todo mundo comenta, todo mundo concorda. Só que o órgão que resolve não tá no grupo.'],
- ['p','Foi daí que saiu o ÉGUA! Resolve. A gente é uma mídia que ajuda a resolver, não só reclama. Então, além de contar o problema, fizemos uma ferramenta pra reclamação chegar em quem tem que consertar.'],
- ['h','Como funciona'],
- ['p','Tu escolhe o problema, diz o bairro, a rua e desde quando. O app já sabe pra quem vai e deixa o texto pronto, pedindo o número do protocolo.'],
- ['p','Água, esgoto, luz, posto de saúde, barulho e segurança abrem no WhatsApp do órgão: é só apertar enviar. Buraco, lixo, rua no escuro, ônibus e escola vão pelo site da Ouvidoria da Prefeitura, com o texto já copiado: é só colar.'],
- ['h','Pra quem vai cada problema'],
+ texto:[['p','A torneira seca. O poste que apagou e ninguém trocou. O esgoto que passa na porta e a criança que pula por cima pra chegar na escola. Quem mora no bairro sabe onde dói. O que falta é saber a quem pedir, e ter como provar que pediu.'],
+ ['fato','No Alto São Francisco, no Coroadinho, moradores relatam <a href="#pauta-agua-alto-sao-francisco">mais de 20 dias sem água</a>. No Vicente Fialho, em junho, a queixa era de <a href="https://atual7.com/2026/06/09/esgoto-a-ceu-aberto-toma-rua-no-vicente-fialho/">sete meses de esgoto na rua</a>, no caminho das crianças pra escola. A Caema disse que o dano veio de uma intervenção não autorizada de terceiros e que o caso está na Justiça.'],
+ ['fato','Não é só uma rua. São Luís ficou em <a href="https://imirante.com/noticias/sao-luis/2026/07/01/sao-luis-esta-entre-os-20-piores-do-pais-em-saneamento-diz-ranking">90º lugar entre as 100 maiores cidades</a> no Ranking do Saneamento 2026, do Instituto Trata Brasil. A coleta de esgoto chega a 41,85% da população. Mais da metade fica de fora.'],
+ ['h','Cada problema bate numa porta'],
+ ['p','Faltou água, é a Caema. Faltou luz, é a Equatorial. Só na <a href="https://www.saoluis.ma.gov.br/ouvidoria---cgm">página da Ouvidoria da Prefeitura</a>, tem um número pra iluminação, outro pra limpeza e outro pro trânsito. Quem trabalha o dia todo não tem tempo de descobrir de quem é a culpa antes de pedir ajuda.'],
+ ['p','E pedir nem sempre basta. Em 2024, uma moradora do Quebra-Pote contou à <a href="https://difusoranews.com/moradores-reclamam-de-escuridao-em-ruas-do-quebra-pote/">Difusora</a> que ligou várias vezes pra central, sem retorno, por causa da rua no escuro. A Prefeitura respondeu à reportagem que ia mandar uma equipe.'],
+ ['p','É por isso que a gente fez o ÉGUA! Resolve. A ÉGUA! é uma mídia que ajuda a resolver, não só reclama. E ajudar, aqui, é pôr o caminho inteiro na mão do morador.'],
+ ['h','Uma central no teu bolso'],
+ ['p','Tu escolhe o problema, diz o bairro, a rua e desde quando. O app já sabe qual é o órgão e deixa o pedido escrito, cobrando o número do protocolo.'],
  ['p','<b>Caema:</b> falta de água e esgoto aberto.<br><b>Equatorial:</b> falta de luz.<br><b>Prefeitura:</b> buraco, lixo, rua no escuro, ônibus, escola e outros problemas.<br><b>Ouvidoria da Saúde:</b> posto de saúde.<br><b>Disque-Denúncia:</b> barulho e segurança.'],
- ['h','Disparou? Agora acompanha'],
- ['p','Protocolo é a prova de que tu avisou. Tu anota o número no app, e ele conta os dias. Quando consertarem, marca “Resolveu”. Se não consertarem, toca em “Não resolveram”.'],
- ['p','Aí abre o Gabinete do povo, com o contato dos 31 vereadores de São Luís e o teu caso já escrito. Dá pra mandar pra ÉGUA! também.'],
- ['fato','A ouvidoria pública tem 30 dias pra dar a resposta final. Pode pedir mais 30, uma vez só, e tem que justificar. Tá no artigo 16 da <a href="https://legis.senado.leg.br/norma/17711251/publicacao/17711260">Lei 13.460, de 2017</a>.'],
+ ['p','Caema, Equatorial, Saúde e Disque-Denúncia abrem no WhatsApp oficial de cada um: é só apertar enviar. Pra Prefeitura, abre o site da Ouvidoria com o texto já copiado: é só colar.'],
+ ['h','O pedido não se perde'],
+ ['p','Protocolo é a prova de que tu avisou. Tu anota o número no app, e ele conta os dias. Consertaram? Marca “Resolveu”. Não consertaram? Toca em “Não resolveram”.'],
+ ['fato','Ouvidoria pública tem 30 dias pra dar a resposta final. Pode pedir mais 30, uma vez só, e tem que justificar. Tá no artigo 16 da <a href="https://legis.senado.leg.br/norma/17711251/publicacao/17711260">Lei 13.460, de 2017</a>.'],
+ ['h','Chama quem o teu bairro ajudou a eleger'],
+ ['p','Quem pede sozinho cansa. No Gabinete do povo, tu diz o bairro e aparecem os três vereadores com mandato mais votados nas urnas dali em 2024. Se o bairro não tem urna, vale a mais perto. O teu caso já vai escrito, pelo contato que cada um divulga.'],
+ ['p','Vereador representa a cidade toda, então os 31 estão lá. Ele não troca lâmpada, mas pode cobrar de quem troca.'],
  ['h','O que fica guardado'],
- ['p','As reclamações ficam salvas só no teu celular. A ÉGUA! não recebe nem vê o que tu dispara, a não ser que tu mande pra gente. Quando vai pelo WhatsApp, o órgão vê o teu número, como em qualquer conversa.'],
+ ['p','Os pedidos ficam salvos só no teu celular. A ÉGUA! não recebe nem vê o que tu dispara, a não ser que tu mande pra gente. No WhatsApp, o órgão vê o teu número, como em qualquer conversa.'],
  ['p','Denúncia de segurança nem no celular fica. Se não quer aparecer, liga 181. Perigo agora, liga 190. Violência contra a mulher, 180.'],
- ['h','O que o app não faz'],
- ['p','Ele não conserta a rua e não promete prazo. Quem resolve é o órgão. O ÉGUA! Resolve também não é da Prefeitura, do Governo nem das empresas: é uma iniciativa independente, que usa os canais que eles mesmos divulgam.'],
- ['h','Põe na tela do celular'],
- ['p','Abre <a href="/resolve/">eguama.com.br/resolve</a> e toca em “Pôr na tela do celular”. O passo a passo aparece ali, pra Android e pra iPhone. Depois disso, ele abre pelo ícone amarelo, igual aos outros aplicativos.'],
- ['proposta','Na próxima foto que chegar no grupo da rua, manda o link do app junto. Uma reclamação registrada tem protocolo. Várias, da mesma rua, ficam mais difíceis de ignorar.']],
- fontes:[['Caema, canais de atendimento','https://www.caema.ma.gov.br/'],['Imirante, 23/11/2026, WhatsApp da Caema','https://m.imirante.com/mirantenews/noticias/sao-luis/2026/11/23/caema-libera-60-desconto-dividas-ate-dezembro'],['O Imparcial, junho de 2026, canais da Equatorial','https://oimparcial.com.br/noticias/2026/06/feriado-de-sao-pedro-equatorial-maranhao-suspende-atendimento-presencial-nesta-segunda-29/'],['Prefeitura de São Luís, Ouvidoria','https://www.saoluis.ma.gov.br/ouvidoria---cgm'],['Secretaria de Segurança Pública do Maranhão','https://www.ssp.ma.gov.br/'],['Lei 13.460, de 2017','https://legis.senado.leg.br/norma/17711251/publicacao/17711260']],acao:['O que tá errado na tua rua?','Abrir o ÉGUA! Resolve','/resolve/']},
+ ['h','O que o app não promete'],
+ ['p','Ele não conserta a rua nem garante prazo. Quem resolve é o órgão. O ÉGUA! Resolve é uma iniciativa independente: não é da Prefeitura, do Governo, da Câmara nem das empresas.'],
+ ['h','Deixa na tela do celular'],
+ ['p','Abre <a href="/resolve/">eguama.com.br/resolve</a> e toca em “Pôr na tela do celular”. O passo a passo aparece ali, pra Android e pra iPhone.'],
+ ['proposta','Morar bem não é favor. Tem um problema na tua rua hoje? Abre o chamado hoje, guarda o protocolo e chama o vizinho pra fazer o dele.']],
+ fontes:[['Atual7, 09/06/2026, esgoto no Vicente Fialho','https://atual7.com/2026/06/09/esgoto-a-ceu-aberto-toma-rua-no-vicente-fialho/'],['Imirante, 01/07/2026, Ranking do Saneamento','https://imirante.com/noticias/sao-luis/2026/07/01/sao-luis-esta-entre-os-20-piores-do-pais-em-saneamento-diz-ranking'],['Difusora News, 07/08/2024, Quebra-Pote','https://difusoranews.com/moradores-reclamam-de-escuridao-em-ruas-do-quebra-pote/'],['Prefeitura de São Luís, Ouvidoria','https://www.saoluis.ma.gov.br/ouvidoria---cgm'],['Imirante, 23/11/2026, WhatsApp da Caema','https://m.imirante.com/mirantenews/noticias/sao-luis/2026/11/23/caema-libera-60-desconto-dividas-ate-dezembro'],['O Imparcial, junho de 2026, canais da Equatorial','https://oimparcial.com.br/noticias/2026/06/feriado-de-sao-pedro-equatorial-maranhao-suspende-atendimento-presencial-nesta-segunda-29/'],['Secretaria de Segurança Pública do Maranhão','https://www.ssp.ma.gov.br/'],['TSE, votação por seção, 2024','https://dadosabertos.tse.jus.br/dataset/resultados-2024'],['Lei 13.460, de 2017','https://legis.senado.leg.br/norma/17711251/publicacao/17711260']],acao:['O que tá errado na tua rua?','Abrir o ÉGUA! Resolve','/resolve/']},
 {id:'agua-alto-sao-francisco',tema:'Falta de água',data:'2026-12-26',hora:'20h25',lugar:'Alto São Francisco, Coroadinho',bairros:['alto-sao-francisco','coroadinho'],
  titulo:'O carro-pipa chegou ao Alto São Francisco. E a bomba do poço, quando volta?',
  fina:'A comunidade, no Coroadinho, está sem água por um problema na bomba. A ÉGUA! escreveu pra Caema e espera a data do conserto.',
@@ -130,11 +136,6 @@ const NOTICIAS=[
  fina:'O Tribunal de Contas vistoriou quatro dos cinco terminais. O da Cohab é o que mais preocupa.',
  texto:[['fato','A decisão é de 18 de dezembro, e o prazo conta de quando a Prefeitura for notificada. O resto das obras tem 90 dias. A multa por atraso é de R$ 20 mil por dia.'],['fato','Em 24 de dezembro, a Prefeitura pediu pra suspender os prazos do terminal da Cohab. O Tribunal de Justiça negou.'],['fato','Segundo o Tribunal de Contas, ninguém responde formalmente pela administração do terminal da Cohab.'],['proposta','Colar em cada terminal o cronograma da obra e o nome de quem responde por ela.']],
  fontes:[['Imirante, 22/12/2026','https://imirante.com/noticias/sao-luis/2026/12/22/ipolitica-tce-aponta-riscos-terminais-onibus-luis'],['Jornal Pequeno, 25/12/2026','https://jornalpequeno.com.br/2026/12/25/tjma-suspende-aumento-do-subsidio-aos-onibus-de-sao-luis/']],pergunta:'Como está o teu terminal?'},
-{id:'maranhense-2027',tema:'Esporte',data:'2026-12-19',hora:'9h54',lugar:'São Luís',bairros:[],
- titulo:'Maranhense começa em 9 de janeiro, com 18 jogos em São Luís',
- fina:'São nove no Castelão e nove no Nhozinho Santos na primeira fase.',
- texto:[['fato','Moto e Maranhão jogam em 23 de janeiro, no Nhozinho Santos. Maranhão e Sampaio, em 31 de janeiro, no Castelão. Sampaio e Moto, em 14 de fevereiro, no Castelão.'],['p','A tabela ainda pode mudar. Confere antes de sair de casa.']],
- fontes:[['Imirante, 19/12/2026','https://m.imirante.com/esporte/sao-luis/2026/12/19/onde-bola-vai-rolar-confira-raio-x-estadios-maranhense-2027']],pergunta:'Vai pro estádio?'}
 ];
 /* Promessa com data. ordem: quando a obra foi autorizada. prazo: o dia prometido, ou a ordem mais o prazo em dias.
    entregue: só com notícia da entrega. checado: última vez que a gente procurou. */
