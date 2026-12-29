@@ -1,7 +1,7 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-29',HORA='20h30'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-29',HORA='20h41'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
 const EDICAO={manchete:'virada-praia-grande',notas:['subsidio-onibus','equatorial-divida']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
