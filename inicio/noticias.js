@@ -1,7 +1,7 @@
 /* O que muda todo dia. A rotina diária só mexe neste arquivo.
    Regra: entra com órgão, data, bairro e fonte lida. Sem fonte, não entra.
    vale: último dia em que a notícia pode abrir a capa. */
-const ATUALIZADO='2026-12-31',HORA='20h30'; /* hora da última atualização publicada */
+const ATUALIZADO='2026-12-31',HORA='20h22'; /* hora da última atualização publicada */
 /* A primeira tela. manchete e notas: ids de NOTICIAS. Assunto que está no Fiscaliza não repete aqui. */
 const EDICAO={manchete:'agua-alto-sao-francisco',notas:['estatua-havan','maranhense-2027']};
 /* Os três destaques da capa, em carrossel. Aparecem os três primeiros que ainda valem (de, ate e a hora 'some').
@@ -95,7 +95,7 @@ const NOTICIAS=[
  ['p','Abre <a href="/resolve/">eguama.com.br/resolve</a> e toca em “Pôr na tela do celular”. O passo a passo aparece ali, pra Android e pra iPhone.'],
  ['proposta','Morar bem não é favor. Tem um problema na tua rua hoje? Abre o chamado hoje, guarda o protocolo e chama o vizinho pra fazer o dele.']],
  fontes:[['Atual7, 09/06/2026, esgoto no Vicente Fialho','https://atual7.com/2026/06/09/esgoto-a-ceu-aberto-toma-rua-no-vicente-fialho/'],['Imirante, 01/07/2026, Ranking do Saneamento','https://imirante.com/noticias/sao-luis/2026/07/01/sao-luis-esta-entre-os-20-piores-do-pais-em-saneamento-diz-ranking'],['Difusora News, 07/08/2024, Quebra-Pote','https://difusoranews.com/moradores-reclamam-de-escuridao-em-ruas-do-quebra-pote/'],['Prefeitura de São Luís, Ouvidoria','https://www.saoluis.ma.gov.br/ouvidoria---cgm'],['Imirante, 23/11/2026, WhatsApp da Caema','https://m.imirante.com/mirantenews/noticias/sao-luis/2026/11/23/caema-libera-60-desconto-dividas-ate-dezembro'],['O Imparcial, junho de 2026, canais da Equatorial','https://oimparcial.com.br/noticias/2026/06/feriado-de-sao-pedro-equatorial-maranhao-suspende-atendimento-presencial-nesta-segunda-29/'],['Secretaria de Segurança Pública do Maranhão','https://www.ssp.ma.gov.br/'],['TSE, votação por seção, 2024','https://dadosabertos.tse.jus.br/dataset/resultados-2024'],['Lei 13.460, de 2017','https://legis.senado.leg.br/norma/17711251/publicacao/17711260']],acao:['O que tá errado na tua rua?','Abrir o ÉGUA! Resolve','/resolve/']},
-{id:'agua-alto-sao-francisco',tema:'Água',data:'2026-12-31',hora:'20h30',lugar:'Alto São Francisco, Coroadinho',bairros:['alto-sao-francisco','coroadinho'],
+{id:'agua-alto-sao-francisco',tema:'Água',data:'2026-12-31',hora:'20h22',lugar:'Alto São Francisco, Coroadinho',bairros:['alto-sao-francisco','coroadinho'],
  titulo:'A Caema voltou com a bomba do poço do Alto São Francisco',
  fina:'A TV Coroadinho mostrou a equipe no local, depois de semanas de torneira seca. A ÉGUA! recebeu relato de que a água voltou.',
  pontos:[['O que parou','A bomba do poço que abastece a comunidade, segundo a TV Coroadinho'],['Quanto durou','Mais de 20 dias já em 26/12, no relato que a ÉGUA! recebeu'],['Quem ficou sem','Mais de 200 pessoas, com idosos e crianças com necessidades especiais, no relato que a ÉGUA! recebeu'],['Falta','A Caema dizer o que quebrou e se tem bomba reserva'],['A Caema','Procurada pela ÉGUA! em 26/12, às 20h12 e às 20h15. A gente não recebeu resposta']],
